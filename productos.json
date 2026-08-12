@@ -1,0 +1,562 @@
+{
+  "pioir-3-en-1": {
+    "name": "PIOIR Café 3 en 1",
+    "line": "PIOIR · Café",
+    "image": "assets/pioir-3-en-1.png",
+    "summary": "Café instantáneo con azúcar, crema no láctea y extracto de Ganoderma lucidum, en sobres individuales.",
+    "presentation": "Caja con 20 sobres",
+    "pv": "15",
+    "cv": "14",
+    "ingredients": [
+      "Café",
+      "Azúcar",
+      "Crema no láctea",
+      "Extracto de Ganoderma lucidum"
+    ],
+    "prep": [
+      "Vaciar un sobre en una taza de 6–8 oz.",
+      "Agregar agua caliente.",
+      "Mezclar y disfrutar.",
+      "Conservar en un lugar fresco y seco."
+    ],
+    "allergens": "La ficha oficial indica que contiene leche y puede contener soja, trigo y cebada.",
+    "nutrition": "La página pública confirma ingredientes y presentación, pero no publica en texto una tabla nutricional completa con calorías, azúcares, grasa, sodio y proteína. ESTALLA no inventa esos valores: deben comprobarse en la etiqueta del envase vigente.",
+    "compare": [
+      "A diferencia de muchos cafés negros instantáneos, ya incluye azúcar y crema, por lo que es una bebida preparada “todo en uno”.",
+      "Añade extracto de Ganoderma lucidum, ingrediente que no suele estar presente en cafés convencionales de supermercado.",
+      "No debe asumirse que es “más saludable” solo por contener Ganoderma: contiene azúcar y crema y la elección depende de los objetivos nutricionales de cada persona."
+    ],
+    "science": [
+      {
+        "level": "Sólida para el ingrediente",
+        "title": "Cafeína y alerta",
+        "text": "La cafeína del café puede aumentar temporalmente la alerta y el rendimiento en tareas de atención; también puede perjudicar el sueño si se consume cerca de la hora de dormir. La cantidad de cafeína por sobre no está publicada en texto en la ficha oficial, por lo que no se cuantifica el efecto.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/30274327/"
+      },
+      {
+        "level": "Insuficiente para prevención",
+        "title": "Ganoderma lucidum",
+        "text": "La evidencia clínica humana no permite afirmar que Ganoderma prevenga enfermedades. Revisiones de ensayos controlados han encontrado evidencia insuficiente o de muy baja calidad para varios resultados metabólicos y cardiovasculares.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/25686270/"
+      }
+    ],
+    "source": "https://ganoitouchpanama.com/producto/pioir-cafe-3-en-1/"
+  },
+  "pioir-cafe-negro": {
+    "name": "PIOIR Café Negro",
+    "line": "PIOIR · Café",
+    "image": "assets/pioir-cafe-negro.png",
+    "summary": "Café negro instantáneo con extracto de Ganoderma lucidum, sin crema ni azúcar según la ficha oficial.",
+    "presentation": "Caja con 30 sobres",
+    "pv": "15",
+    "cv": "14",
+    "ingredients": [
+      "Café",
+      "Extracto de Ganoderma lucidum"
+    ],
+    "prep": [
+      "Vaciar un sobre en una taza de 6–8 oz.",
+      "Agregar agua caliente.",
+      "Mezclar y disfrutar.",
+      "Conservar en lugar fresco y seco."
+    ],
+    "allergens": "La ficha pública consultada no muestra un aviso de alérgenos en texto para este producto. Verifique siempre el envase vigente.",
+    "nutrition": "La web oficial no expone en texto la tabla nutricional completa. Sí confirma que la formulación publicada no contiene azúcar ni crema.",
+    "compare": [
+      "Frente a un café instantáneo negro convencional, su diferencia principal es la inclusión de extracto de Ganoderma lucidum.",
+      "Al no llevar azúcar ni crema según la ficha oficial, permite controlar por separado qué se añade a la bebida.",
+      "No puede afirmarse que prevenga enfermedades ni que sea superior clínicamente a un café convencional por el solo hecho de incluir Ganoderma."
+    ],
+    "science": [
+      {
+        "level": "Sólida para cafeína",
+        "title": "Alerta y atención",
+        "text": "Ensayos con café cafeinado muestran aumento de alerta y reducción del tiempo de reacción; el efecto depende de la dosis y de la sensibilidad individual.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/30274327/"
+      },
+      {
+        "level": "Insuficiente para prevención",
+        "title": "Ganoderma lucidum",
+        "text": "No hay base clínica suficiente para decir que este producto previene diabetes, enfermedad cardiovascular, cáncer u otras enfermedades.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/25686270/"
+      }
+    ],
+    "source": "https://ganoitouchpanama.com/producto/pioir-cafe-negro/"
+  },
+  "pioir-creal-spirulina": {
+    "name": "PIOIR C’real Spirulina",
+    "line": "PIOIR · Cereal",
+    "image": "assets/pioir-creal-spirulina.png",
+    "summary": "Mezcla instantánea de cereales con extracto de malta, spirulina y Ganoderma lucidum.",
+    "presentation": "Caja con 15 sobres",
+    "pv": "17",
+    "cv": "15",
+    "ingredients": [
+      "Cereales instantáneos y extracto de malta",
+      "Trigo, maíz, soja y arroz según la lista publicada",
+      "Spirulina",
+      "Azúcar",
+      "Crema no láctea",
+      "Extracto de Ganoderma lucidum"
+    ],
+    "prep": [
+      "Vaciar el contenido en una taza de 6–8 oz.",
+      "Agregar agua caliente.",
+      "Mezclar y consumir.",
+      "Conservar en un lugar fresco y seco."
+    ],
+    "allergens": "Contiene leche; la ficha oficial también advierte que puede contener soja, trigo y cebada.",
+    "nutrition": "La ficha pública describe la mezcla y promociona fibra y proteína, pero no publica en texto gramos por porción de fibra, proteína, azúcares o beta-glucano. Esos datos deben verificarse en la etiqueta del producto.",
+    "compare": [
+      "Aporta una mezcla distinta a una avena simple: incluye spirulina, Ganoderma, malta, azúcar y crema no láctea.",
+      "Frente a avena sin azúcar del supermercado, no necesariamente será la opción con menos azúcar o menos ingredientes; depende de la etiqueta nutricional.",
+      "Su ventaja práctica es el formato instantáneo y la combinación de ingredientes en un solo sobre, no una superioridad médica demostrada."
+    ],
+    "science": [
+      {
+        "level": "Prometedora, no equivalente al producto",
+        "title": "Spirulina",
+        "text": "Meta-análisis recientes de suplementos de spirulina han encontrado cambios favorables en algunos marcadores lipídicos. Sin embargo, la cantidad de spirulina por sobre de C’real no está publicada en texto y el producto es una mezcla; por eso no se puede atribuirle el mismo efecto.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40655486/"
+      },
+      {
+        "level": "Sólida para una dosis específica",
+        "title": "Avena y beta-glucano",
+        "text": "La evidencia de reducción de LDL corresponde a dosis de beta-glucano de avena cercanas a 3–3.5 g/día. La ficha de C’real no informa cuánto beta-glucano aporta, así que no se puede afirmar que el producto reduzca colesterol.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/27724985/"
+      }
+    ],
+    "source": "https://ganoitouchpanama.com/producto/pioir-creal-spirulina/"
+  },
+  "pioir-chocolate": {
+    "name": "PIOIR Chocolate Drink",
+    "line": "PIOIR · Chocolate",
+    "image": "assets/pioir-chocolate.png",
+    "summary": "Bebida de cacao con azúcar, crema no láctea, leche descremada en polvo y extracto de Ganoderma lucidum.",
+    "presentation": "Caja con 20 sobres",
+    "pv": "17",
+    "cv": "15.6",
+    "ingredients": [
+      "Cacao",
+      "Azúcar refinada",
+      "Crema no láctea",
+      "Leche descremada en polvo",
+      "Extracto de Ganoderma lucidum"
+    ],
+    "prep": [
+      "Vaciar el contenido en una taza de 6–8 oz.",
+      "Agregar agua caliente.",
+      "Mezclar y disfrutar.",
+      "Conservar en lugar fresco y seco."
+    ],
+    "allergens": "Contiene leche y puede contener soja, trigo y cebada, según la ficha oficial.",
+    "nutrition": "No se publican en texto los valores completos de calorías, azúcares, grasas o proteína. Al contener azúcar refinada, no debe presentarse como una bebida “sin azúcar”.",
+    "compare": [
+      "Su diferencia frente a un chocolate instantáneo convencional es la inclusión de extracto de Ganoderma lucidum.",
+      "La formulación contiene azúcar y crema, por lo que no se puede presentar automáticamente como una alternativa nutricionalmente superior a chocolates del supermercado.",
+      "El valor diferencial verificable es formulación, formato y sabor; no prevención de enfermedades."
+    ],
+    "science": [
+      {
+        "level": "Insuficiente para prevención",
+        "title": "Ganoderma lucidum",
+        "text": "Aunque se estudian compuestos del Ganoderma, la evidencia clínica no permite atribuir a esta bebida prevención de enfermedades.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40510787/"
+      }
+    ],
+    "source": "https://ganoitouchpanama.com/producto/pioir-chocolate/"
+  },
+  "pioir-latte-rico": {
+    "name": "PIOIR Latte Rico",
+    "line": "PIOIR · Sin azúcar",
+    "image": "assets/pioir-latte-rico.png",
+    "summary": "Café instantáneo con crema no láctea, componentes lácteos y extracto de Ganoderma lucidum. El catálogo oficial lo clasifica en la línea “sin azúcar”.",
+    "presentation": "Caja con 20 sobres",
+    "pv": "17",
+    "cv": "15",
+    "ingredients": [
+      "Crema no láctea",
+      "Café instantáneo",
+      "Crema espumosa",
+      "Leche descremada en polvo",
+      "Extracto de Ganoderma lucidum"
+    ],
+    "prep": [
+      "Vaciar un sobre en una taza de 6–8 oz.",
+      "Agregar agua caliente.",
+      "Mezclar y disfrutar.",
+      "Conservar en lugar fresco y seco."
+    ],
+    "allergens": "Contiene derivados de leche. La lista oficial incluye ingredientes derivados de jarabe de glucosa en la crema; revise la etiqueta nutricional vigente si controla carbohidratos o azúcares.",
+    "nutrition": "La web lo clasifica como “sin azúcar”, pero no expone en texto la tabla completa de carbohidratos/azúcares. ESTALLA no interpreta “sin azúcar” como cero carbohidratos sin la etiqueta.",
+    "compare": [
+      "Frente a un latte de cafetería, es un formato instantáneo y porcionado.",
+      "Incluye Ganoderma lucidum, diferencia de formulación respecto a la mayoría de lattes instantáneos.",
+      "Si el objetivo es controlar azúcar o calorías, hay que comparar la etiqueta real con la alternativa del supermercado; no basta el nombre comercial."
+    ],
+    "science": [
+      {
+        "level": "Sólida para cafeína",
+        "title": "Cafeína",
+        "text": "La cafeína puede mejorar temporalmente la alerta, pero también alterar el sueño según dosis y horario. La cantidad por sobre no está publicada en texto.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/36870101/"
+      },
+      {
+        "level": "Insuficiente para prevención",
+        "title": "Ganoderma",
+        "text": "No se atribuyen efectos de prevención o tratamiento a este producto porque la evidencia clínica sobre Ganoderma sigue siendo insuficiente.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/25686270/"
+      }
+    ],
+    "source": "https://ganoitouchpanama.com/producto/latte-rico/"
+  },
+  "pioir-mocha-rico": {
+    "name": "PIOIR Mocha Rico",
+    "line": "PIOIR · Sin azúcar",
+    "image": "assets/pioir-mocha-rico.png",
+    "summary": "Bebida instantánea de café con cacao, leche/crema y extracto de Ganoderma lucidum; catalogada por la empresa en su línea sin azúcar.",
+    "presentation": "Caja con 20 sobres",
+    "pv": "17",
+    "cv": "15",
+    "ingredients": [
+      "Crema no láctea",
+      "Café instantáneo",
+      "Leche descremada en polvo",
+      "Cacao en polvo",
+      "Aroma de vainilla",
+      "Extracto de malta (cebada)",
+      "Extracto de Ganoderma lucidum"
+    ],
+    "prep": [
+      "Vaciar un sobre en una taza de 6–8 oz.",
+      "Agregar agua caliente.",
+      "Mezclar y consumir.",
+      "Conservar en lugar fresco y seco."
+    ],
+    "allergens": "Contiene leche y la ficha advierte que puede contener soja, trigo y cebada.",
+    "nutrition": "La ficha no publica en texto calorías, carbohidratos, azúcares o cafeína por porción. Aunque está clasificado como “sin azúcar”, debe revisarse la etiqueta si se necesita un dato nutricional exacto.",
+    "compare": [
+      "Combina café y cacao en formato instantáneo.",
+      "Incluye Ganoderma lucidum, un ingrediente poco común en mochas convencionales.",
+      "No se puede afirmar que sea nutricionalmente mejor que un mocha de supermercado sin comparar ambas etiquetas y porciones."
+    ],
+    "science": [
+      {
+        "level": "Sólida para cafeína",
+        "title": "Alerta",
+        "text": "La evidencia del café cafeinado apoya un aumento temporal de alerta. La magnitud depende de la dosis de cafeína, que no está publicada en texto para este producto.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/30274327/"
+      },
+      {
+        "level": "Insuficiente para prevención",
+        "title": "Ganoderma",
+        "text": "No hay evidencia suficiente para afirmar prevención de enfermedades por consumir esta bebida.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40510787/"
+      }
+    ],
+    "source": "https://ganoitouchpanama.com/producto/mocha-rico/"
+  },
+  "pioir-shoko-rico": {
+    "name": "PIOIR Shoko Rico",
+    "line": "PIOIR · Sin azúcar",
+    "image": "assets/pioir-shoko-rico.png",
+    "summary": "Bebida instantánea de cacao con crema, leche y extracto de Ganoderma lucidum, catalogada en la línea sin azúcar.",
+    "presentation": "Caja con 20 sobres · Peso neto 360 g",
+    "pv": "17",
+    "cv": "15.6",
+    "ingredients": [
+      "Crema no láctea",
+      "Cacao en polvo",
+      "Crema espumante",
+      "Leche en polvo",
+      "Extracto de malta (cebada)",
+      "Aroma de vainilla",
+      "Extracto de Ganoderma lucidum"
+    ],
+    "prep": [
+      "Vaciar un sobre en una taza de 6–8 oz.",
+      "Agregar agua caliente.",
+      "Mezclar y disfrutar.",
+      "Conservar en lugar fresco y seco."
+    ],
+    "allergens": "La lista publicada contiene leche y cebada; verifique el envase vigente para el aviso completo de alérgenos.",
+    "nutrition": "No hay tabla nutricional completa en texto en la página oficial. La clasificación “sin azúcar” debe contrastarse con la etiqueta para conocer carbohidratos y azúcares totales.",
+    "compare": [
+      "Es una alternativa instantánea de chocolate con Ganoderma y formato en sobres.",
+      "El término “sin azúcar” no significa automáticamente cero carbohidratos o cero calorías; la comparación real debe hacerse por porción con la etiqueta.",
+      "No se atribuyen efectos de prevención o tratamiento."
+    ],
+    "science": [
+      {
+        "level": "Insuficiente para prevención",
+        "title": "Ganoderma lucidum",
+        "text": "La evidencia clínica humana no justifica afirmar que Shoko Rico prevenga enfermedades o fortalezca de forma garantizada el sistema inmune.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40872598/"
+      }
+    ],
+    "source": "https://ganoitouchpanama.com/producto/pioir-ganoderma-shoko-rico/"
+  },
+  "luvoco-suave": {
+    "name": "LUVOCO Cápsula Suave",
+    "line": "LUVOCO · Café en cápsula",
+    "image": "assets/luvoco-suave.png",
+    "summary": "Café en cápsula del sistema LUVOCO con perfil de tostado suave y extracto de Ganoderma.",
+    "presentation": "Caja con 15 cápsulas",
+    "pv": "15",
+    "cv": "14",
+    "ingredients": [
+      "La página oficial describe café y extracto de Ganoderma; la lista completa de ingredientes no aparece en texto en la sección consultada."
+    ],
+    "prep": [
+      "Usar con el sistema/máquina LUVOCO compatible siguiendo las instrucciones del equipo.",
+      "Consumir como bebida de café recién preparada."
+    ],
+    "allergens": "Revisar la caja vigente; la página pública no muestra un aviso de alérgenos completo en texto.",
+    "nutrition": "No se publica en texto una tabla nutricional ni miligramos de cafeína por cápsula.",
+    "compare": [
+      "Frente a cápsulas de café convencionales, añade Ganoderma como componente diferencial.",
+      "Su perfil suave está pensado para quien prioriza menor intensidad de tostado.",
+      "La marca indica mayor cafeína relativa frente a tostados más oscuros, pero no publica miligramos por cápsula; por eso no se cuantifica en ESTALLA."
+    ],
+    "science": [
+      {
+        "level": "Sólida para cafeína",
+        "title": "Cafeína y alerta",
+        "text": "La cafeína puede elevar temporalmente la alerta y el rendimiento de atención. Sin una cifra de cafeína por cápsula no se puede estimar el efecto concreto.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/30274327/"
+      },
+      {
+        "level": "Insuficiente para prevención",
+        "title": "Ganoderma",
+        "text": "No se afirma prevención de enfermedades por el Ganoderma de la cápsula.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/25686270/"
+      }
+    ],
+    "source": "https://ganoitouchpanama.com/producto/luvoco-suave/"
+  },
+  "luvoco-medio": {
+    "name": "LUVOCO Cápsula Medio",
+    "line": "LUVOCO · Café en cápsula",
+    "image": "assets/luvoco-medio.png",
+    "summary": "Café en cápsula de tostado medio, descrito por la empresa como un equilibrio entre suavidad e intensidad, con Ganoderma.",
+    "presentation": "Caja con 15 cápsulas",
+    "pv": "15",
+    "cv": "14",
+    "ingredients": [
+      "Café y extracto de Ganoderma según la descripción pública; confirmar lista completa en el envase."
+    ],
+    "prep": [
+      "Usar con el sistema/máquina LUVOCO compatible.",
+      "Seguir las indicaciones del equipo para extracción."
+    ],
+    "allergens": "Consultar el envase vigente.",
+    "nutrition": "No se publica en texto la tabla nutricional ni la cafeína por cápsula.",
+    "compare": [
+      "Perfil intermedio para quien no quiere un tostado tan ligero ni tan intenso.",
+      "Diferenciador principal frente a cápsulas estándar: inclusión de Ganoderma.",
+      "No hay evidencia para afirmar que sea médicamente superior a café convencional."
+    ],
+    "science": [
+      {
+        "level": "Sólida para cafeína",
+        "title": "Cafeína",
+        "text": "La cafeína puede mejorar temporalmente alerta y atención; no se conoce la dosis exacta por cápsula en la ficha pública.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/30274327/"
+      },
+      {
+        "level": "Insuficiente para prevención",
+        "title": "Ganoderma",
+        "text": "No se atribuyen efectos preventivos a la cápsula.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40510787/"
+      }
+    ],
+    "source": "https://ganoitouchpanama.com/producto/luvoco-medio/"
+  },
+  "luvoco-fuerte": {
+    "name": "LUVOCO Cápsula Fuerte",
+    "line": "LUVOCO · Café en cápsula",
+    "image": null,
+    "summary": "Café en cápsula de perfil intenso/tostado oscuro con Ganoderma.",
+    "presentation": "Caja con 15 cápsulas",
+    "pv": "15",
+    "cv": "14",
+    "ingredients": [
+      "Café y extracto de Ganoderma según la descripción pública; revisar el envase para la lista definitiva."
+    ],
+    "prep": [
+      "Usar con el sistema/máquina LUVOCO compatible.",
+      "Seguir las indicaciones de la máquina para la extracción."
+    ],
+    "allergens": "Consultar el envase vigente.",
+    "nutrition": "La página oficial no publica en texto la tabla nutricional ni la cafeína exacta. La propia descripción afirma que el tostado fuerte tiene una disminución sustancial de cafeína frente a tostados claros, pero no cuantifica el dato.",
+    "compare": [
+      "Perfil de sabor más intenso y tostado.",
+      "Incluye Ganoderma, a diferencia de la mayoría de cápsulas tradicionales.",
+      "La intensidad de sabor no equivale necesariamente a más cafeína."
+    ],
+    "science": [
+      {
+        "level": "Sólida para cafeína",
+        "title": "Cafeína",
+        "text": "Los efectos de cafeína dependen de la cantidad consumida, no de que el café se perciba más “fuerte”. Sin mg/cápsula no se puede estimar el efecto.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/30274327/"
+      },
+      {
+        "level": "Insuficiente para prevención",
+        "title": "Ganoderma",
+        "text": "No se afirma que el producto prevenga enfermedades.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/25686270/"
+      }
+    ],
+    "source": "https://ganoitouchpanama.com/producto/luvoco-fuerte/"
+  },
+  "reskine-colageno": {
+    "name": "Reskine Collagen Drink",
+    "line": "Reskine · Colágeno",
+    "image": "assets/reskine-colageno.png",
+    "summary": "Bebida con colágeno de pescado, quinoa líquida, concentrado de jugo de manzana y otros ingredientes según la descripción oficial.",
+    "presentation": "Caja con 10 sobres",
+    "pv": "31",
+    "cv": "27.6",
+    "ingredients": [
+      "Colágeno de pescado",
+      "Quinoa líquida",
+      "Concentrado de jugo de manzana",
+      "Betaglucanos de Ganoderma lucidum",
+      "Sabores/frutas descritos por la empresa",
+      "Extracto de goji",
+      "Aloe vera",
+      "Espinaca en polvo"
+    ],
+    "prep": [
+      "La página pública consultada no muestra en texto un modo de preparación completo. Seguir las instrucciones del envase vigente."
+    ],
+    "allergens": "Contiene colágeno de pescado; las personas con alergia a pescado deben revisar la etiqueta y consultar antes de consumir.",
+    "nutrition": "La página oficial muestra una imagen de “Nutrition Facts”, pero los valores no están expuestos en texto accesible. ESTALLA no transcribe cifras que no pueda verificar.",
+    "compare": [
+      "Frente a un colágeno simple del supermercado, combina colágeno con otros ingredientes en una bebida multicomponente.",
+      "No puede afirmarse que sea “más potente” sin conocer y comparar la dosis de colágeno por porción.",
+      "La elección debe comparar dosis de colágeno, azúcar, calorías, alérgenos, precio por porción y preferencia de formato."
+    ],
+    "science": [
+      {
+        "level": "Moderada para colágeno oral en general",
+        "title": "Piel: hidratación y elasticidad",
+        "text": "Meta-análisis de ensayos aleatorizados han encontrado mejoras en hidratación y elasticidad de la piel con suplementos orales de colágeno. Eso no garantiza el mismo resultado con Reskine: la dosis específica de colágeno por sobre no está publicada en texto en la ficha consultada.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40324552/"
+      },
+      {
+        "level": "No es prevención",
+        "title": "Alcance de la evidencia",
+        "text": "Estos estudios evalúan medidas de piel; no justifican afirmar que la bebida prevenga enfermedades.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37432180/"
+      }
+    ],
+    "source": "https://ganoitouchpanama.com/producto/reskine-collagen-drink/"
+  },
+  "capsulas-excellium": {
+    "name": "Cápsulas Excellium",
+    "line": "PIOIR · Suplemento",
+    "image": null,
+    "summary": "Suplemento en cápsulas cuyo ingrediente publicado es micelio de Reishi (Ganoderma lucidum).",
+    "presentation": "Frasco con 90 cápsulas",
+    "pv": "41",
+    "cv": "34.5",
+    "ingredients": [
+      "Reishi (Ganoderma lucidum), micelio"
+    ],
+    "prep": [
+      "La página pública consultada no muestra en texto una pauta de dosis. Usar únicamente según la etiqueta oficial vigente."
+    ],
+    "allergens": "Consultar etiqueta vigente y revisar posibles interacciones si se toman medicamentos.",
+    "nutrition": "No se publica en texto una tabla nutricional o cantidad de Ganoderma por cápsula en la ficha consultada.",
+    "compare": [
+      "Su diferencia respecto a suplementos comunes es la fuente específica declarada: micelio de Ganoderma lucidum.",
+      "Para comparar con otro suplemento se necesita conocer mg por cápsula, estandarización y composición; la ficha pública no aporta esos datos en texto.",
+      "No se considera un medicamento y no debe comercializarse como tratamiento."
+    ],
+    "science": [
+      {
+        "level": "Evidencia clínica limitada",
+        "title": "Ganoderma lucidum",
+        "text": "Una revisión de 2025 concluyó que puede haber efectos modestos en algunos índices, pero la certeza de la evidencia es muy baja. Una revisión Cochrane no respaldó su uso para tratar factores de riesgo cardiovascular en diabetes tipo 2.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40510787/"
+      },
+      {
+        "level": "Seguridad: prudencia",
+        "title": "Interacciones y efectos adversos",
+        "text": "Revisiones recientes de productos naturales señalan que la seguridad y las interacciones de Ganoderma no están completamente caracterizadas. Si se usan medicamentos, embarazo/lactancia o existe enfermedad crónica, conviene consultar a un profesional.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40872598/"
+      }
+    ],
+    "source": "https://ganoitouchpanama.com/producto/capsulas-pioir-excellium/"
+  },
+  "capsulas-ganoderma": {
+    "name": "Cápsulas Ganoderma",
+    "line": "PIOIR · Suplemento",
+    "image": null,
+    "summary": "Suplemento cuyo ingrediente publicado es Reishi (Ganoderma lucidum) de cuerpo fructífero.",
+    "presentation": "Presentación en cápsulas; confirmar cantidad del envase vigente",
+    "pv": "—",
+    "cv": "34.5",
+    "ingredients": [
+      "Reishi (Ganoderma lucidum), cuerpo fructífero"
+    ],
+    "prep": [
+      "Seguir únicamente la dosis indicada en la etiqueta vigente; la web pública consultada no muestra la pauta en texto."
+    ],
+    "allergens": "Consultar la etiqueta. Si se usan medicamentos o existen condiciones médicas, consultar a un profesional antes de usar suplementos de hongos medicinales.",
+    "nutrition": "La ficha pública consultada no muestra cantidad en mg por cápsula ni una tabla nutricional completa en texto.",
+    "compare": [
+      "Frente a Excellium, la diferencia publicada es la parte del hongo utilizada: cuerpo fructífero frente a micelio.",
+      "No se puede concluir que una presentación sea superior sin estandarización, dosis y ensayos comparativos.",
+      "No debe venderse como prevención o tratamiento de enfermedad."
+    ],
+    "science": [
+      {
+        "level": "Insuficiente para prevención",
+        "title": "Ganoderma lucidum",
+        "text": "La evidencia humana no permite afirmar que las cápsulas prevengan cáncer, diabetes, enfermedad cardiovascular u otras enfermedades.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/25686270/"
+      },
+      {
+        "level": "Calidad de evidencia baja",
+        "title": "Revisión reciente",
+        "text": "Una revisión de 2025 reportó posibles efectos modestos en algunos resultados, pero calificó la calidad global como muy baja.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40510787/"
+      }
+    ],
+    "source": "https://ganoitouchpanama.com/producto/capsulas-pioir-ganoderma/"
+  },
+  "gano-plus": {
+    "name": "Gano Plus",
+    "line": "Gano Plus · Suplemento",
+    "image": null,
+    "summary": "Suplemento en cápsulas comercializado por Gano iTouch. La página pública promociona bienestar y energía, pero no expone en texto una lista completa de ingredientes ni dosis.",
+    "presentation": "Confirmar presentación y dosis en el envase vigente",
+    "pv": "105",
+    "cv": "115",
+    "ingredients": [
+      "La página oficial consultada no publica en texto una lista completa verificable de ingredientes."
+    ],
+    "prep": [
+      "Seguir exclusivamente la indicación del envase vigente."
+    ],
+    "allergens": "Consultar etiqueta y asesoramiento profesional si se usan medicamentos o existen condiciones de salud.",
+    "nutrition": "No hay tabla nutricional completa accesible en texto en la ficha consultada.",
+    "compare": [
+      "No es responsable compararlo con otros suplementos sin conocer composición y dosis exactas.",
+      "ESTALLA no repetirá afirmaciones generales de “fortalecer el sistema inmune” como hecho clínico sin evidencia específica del producto.",
+      "La comparación debe hacerse por ingredientes, dosis, certificaciones, costo por dosis y evidencia disponible."
+    ],
+    "science": [
+      {
+        "level": "No verificado para este producto",
+        "title": "Afirmaciones de inmunidad/energía",
+        "text": "La página comercial hace afirmaciones generales, pero sin una composición y dosis completas no es posible vincularlas a ensayos clínicos del producto. Por eso ESTALLA no las presenta como beneficios comprobados.",
+        "url": "https://ods.od.nih.gov/"
+      }
+    ],
+    "source": "https://ganoitouchpanama.com/producto/gano-plus/"
+  }
+}
