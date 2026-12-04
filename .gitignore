@@ -10,9 +10,9 @@ Thumbs.db
 *.log
 
 # Material técnico y documentación: se queda solo en la copia local, no en el repositorio
-README.md
-docs/
-scripts/
-.github/workflows/ci.yml
-.env.example
-wrangler.jsonc
+/README.md
+/docs/
+/scripts/
+/.github/workflows/ci.yml
+/.env.example
+/wrangler.jsonc
