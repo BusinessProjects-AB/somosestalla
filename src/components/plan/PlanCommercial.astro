@@ -1,0 +1,101 @@
+---
+import { starterPacks, statusLabels } from '../../data/business';
+
+const steps = [
+  { from: 1, kind: 'purchase', t: 'Compras a precio de afiliado', d: 'Pagas el producto a la empresa. Ese dinero sale de tu bolsillo antes de vender nada.' },
+  { from: 2, kind: 'person', t: 'Vendes a precio de cliente', d: 'Un cliente te paga el producto. Tú fijas o acuerdas el precio de venta.' },
+  { from: 3, kind: 'money', t: 'Diferencia de precio', d: 'Precio de venta menos lo que pagaste: es tu margen bruto. No lo paga la empresa, lo paga el cliente.' },
+  { from: 4, kind: 'cost', t: 'Menos tus gastos', d: 'Envíos, transporte, muestras que regalas, producto que consumes tú y tu tiempo. Lo que queda es tu ganancia real.' },
+];
+---
+
+<section class="module" id="ganancia-comercial" aria-labelledby="m1-title">
+  <header class="m-head">
+    <p class="m-n">Módulo 4</p>
+    <h2 id="m1-title">Ganancia comercial</h2>
+    <p class="lead">La única forma de ganar que no depende de tener equipo: vender producto por encima de lo que te costó.</p>
+  </header>
+
+  <div data-stepper class="m-body">
+    <ol class="chain" aria-label="Cómo se forma la ganancia comercial">
+      {
+        steps.map((s, i) => (
+          <li class={`c c--${s.kind}`} data-from={s.from}>
+            <span class="c__op" aria-hidden="true">{i === 0 ? '' : i === 3 ? '−' : i === 2 ? '=' : '→'}</span>
+            <span class="c__t">{s.t}</span>
+          </li>
+        ))
+      }
+    </ol>
+    <ol class="step-texts" aria-live="polite">
+      {steps.map((s, i) => <li data-step-text={i + 1}><strong>{s.t}.</strong> {s.d}</li>)}
+    </ol>
+    <div class="stepper-controls" data-controls hidden>
+      <button type="button" class="btn btn--ghost btn--small" data-prev>Anterior</button>
+      <button type="button" class="btn btn--small" data-next>Siguiente paso</button>
+      <output data-step-label></output>
+    </div>
+  </div>
+
+  <div class="note note--pending">
+    <strong>Porcentajes indicados en la reunión <span class="tag tag--pendiente">{statusLabels.pendiente}</span></strong>
+    <p>
+      Se mencionó una ganancia comercial de {starterPacks.map((p) => `${Math.round(p.commercialMarginStated * 100)} % con ${p.id}`).join(', ')}.
+      No aparece en la hoja oficial y falta saber sobre qué se calcula: el costo, el precio de venta u otra base. Hasta
+      confirmarlo no publico ningún cálculo de reventa.
+    </p>
+    <p>
+      Importante: comprar un paquete no es “recuperar” dinero. Solo hay ganancia si vendes, y después de descontar tus
+      gastos. Si consumes el producto, es un gasto de consumo.
+    </p>
+  </div>
+</section>
+
+<style>
+  .chain {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.75rem;
+  }
+  .c {
+    --c: var(--c-purchase);
+    border: 2px solid var(--c);
+    background: var(--paper);
+    border-radius: var(--radius);
+    padding: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 84px;
+    font-weight: 650;
+  }
+  .c--person {
+    --c: var(--c-person);
+  }
+  .c--money {
+    --c: var(--c-money);
+  }
+  .c--cost {
+    --c: var(--c-pending);
+    border-style: dashed;
+  }
+  .c__op {
+    font-size: 1.6rem;
+    color: var(--c);
+    font-weight: 700;
+  }
+  .c__op:empty {
+    display: none;
+  }
+  @media (max-width: 760px) {
+    .chain {
+      grid-template-columns: 1fr;
+    }
+    .c {
+      min-height: 56px;
+    }
+  }
+</style>

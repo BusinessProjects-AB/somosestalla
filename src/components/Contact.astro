@@ -1,0 +1,241 @@
+---
+import { site, whatsappUrl } from '../data/site';
+import { url } from '../lib/url';
+
+const templates = {
+  producto:
+    'Hola, vi tu página. Quisiera saber más sobre los productos. Mi pregunta es: ',
+  negocio:
+    'Hola, vi tu página. Quiero entender mejor el negocio antes de decidir. Mi pregunta es: ',
+};
+const enabled = whatsappUrl('x') !== null;
+const extra = [
+  ['Correo', site.contact.email ? `mailto:${site.contact.email}` : null],
+  ['Instagram', site.contact.instagram],
+  ['TikTok', site.contact.tiktok],
+  ['YouTube', site.contact.youtube],
+].filter((x): x is [string, string] => typeof x[1] === 'string');
+---
+
+<section class="section contact" id="contacto" aria-labelledby="contact-title">
+  <div class="wrap grid">
+    <div class="reveal">
+      <p class="eyebrow">Conversemos</p>
+      <h2 id="contact-title">Pregúntame lo que necesites saber.</h2>
+      <p class="lead">
+        Elige el tema, ajusta el mensaje y envíalo tú desde WhatsApp. No guardo nada en esta página y no te agrego a
+        listas.
+      </p>
+      <ul class="promise">
+        <li>Si preguntas por productos, te hablo de productos.</li>
+        <li>Si preguntas por el negocio, te doy cifras con su fuente y te digo lo que no sé.</li>
+        <li>Puedes decir “no, gracias” cuando quieras.</li>
+      </ul>
+    </div>
+
+    <form class="box reveal" data-wa-form data-number={site.contact.whatsapp ?? ''}>
+      <fieldset class="topics">
+        <legend>Tema de tu consulta</legend>
+        <label>
+          <input type="radio" name="topic" value="producto" checked data-template={templates.producto} />
+          <span>Consulta de producto</span>
+        </label>
+        <label>
+          <input type="radio" name="topic" value="negocio" data-template={templates.negocio} />
+          <span>Consulta de negocio</span>
+        </label>
+      </fieldset>
+
+      <label class="msg-label" for="wa-message">Tu mensaje (puedes editarlo)</label>
+      <textarea id="wa-message" name="message" rows="5" maxlength="1000" data-wa-message>{templates.producto}</textarea>
+      <p class="hint">No incluyas datos sensibles: ni documentos, ni datos bancarios, ni información de salud.</p>
+
+      {
+        enabled ? (
+          <a class="btn btn--green wa" href={whatsappUrl(templates.producto)} data-wa-link rel="noopener" target="_blank">
+            Abrir WhatsApp con este mensaje
+          </a>
+        ) : (
+          <>
+            <button class="btn btn--green wa" type="button" disabled aria-describedby="wa-off">
+              Abrir WhatsApp con este mensaje
+            </button>
+            <p class="note note--draft" id="wa-off">
+              <strong>[PENDIENTE: número de WhatsApp]</strong>
+              Botón deshabilitado en el borrador porque aún no hay un número confirmado. Para activarlo, completa{' '}
+              <code>contact.whatsapp</code> en <code>src/data/site.ts</code>.
+            </p>
+          </>
+        )
+      }
+
+      {
+        extra.length > 0 && (
+          <p class="alt">
+            También:{' '}
+            {extra.map(([label, href], i) => (
+              <>
+                {i > 0 && ' · '}
+                <a href={href} rel="noopener">
+                  {label}
+                </a>
+              </>
+            ))}
+          </p>
+        )
+      }
+      <p class="fine">
+        WhatsApp es un servicio de Meta: al enviar, se aplican sus condiciones. Más en <a href={url('/privacidad/')}
+          >privacidad</a
+        >.
+      </p>
+    </form>
+  </div>
+</section>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-wa-form]');
+  if (form) {
+    const number = form.dataset.number ?? '';
+    const textarea = form.querySelector<HTMLTextAreaElement>('[data-wa-message]');
+    const link = form.querySelector<HTMLAnchorElement>('[data-wa-link]');
+    const radios = form.querySelectorAll<HTMLInputElement>('input[name="topic"]');
+    let lastTemplate = textarea?.value ?? '';
+
+    const update = () => {
+      if (link && textarea && /^\d{8,15}$/.test(number)) {
+        link.href = `https://wa.me/${number}?text=${encodeURIComponent(textarea.value.trim())}`;
+      }
+    };
+    radios.forEach((r) =>
+      r.addEventListener('change', () => {
+        if (!textarea) return;
+        const tpl = r.dataset.template ?? '';
+        // Solo reemplaza el texto si la persona no lo ha editado.
+        if (textarea.value === lastTemplate || textarea.value.trim() === '') {
+          textarea.value = tpl;
+        }
+        lastTemplate = tpl;
+        update();
+      }),
+    );
+    textarea?.addEventListener('input', update);
+    // Enlaces con data-topic="producto|negocio" preseleccionan el tema.
+    document.querySelectorAll<HTMLAnchorElement>('a[data-topic]').forEach((a) =>
+      a.addEventListener('click', () => {
+        const r = form.querySelector<HTMLInputElement>(`input[value="${a.dataset.topic}"]`);
+        if (r && !r.checked) {
+          r.checked = true;
+          r.dispatchEvent(new Event('change'));
+        }
+      }),
+    );
+    update();
+  }
+</script>
+
+<style>
+  .contact {
+    background: var(--cream);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 6vw, 5rem);
+    align-items: start;
+  }
+  .promise {
+    padding-left: 1.2rem;
+    display: grid;
+    gap: 0.4rem;
+  }
+  .box {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: clamp(1.25rem, 4vw, 2rem);
+    box-shadow: var(--shadow);
+  }
+  .topics {
+    border: 0;
+    padding: 0;
+    margin: 0 0 1.25rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+  }
+  legend {
+    font-weight: 650;
+    margin-bottom: 0.6rem;
+  }
+  .topics label {
+    position: relative;
+  }
+  .topics input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    margin: 0;
+    cursor: pointer;
+  }
+  .topics span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 52px;
+    padding: 0.6rem;
+    border: 2px solid var(--line);
+    border-radius: var(--radius);
+    font-weight: 600;
+  }
+  .topics input:checked + span {
+    border-color: var(--green);
+    background: #eaf1ec;
+    color: var(--green);
+  }
+  .topics input:focus-visible + span {
+    box-shadow: var(--focus);
+  }
+  .msg-label {
+    display: block;
+    font-weight: 650;
+    margin-bottom: 0.4rem;
+  }
+  textarea {
+    width: 100%;
+    font: inherit;
+    padding: 0.8rem 0.9rem;
+    border: 2px solid var(--line);
+    border-radius: var(--radius);
+    background: #fff;
+    color: var(--ink);
+    resize: vertical;
+  }
+  textarea:focus-visible {
+    border-color: var(--green);
+  }
+  .hint,
+  .fine,
+  .alt {
+    font-size: 0.86rem;
+    color: var(--muted);
+  }
+  .wa {
+    width: 100%;
+    margin-top: 0.5rem;
+  }
+  .note {
+    font-size: 0.9rem;
+  }
+  @media (max-width: 860px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 420px) {
+    .topics {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

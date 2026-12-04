@@ -1,0 +1,159 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import { products, categoryLabels, SUPPLEMENT_NOTICE, type ProductCategory } from '../../data/products';
+import { url } from '../../lib/url';
+
+const cats = Object.keys(categoryLabels) as ProductCategory[];
+---
+
+<Base
+  title="Productos"
+  description="Cafés instantáneos y en cápsula con extracto de ganoderma, bebidas y suplementos de Gano iTouch Panamá: ingredientes, preparación y presentación."
+>
+  <section class="wrap head">
+    <p class="eyebrow">Productos</p>
+    <h1>Qué hay en cada caja.</h1>
+    <p class="lead">
+      Ingredientes, presentación y preparación según las fichas oficiales. Puedes informarte y comprar producto sin
+      tener nada que ver con el negocio.
+    </p>
+    <div class="filters" role="group" aria-label="Filtrar por tipo" data-filters hidden>
+      <button type="button" aria-pressed="true" data-cat="all">Todos</button>
+      {cats.map((c) => <button type="button" aria-pressed="false" data-cat={c}>{categoryLabels[c]}</button>)}
+    </div>
+  </section>
+
+  <section class="wrap">
+    <ul class="grid" data-grid>
+      {
+        products.map((p) => (
+          <li data-cat={p.category}>
+            <a href={url(`/productos/${p.slug}/`)}>
+              <div class="pic">
+                <Image src={p.image} alt={`Empaque de ${p.name}`} width={300} height={300} loading="lazy" />
+              </div>
+              <p class="cat">{categoryLabels[p.category]}</p>
+              <h2>{p.name}</h2>
+              <p class="sum">{p.summary}</p>
+              <p class="meta">{p.presentation ?? 'Presentación: ver ficha oficial'}</p>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="fine" data-empty hidden>No hay productos en este filtro.</p>
+    <div class="note">
+      <strong>Precios</strong>
+      <p>
+        La web oficial no muestra precios por caja. Te digo el precio vigente por WhatsApp, sin compromiso.
+        <a href={url('/#contacto')} data-topic="producto">Preguntar precio</a>
+      </p>
+    </div>
+    <p class="fine">{SUPPLEMENT_NOTICE} Fotos de empaque tomadas de la web oficial; el envase vigente puede variar.</p>
+  </section>
+</Base>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('[data-filters]');
+  const items = document.querySelectorAll<HTMLElement>('[data-grid] > li');
+  const empty = document.querySelector<HTMLElement>('[data-empty]');
+  if (bar) {
+    bar.hidden = false;
+    bar.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-cat]');
+      if (!btn) return;
+      const cat = btn.dataset.cat;
+      bar.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      let shown = 0;
+      items.forEach((li) => {
+        const show = cat === 'all' || li.dataset.cat === cat;
+        li.hidden = !show;
+        if (show) shown += 1;
+      });
+      if (empty) empty.hidden = shown > 0;
+    });
+  }
+</script>
+
+<style>
+  .head {
+    padding-block: clamp(40px, 6vw, 80px) 2rem;
+  }
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+  }
+  .filters button {
+    font: 600 0.95rem var(--font-body);
+    min-height: 44px;
+    padding: 0.4rem 1rem;
+    border-radius: 999px;
+    border: 2px solid var(--line);
+    background: var(--paper);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .filters button[aria-pressed='true'] {
+    background: var(--coffee);
+    border-color: var(--coffee);
+    color: var(--paper);
+  }
+  .grid {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 3rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 2rem 1.5rem;
+  }
+  .grid a {
+    color: inherit;
+    text-decoration: none;
+    display: block;
+  }
+  .pic {
+    background: var(--paper);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    aspect-ratio: 1;
+    margin-bottom: 0.9rem;
+  }
+  .pic :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .cat {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 700;
+    color: var(--coffee-2);
+    margin: 0 0 0.2rem;
+  }
+  h2 {
+    font-size: 1.3rem;
+    margin-bottom: 0.35rem;
+  }
+  .sum {
+    font-size: 0.93rem;
+    color: var(--muted);
+    margin-bottom: 0.35rem;
+  }
+  .meta {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--green);
+  }
+  .grid a:hover h2 {
+    text-decoration: underline;
+  }
+  .fine {
+    font-size: 0.85rem;
+    color: var(--muted);
+    padding-bottom: var(--section);
+  }
+</style>

@@ -1,0 +1,57 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+
+<Base title="Privacidad" description="Qué datos trata este sitio: ninguno propio. Sin cookies, sin rastreadores y sin formularios.">
+  <article class="wrap legal">
+    <p class="eyebrow">Privacidad</p>
+    <h1>Esta página no recoge tus datos.</h1>
+    <ul>
+      <li>No usa cookies, píxeles, analítica ni rastreadores.</li>
+      <li>No tiene formularios que envíen información. El cuadro de mensaje solo prepara un texto en tu navegador.</li>
+      <li>
+        Si pulsas el botón de WhatsApp, se abre WhatsApp (un servicio de Meta) con tu mensaje. Tú decides si lo envías.
+        Desde ese momento se aplican las condiciones y la política de privacidad de WhatsApp.
+      </li>
+      <li>
+        El proveedor de alojamiento registra datos técnicos de cada visita, como la dirección IP, por seguridad y
+        funcionamiento. Este sitio no accede a esos registros para fines comerciales.
+      </li>
+      <li>Las fuentes tipográficas se sirven desde este mismo sitio, sin conectar con servicios de terceros.</li>
+    </ul>
+    <h2>Lo que nunca te pediré por aquí</h2>
+    <p>Documentos de identidad, datos bancarios, contraseñas ni información de salud. Los trámites de afiliación se hacen en los canales oficiales de la empresa.</p>
+    <h2>Si me escribes</h2>
+    <p>
+      Uso tu número y tus mensajes solo para responder a tu consulta. No los comparto ni te agrego a listas de
+      difusión sin que lo pidas. Puedes pedirme que borre la conversación cuando quieras.
+    </p>
+    <p class="fine">
+      Responsable: {site.owner.name ?? <mark>[PENDIENTE: nombre del responsable]</mark>}. Última revisión: {site.commercialInfoReviewedAt}.
+    </p>
+  </article>
+</Base>
+
+<style>
+  .legal {
+    padding-block: clamp(40px, 6vw, 80px) var(--section);
+    max-width: 760px;
+  }
+  ul {
+    padding-left: 1.2rem;
+    display: grid;
+    gap: 0.6rem;
+  }
+  h2 {
+    margin-top: 2.5rem;
+  }
+  .fine {
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin-top: 2rem;
+  }
+  mark {
+    background: #f6d3c5;
+  }
+</style>

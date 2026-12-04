@@ -1,0 +1,359 @@
+---
+import { binary, starterPacks, statusLabels, repurchase } from '../../data/business';
+
+const P = { tu: [180, 40], ana: [90, 140], beto: [270, 140], carla: [45, 240], dani: [135, 240] } as const;
+const stepsText = [
+  'Tú ocupas una posición con dos lados debajo: izquierdo y derecho.',
+  'Ana se afilia con tu patrocinio y se coloca a tu izquierda. Línea punteada: patrocinio. Línea gris: colocación.',
+  'Beto también se afilia con tu patrocinio y se coloca a tu derecha.',
+  'Carla se afilia con el patrocinio de Ana y se coloca debajo de Ana. Sigue estando en tu lado izquierdo.',
+  'Dani se afilia con tu patrocinio, pero se coloca debajo de Ana. Patrocinio y colocación pueden ser distintos.',
+  'Para el binario cuenta la colocación: el consumo de Ana, Carla y Dani suma puntos en tu lado izquierdo; el de Beto, en el derecho.',
+];
+const addButtons = [
+  ...starterPacks.map((p) => ({ label: p.id, cv: p.cv })),
+  { label: 'Recompra', cv: repurchase.derivedCvPerSide },
+];
+---
+
+<section class="module" id="binario" aria-labelledby="m3-title">
+  <header class="m-head">
+    <p class="m-n">Módulo 2</p>
+    <h2 id="m3-title">Colocación y volumen binario</h2>
+    <p class="lead">
+      El binario no mira quién patrocinó a quién, sino dónde quedó colocada cada persona: en tu lado izquierdo o en el
+      derecho. Paga un porcentaje de los puntos que se emparejan entre ambos lados.
+    </p>
+  </header>
+
+  <div class="m-body split" data-stepper>
+    <figure class="diagram">
+      <svg viewBox="0 0 360 330" role="img" aria-labelledby="bin-svg-title">
+        <title id="bin-svg-title">Árbol binario que distingue patrocinio y colocación</title>
+        <g stroke="#b9a88f" stroke-width="3">
+          <line data-from="2" x1={P.tu[0]} y1={P.tu[1]} x2={P.ana[0]} y2={P.ana[1]}></line>
+          <line data-from="3" x1={P.tu[0]} y1={P.tu[1]} x2={P.beto[0]} y2={P.beto[1]}></line>
+          <line data-from="4" x1={P.ana[0]} y1={P.ana[1]} x2={P.carla[0]} y2={P.carla[1]}></line>
+          <line data-from="5" x1={P.ana[0]} y1={P.ana[1]} x2={P.dani[0]} y2={P.dani[1]}></line>
+        </g>
+        <g fill="none" stroke="#2c6650" stroke-width="2.5" stroke-dasharray="6 5">
+          <path data-from="2" d="M160 52 C 110 60, 80 90, 82 118"></path>
+          <path data-from="3" d="M200 52 C 250 60, 280 90, 278 118"></path>
+          <path data-from="4" d="M72 156 C 40 180, 34 200, 40 218"></path>
+          <path data-from="5" d="M196 60 C 230 140, 190 230, 158 238"></path>
+        </g>
+        <g data-from="6">
+          <rect x="6" y="276" width="168" height="46" rx="10" fill="#2c5a7a"></rect>
+          <text x="90" y="297" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Lado izquierdo</text>
+          <text x="90" y="314" text-anchor="middle" font-size="13" fill="#fff">Ana + Carla + Dani</text>
+          <rect x="186" y="276" width="168" height="46" rx="10" fill="#2c5a7a"></rect>
+          <text x="270" y="297" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Lado derecho</text>
+          <text x="270" y="314" text-anchor="middle" font-size="13" fill="#fff">Beto</text>
+        </g>
+        {
+          (
+            [
+              ['tu', 'Tú', 1, '#3a2417'],
+              ['ana', 'Ana', 2, '#2c6650'],
+              ['beto', 'Beto', 3, '#2c6650'],
+              ['carla', 'Carla', 4, '#2c6650'],
+              ['dani', 'Dani', 5, '#2c6650'],
+            ] as const
+          ).map(([k, name, from, fill]) => (
+            <g data-from={from}>
+              <circle cx={P[k][0]} cy={P[k][1]} r="22" fill={fill} />
+              <text x={P[k][0]} y={P[k][1] + 5} text-anchor="middle" font-size="14" font-weight="700" fill="#fffaf2">
+                {name}
+              </text>
+            </g>
+          ))
+        }
+      </svg>
+      <figcaption class="cap">
+        <span><svg width="26" height="8" aria-hidden="true"><line x1="0" y1="4" x2="26" y2="4" stroke="#b9a88f" stroke-width="3"></line></svg> colocación</span>
+        <span><svg width="26" height="8" aria-hidden="true"><line x1="0" y1="4" x2="26" y2="4" stroke="#2c6650" stroke-width="2.5" stroke-dasharray="6 5"></line></svg> patrocinio</span>
+        <span>Nombres de ejemplo.</span>
+      </figcaption>
+    </figure>
+    <div>
+      <ol class="step-texts" aria-live="polite">
+        {stepsText.map((t, i) => <li data-step-text={i + 1}>{t}</li>)}
+      </ol>
+      <div class="stepper-controls" data-controls hidden>
+        <button type="button" class="btn btn--ghost btn--small" data-prev>Anterior</button>
+        <button type="button" class="btn btn--small" data-next>Siguiente paso</button>
+        <output data-step-label></output>
+      </div>
+      <p class="src">Las reglas exactas de colocación de la empresa están pendientes de confirmar.</p>
+    </div>
+  </div>
+
+  <div class="explorer" data-binary>
+    <h3>Explorador de puntos</h3>
+    <p>
+      Agrega consumo a cada lado y mira qué se empareja. Empieza en cero, porque al afiliarte no hay ninguna compra
+      debajo de ti.
+    </p>
+    <div class="legs">
+      {
+        (['izq', 'der'] as const).map((side) => (
+          <div class="leg" data-leg={side}>
+            <h4>{side === 'izq' ? 'Lado izquierdo' : 'Lado derecho'}</h4>
+            <div class="adds" role="group" aria-label={`Agregar consumo al lado ${side === 'izq' ? 'izquierdo' : 'derecho'}`}>
+              {addButtons.map((b) => (
+                <button type="button" class="add" data-add={b.cv} data-label={b.label}>
+                  + {b.label} <small>{b.cv} CV</small>
+                </button>
+              ))}
+            </div>
+            <ul class="chips-out" aria-label="Consumo en este lado" />
+            <p class="total">
+              <span data-total>0</span> CV
+            </p>
+          </div>
+        ))
+      }
+    </div>
+    <div class="pair">
+      <p>
+        Puntos emparejados: <strong data-paired>0</strong> CV <span class="muted">(el lado con menos puntos)</span>
+      </p>
+      <p data-unpaired class="muted">Sin puntos sin emparejar.</p>
+      <button type="button" class="btn btn--ghost btn--small" data-reset>Vaciar</button>
+    </div>
+
+    <div class="assume">
+      <p><strong>Supuestos antes de ver una cifra</strong></p>
+      <ul>
+        <li>Solo usa la tasa que la empresa publica para tu primera compra y su duración.</li>
+        <li>No incluye topes, requisitos de calificación ni lo que pase con los puntos sin emparejar: no están publicados.</li>
+        <li>Es compensación bruta: antes de impuestos y de tus gastos.</li>
+        <li>Los puntos de cada consumo se cuentan una vez. No se repiten cada mes.</li>
+        <li>“Recompra” equivale a 4 cajas de Café 3 en 1 (56 CV). Otras combinaciones suman distinto (módulo 3).</li>
+      </ul>
+      <label for="bin-rate"><strong>Tu paquete y período</strong></label>
+      <select id="bin-rate" data-rate>
+        {starterPacks.map((p) => <option value={p.introBinaryRate}>{`Compraste ${p.id}: ${Math.round(p.introBinaryRate * 100)} % durante ${p.introBinaryMonths} meses`}</option>)}
+        <option value="">Después de ese período: tasa no publicada</option>
+      </select>
+    </div>
+    <output class="result" data-bin-result aria-live="polite">Sin puntos emparejados: compensación binaria US$0.</output>
+  </div>
+
+  <div class="note">
+    <strong>Ejemplo de la hoja oficial <span class="tag tag--ejemplo-oficial">{statusLabels['ejemplo-oficial']}</span></strong>
+    <p>
+      Un ESP3 en cada lado empareja {binary.example.pairedPoints} puntos; al {Math.round(binary.example.rate * 100)} % son
+      US${binary.example.amountUsd}. La hoja después multiplica por 31 parejas, que supone 31 compras de ESP3 en cada lado:
+      no es una expectativa razonable para quien empieza.
+    </p>
+  </div>
+  <div class="note note--pending">
+    <strong>Pendiente de confirmar <span class="tag tag--pendiente">{statusLabels.pendiente}</span></strong>
+    <ul>{binary.pending.map((p) => <li>{p}</li>)}</ul>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-binary]');
+  const MAX = 15;
+  const state: Record<'izq' | 'der', { label: string; cv: number }[]> = { izq: [], der: [] };
+  const fmt = (n: number) => `US$${n.toLocaleString('es-PA', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  const num = (n: number) => n.toLocaleString('es-PA', { maximumFractionDigits: 1 });
+
+  function render() {
+    if (!root) return;
+    const totals = { izq: 0, der: 0 };
+    (['izq', 'der'] as const).forEach((side) => {
+      const leg = root.querySelector<HTMLElement>(`[data-leg="${side}"]`);
+      if (!leg) return;
+      const list = leg.querySelector('ul');
+      if (list) {
+        list.replaceChildren(
+          ...state[side].map((p) => {
+            const li = document.createElement('li');
+            li.textContent = `${p.label} · ${num(p.cv)}`;
+            return li;
+          }),
+        );
+      }
+      totals[side] = state[side].reduce((a, p) => a + p.cv, 0);
+      const t = leg.querySelector('[data-total]');
+      if (t) t.textContent = num(totals[side]);
+      leg.querySelectorAll<HTMLButtonElement>('[data-add]').forEach((b) => (b.disabled = state[side].length >= MAX));
+    });
+    const paired = Math.min(totals.izq, totals.der);
+    const diff = Math.abs(totals.izq - totals.der);
+    const pairedEl = root.querySelector('[data-paired]');
+    if (pairedEl) pairedEl.textContent = num(paired);
+    const un = root.querySelector('[data-unpaired]');
+    if (un) {
+      un.textContent =
+        diff === 0
+          ? 'Sin puntos sin emparejar.'
+          : `${num(diff)} CV quedan sin emparejar en el lado ${totals.izq > totals.der ? 'izquierdo' : 'derecho'}. Qué ocurre con ellos está pendiente de confirmar.`;
+    }
+    const rateRaw = root.querySelector<HTMLSelectElement>('[data-rate]')?.value ?? '';
+    const out = root.querySelector<HTMLOutputElement>('[data-bin-result]');
+    if (!out) return;
+    if (paired === 0) {
+      out.textContent = 'Sin puntos emparejados: compensación binaria US$0.';
+      out.dataset.kind = 'zero';
+    } else if (rateRaw === '') {
+      out.textContent = `${num(paired)} CV emparejados. No hay tasa publicada para este período, así que no se calcula un monto.`;
+      out.dataset.kind = 'pending';
+    } else {
+      const rate = Number(rateRaw);
+      out.textContent = `${num(paired)} CV emparejados × ${Math.round(rate * 100)} % = ${fmt(paired * rate)} de compensación bruta, una vez, si cumples los requisitos.`;
+      out.dataset.kind = 'ok';
+    }
+  }
+
+  root?.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('button');
+    if (!btn) return;
+    if (btn.hasAttribute('data-reset')) {
+      state.izq = [];
+      state.der = [];
+    } else if (btn.dataset.add) {
+      const side = btn.closest<HTMLElement>('[data-leg]')?.dataset.leg as 'izq' | 'der' | undefined;
+      if (side && state[side].length < MAX) state[side].push({ label: btn.dataset.label ?? '', cv: Number(btn.dataset.add) });
+    }
+    render();
+  });
+  root?.querySelector('[data-rate]')?.addEventListener('change', render);
+  render();
+</script>
+
+<style>
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 380px) 1fr;
+    gap: 2rem;
+    align-items: start;
+  }
+  .diagram {
+    margin: 0;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 1rem;
+  }
+  .cap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-top: 0.5rem;
+  }
+  .cap span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .cap svg {
+    display: inline;
+  }
+  .src {
+    font-size: 0.88rem;
+    color: var(--muted);
+    margin-top: 1rem;
+  }
+  .legs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .leg {
+    border: 2px solid var(--c-points);
+    border-radius: var(--radius);
+    padding: 1rem;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+  }
+  .leg h4 {
+    margin: 0 0 0.75rem;
+    font-family: var(--font-body);
+    color: var(--c-points);
+  }
+  .adds {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .add {
+    font: 600 0.9rem/1.1 var(--font-body);
+    min-height: 44px;
+    padding: 0.4rem 0.7rem;
+    border-radius: 10px;
+    border: 2px solid var(--c-purchase);
+    background: #fdf6ea;
+    color: #6d420f;
+    cursor: pointer;
+  }
+  .add small {
+    display: block;
+    font-weight: 500;
+  }
+  .add:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .chips-out {
+    list-style: none;
+    padding: 0;
+    margin: 0.9rem 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    min-height: 2rem;
+  }
+  .chips-out :global(li) {
+    background: var(--c-purchase);
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0.2rem 0.55rem;
+    border-radius: 6px;
+  }
+  .total {
+    margin: auto 0 0;
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    color: var(--c-points);
+  }
+  .pair {
+    margin-top: 1rem;
+    padding: 1rem;
+    border-radius: var(--radius);
+    background: #e9f0f5;
+  }
+  .pair p {
+    margin-bottom: 0.4rem;
+  }
+  .muted {
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+  select {
+    display: block;
+    width: 100%;
+    max-width: 480px;
+    margin-top: 0.4rem;
+    min-height: 48px;
+    font: inherit;
+    padding: 0.5rem 0.75rem;
+    border: 2px solid var(--line);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--ink);
+  }
+  @media (max-width: 760px) {
+    .split,
+    .legs {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

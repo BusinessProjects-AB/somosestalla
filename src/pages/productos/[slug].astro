@@ -1,0 +1,199 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import { products, categoryLabels, SUPPLEMENT_NOTICE, type Product } from '../../data/products';
+import { url } from '../../lib/url';
+
+export function getStaticPaths() {
+  return products.map((p) => ({ params: { slug: p.slug }, props: { product: p } }));
+}
+
+interface Props {
+  product: Product;
+}
+const { product: p } = Astro.props;
+const isSupplement = p.category === 'suplemento';
+---
+
+<Base title={p.name} description={`${p.name}: ${p.summary}`}>
+  <article class="wrap product">
+    <nav class="crumbs" aria-label="Ruta"><a href={url('/productos/')}>Productos</a> / <span>{p.name}</span></nav>
+
+    <div class="top">
+      <div class="pic">
+        <Image src={p.image} alt={`Empaque de ${p.name}`} width={Math.min(600, p.image.width)} loading="eager" />
+        {p.imageNote && <p class="fine">{p.imageNote}</p>}
+      </div>
+      <div>
+        <p class="eyebrow">{categoryLabels[p.category]} · {p.line}</p>
+        <h1>{p.name}</h1>
+        <p class="lead">{p.summary}</p>
+        <dl class="specs">
+          {p.presentation && <div><dt>Presentación</dt><dd>{p.presentation}</dd></div>}
+          {p.sweetness && <div><dt>Azúcar</dt><dd>{p.sweetness}</dd></div>}
+          <div>
+            <dt>Puntos</dt>
+            <dd>{p.pv !== null ? `${p.pv} PV` : 'PV no publicado'} · {p.cv !== null ? `${p.cv} CV` : 'CV no publicado'}</dd>
+          </div>
+          <div><dt>Precio</dt><dd>Pendiente de confirmar · <a href={url('/#contacto')} data-topic="producto">preguntar</a></dd></div>
+        </dl>
+        <p class="fine">
+          Los puntos (PV/CV) solo importan si te afilias: sirven para calcular requisitos y compensaciones. Como
+          consumidor puedes ignorarlos.
+        </p>
+      </div>
+    </div>
+
+    <div class="cols">
+      {
+        p.ingredients && (
+          <section>
+            <h2>Ingredientes publicados</h2>
+            <ul>{p.ingredients.map((i) => <li>{i}</li>)}</ul>
+          </section>
+        )
+      }
+      {
+        p.preparation && (
+          <section>
+            <h2>{p.category === 'equipo' ? 'Uso' : 'Preparación'}</h2>
+            <ol>{p.preparation.map((i) => <li>{i}</li>)}</ol>
+          </section>
+        )
+      }
+      {
+        p.features && (
+          <section>
+            <h2>Características</h2>
+            <ul>{p.features.map((i) => <li>{i}</li>)}</ul>
+          </section>
+        )
+      }
+      {
+        p.allergens && (
+          <section>
+            <h2>Alérgenos y precauciones</h2>
+            <p>{p.allergens}</p>
+          </section>
+        )
+      }
+    </div>
+
+    {
+      p.nutritionImage && (
+        <details class="nutrition">
+          <summary>Ver panel de información nutricional o suplementaria</summary>
+          <Image src={p.nutritionImage} alt={`Panel de información nutricional de ${p.name}`} width={Math.min(700, p.nutritionImage.width)} loading="lazy" />
+          <p class="fine">Panel publicado por Gano iTouch Panamá. Revisa siempre el envase vigente.</p>
+        </details>
+      )
+    }
+
+    <div class="note">
+      <p>
+        {isSupplement ? SUPPLEMENT_NOTICE + ' ' : ''}El ganoderma es un ingrediente del producto. Ficha oficial: <a href={p.source} rel="noopener">{p.source.replace('https://', '')}</a>
+        · última comparación: {p.verifiedAt}.
+      </p>
+    </div>
+
+    <div class="btn-row end">
+      <a class="btn btn--green" href={url('/#contacto')} data-topic="producto">Preguntar por este producto</a>
+      <a class="btn btn--ghost" href={url('/productos/')}>Volver a productos</a>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .product {
+    padding-block: 2rem var(--section);
+  }
+  .crumbs {
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+  }
+  .top {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: clamp(1.5rem, 5vw, 4rem);
+    align-items: start;
+  }
+  .pic :global(img) {
+    border-radius: var(--radius-lg);
+    background: var(--paper);
+    width: 100%;
+  }
+  h1 {
+    font-size: clamp(2rem, 1.5rem + 2.5vw, 3.2rem);
+  }
+  .specs {
+    display: grid;
+    gap: 0;
+    margin: 1.5rem 0 1rem;
+    border-top: 1px solid var(--line);
+  }
+  .specs > div {
+    display: grid;
+    grid-template-columns: 9rem 1fr;
+    gap: 1rem;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .specs dt {
+    font-weight: 650;
+    color: var(--coffee);
+  }
+  .specs dd {
+    margin: 0;
+  }
+  .cols {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 2rem;
+    margin: 3rem 0 2rem;
+  }
+  .cols h2 {
+    font-size: 1.3rem;
+  }
+  .cols ul,
+  .cols ol {
+    padding-left: 1.2rem;
+  }
+  .nutrition {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--paper);
+    padding: 0 1rem;
+  }
+  .nutrition summary {
+    cursor: pointer;
+    font-weight: 650;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+  }
+  .nutrition :global(img) {
+    margin: 0.5rem 0;
+    border-radius: 8px;
+  }
+  .fine {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-top: 0.5rem;
+  }
+  .end {
+    margin-top: 1.5rem;
+  }
+  @media (max-width: 760px) {
+    .top {
+      grid-template-columns: 1fr;
+    }
+    .pic {
+      max-width: 340px;
+    }
+    .specs > div {
+      grid-template-columns: 1fr;
+      gap: 0.1rem;
+    }
+  }
+</style>

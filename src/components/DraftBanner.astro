@@ -1,0 +1,31 @@
+---
+import { url } from '../lib/url';
+---
+
+<div class="draft" role="note" aria-label="Aviso de borrador">
+  <div class="wrap draft__inner">
+    <strong>Borrador para revisión.</strong>
+    <span
+      >Nombre provisional, datos pendientes marcados y contacto deshabilitado. No publicar hasta resolver la{' '}
+      <a href={url('/fuentes/#pendientes')}>lista de pendientes</a>.</span
+    >
+  </div>
+</div>
+
+<style>
+  .draft {
+    background: repeating-linear-gradient(-45deg, #fde7dc 0 12px, #fbded0 12px 24px);
+    border-bottom: 1px solid #e8bfa9;
+    color: #6b2a1c;
+    font-size: 0.88rem;
+  }
+  .draft__inner {
+    padding-block: 0.55rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.5rem;
+  }
+  .draft a {
+    color: inherit;
+  }
+</style>

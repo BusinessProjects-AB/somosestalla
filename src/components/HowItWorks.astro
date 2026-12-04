@@ -1,0 +1,306 @@
+---
+import { url } from '../lib/url';
+import { starterPacks } from '../data/business';
+
+const steps = [
+  {
+    from: 1,
+    kind: 'company',
+    title: 'La empresa',
+    body: 'Gano iTouch Panamá provee y vende los productos, y define y paga su plan de compensación.',
+  },
+  {
+    from: 2,
+    kind: 'purchase',
+    title: 'Tú consumes el producto',
+    body: 'Como afiliado adquieres un paquete inicial y después tu recompra para tu propio consumo. Cada producto tiene puntos asignados.',
+  },
+  {
+    from: 3,
+    kind: 'person',
+    title: 'Recomiendas',
+    body: 'Compartes tu experiencia y recomiendas el producto para que otras personas también lo consuman.',
+  },
+  {
+    from: 4,
+    kind: 'points',
+    title: 'El consumo genera puntos',
+    body: 'Cada producto que se consume tiene PV (volumen personal) y CV (volumen comisionable). Los puntos no son dinero: son la base de cálculo.',
+  },
+  {
+    from: 5,
+    kind: 'person',
+    title: 'Algunas personas se afilian',
+    body: 'Si alguien decide afiliarse contigo, eres su patrocinador. Su consumo y el de su equipo suman puntos en tu red.',
+  },
+  {
+    from: 6,
+    kind: 'money',
+    title: 'La empresa paga según reglas',
+    body: 'Si cumples los requisitos, la empresa calcula tus compensaciones a partir de ese consumo. Sin consumo, no hay compensación.',
+  },
+];
+
+const kindLabel: Record<string, string> = {
+  company: 'Empresa',
+  purchase: 'Consumo',
+  person: 'Persona',
+  points: 'Puntos',
+  money: 'Compensación',
+};
+---
+
+<section class="section how" id="como-funciona" aria-labelledby="how-title">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="eyebrow">Cómo funciona el negocio</p>
+      <h2 id="how-title">Todo empieza en el consumo real de producto.</h2>
+      <p class="lead">
+        Se gana si formas un equipo, por tu capacidad de formar líderes y crear rutinas de consumo en ese equipo. Sigue
+        el recorrido paso a paso.
+      </p>
+    </div>
+
+    <ul class="legend" aria-label="Leyenda de colores">
+      <li><span class="swatch swatch--person"></span>Personas</li>
+      <li><span class="swatch swatch--purchase"></span>Consumo</li>
+      <li><span class="swatch swatch--points"></span>Puntos (PV/CV)</li>
+      <li><span class="swatch swatch--money"></span>Compensaciones</li>
+    </ul>
+
+    <div class="flow-wrap" data-stepper>
+      <ol class="flow" aria-label="Recorrido del negocio">
+        {
+          steps.map((s, i) => (
+            <li class={`node node--${s.kind}`} data-from={s.from}>
+              <span class="node__kind">{kindLabel[s.kind]}</span>
+              <span class="node__n">{i + 1}</span>
+              <h3>{s.title}</h3>
+            </li>
+          ))
+        }
+      </ol>
+
+      <ol class="step-texts" aria-live="polite">
+        {
+          steps.map((s, i) => (
+            <li data-step-text={i + 1}>
+              <strong>{i + 1}. {s.title}.</strong> {s.body}
+            </li>
+          ))
+        }
+      </ol>
+
+      <div class="stepper-controls" data-controls hidden>
+        <button type="button" class="btn btn--ghost btn--small" data-prev>Anterior</button>
+        <button type="button" class="btn btn--small" data-next>Siguiente paso</button>
+        <output data-step-label></output>
+      </div>
+    </div>
+
+    <div class="earn reveal">
+      <h3>Cuatro formas de compensación, cuatro reglas distintas</h3>
+      <dl>
+        <div>
+          <dt>Ganancia comercial</dt>
+          <dd>Lo que queda al vender producto por encima de lo que pagaste, menos tus gastos. Lo pone el mercado, no un bono.</dd>
+        </div>
+        <div>
+          <dt>G5 · Bono de inicio rápido</dt>
+          <dd>Monto fijo que paga la empresa cuando alguien de tus cinco primeras generaciones de patrocinio se afilia con un paquete.</dd>
+        </div>
+        <div>
+          <dt>Binario</dt>
+          <dd>Porcentaje sobre los puntos que se emparejan entre tu lado izquierdo y tu lado derecho.</dd>
+        </div>
+        <div>
+          <dt>Recompra</dt>
+          <dd>
+            La misma lógica binaria, aplicada al consumo periódico de tu equipo. De aquí salen las regalías o ingresos
+            residuales, mientras ese consumo continúe.
+          </dd>
+        </div>
+      </dl>
+      <a class="btn btn--green" href={url('/plan/')}>Explorar el plan módulo por módulo</a>
+    </div>
+
+    <div class="tasks reveal">
+      <div>
+        <h3>Tareas reales</h3>
+        <ul>
+          <li>Probar y conocer los productos para hablar con honestidad de ellos.</li>
+          <li>Crear contenido o conversar con personas interesadas.</li>
+          <li>Explicar el plan sin exagerar, cuando alguien lo pida.</li>
+          <li>Acompañar a quienes se afilien contigo, si decides formar equipo.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Costes a la vista</h3>
+        <div class="table-wrap">
+          <table>
+            <caption class="sr-only">Paquetes de inicio</caption>
+            <thead>
+              <tr><th scope="col">Paquete</th><th scope="col">Precio</th><th scope="col">Unidades</th><th scope="col">PV / CV</th></tr>
+            </thead>
+            <tbody>
+              {
+                starterPacks.map((p) => (
+                  <tr>
+                    <th scope="row">{p.id}</th>
+                    <td>US${p.priceUsd.toLocaleString('es-PA')}</td>
+                    <td>{p.units}</td>
+                    <td>{p.pv} / {p.cv}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+        <p class="small">
+          Fuente: hoja oficial del plan (precios en balboas, B/.1 = US$1) y fichas de paquetes. Después: recompras de
+          US$96 que te dan 4 cajas para tu consumo y te mantienen activo. <a href={url('/#preguntas')}>Ver costes posteriores</a>.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initSteppers } from '../scripts/stepper';
+  initSteppers(document.getElementById('como-funciona') ?? document);
+</script>
+
+<style>
+  .how {
+    background: var(--cream);
+  }
+  .head {
+    max-width: 780px;
+  }
+  .flow {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 0.75rem;
+    counter-reset: n;
+  }
+  .node {
+    position: relative;
+    background: var(--paper);
+    border: 2px solid var(--line);
+    border-top: 6px solid var(--c);
+    border-radius: var(--radius);
+    padding: 0.9rem 0.9rem 1.1rem;
+    --c: var(--coffee);
+  }
+  .node:not(:last-child)::after {
+    content: '→';
+    position: absolute;
+    right: -0.72rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-weight: 700;
+    color: var(--coffee-2);
+    z-index: 1;
+  }
+  .node--purchase {
+    --c: var(--c-purchase);
+  }
+  .node--person {
+    --c: var(--c-person);
+  }
+  .node--points {
+    --c: var(--c-points);
+  }
+  .node--money {
+    --c: var(--c-money);
+  }
+  .node__kind {
+    display: block;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 700;
+    color: var(--c);
+  }
+  .node__n {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    color: var(--c);
+    line-height: 1.2;
+  }
+  .node h3 {
+    font-size: 1.02rem;
+    margin: 0.2rem 0 0;
+  }
+  .earn {
+    margin-top: 4rem;
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    background: var(--coffee);
+    color: #f1e7d8;
+    border-radius: var(--radius-lg);
+  }
+  .earn h3 {
+    color: var(--paper);
+  }
+  .earn dl {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    margin: 1.5rem 0 2rem;
+  }
+  .earn dt {
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 0.35rem;
+  }
+  .earn dd {
+    margin: 0;
+    font-size: 0.95rem;
+  }
+  .earn .btn {
+    --bg: #f6efe3;
+    --fg: var(--coffee);
+  }
+  .tasks {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 2.5rem;
+    margin-top: 4rem;
+  }
+  .tasks ul {
+    padding-left: 1.2rem;
+    display: grid;
+    gap: 0.45rem;
+  }
+  .small {
+    font-size: 0.88rem;
+    color: var(--muted);
+    margin-top: 0.75rem;
+  }
+  @media (max-width: 1000px) {
+    .flow {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .node:nth-child(3)::after {
+      content: none;
+    }
+    .earn dl {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 640px) {
+    .flow {
+      grid-template-columns: 1fr 1fr;
+    }
+    .node::after {
+      content: none !important;
+    }
+    .earn dl,
+    .tasks {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

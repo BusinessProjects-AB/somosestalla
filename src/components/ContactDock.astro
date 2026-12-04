@@ -1,0 +1,58 @@
+---
+import { url } from '../lib/url';
+---
+
+<a class="dock" href={url('/#contacto')} data-dock>
+  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"
+    ><path
+      fill="currentColor"
+      d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm3 6.5a1.5 1.5 0 1 0 0 .01zm5 0a1.5 1.5 0 1 0 0 .01zm5 0a1.5 1.5 0 1 0 0 .01z"
+    ></path></svg
+  >
+  <span>Preguntar</span>
+</a>
+
+<script>
+  // Oculta el acceso flotante cuando la sección de contacto ya está en pantalla.
+  const dock = document.querySelector<HTMLElement>('[data-dock]');
+  const target = document.getElementById('contacto');
+  if (dock && target && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => dock.classList.toggle('dock--hidden', !!e?.isIntersecting)).observe(target);
+  }
+</script>
+
+<style>
+  .dock {
+    position: fixed;
+    right: 16px;
+    bottom: calc(16px + env(safe-area-inset-bottom));
+    z-index: 40;
+    display: none;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 48px;
+    padding: 0.7rem 1.1rem;
+    border-radius: 999px;
+    background: var(--green);
+    color: var(--paper);
+    font-weight: 650;
+    text-decoration: none;
+    box-shadow: 0 6px 20px rgb(29 70 54 / 35%);
+    transition:
+      opacity 0.2s ease,
+      transform 0.2s ease;
+  }
+  .dock--hidden {
+    opacity: 0;
+    transform: translateY(12px);
+    pointer-events: none;
+  }
+  @media (max-width: 920px) {
+    .dock {
+      display: inline-flex;
+    }
+    :global(body) {
+      padding-bottom: 80px;
+    }
+  }
+</style>

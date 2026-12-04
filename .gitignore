@@ -1,0 +1,18 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+!.env.example
+.DS_Store
+.wrangler/
+Thumbs.db
+*.log
+
+# Material técnico y documentación: se queda solo en la copia local, no en el repositorio
+README.md
+docs/
+scripts/
+.github/workflows/ci.yml
+.env.example
+wrangler.jsonc

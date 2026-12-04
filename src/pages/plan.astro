@@ -1,0 +1,268 @@
+---
+import Base from '../layouts/Base.astro';
+import PlanCommercial from '../components/plan/PlanCommercial.astro';
+import PlanG5 from '../components/plan/PlanG5.astro';
+import PlanBinary from '../components/plan/PlanBinary.astro';
+import PlanRepurchase from '../components/plan/PlanRepurchase.astro';
+import { corporateLinks } from '../data/site';
+import { conditions } from '../data/business';
+import { url } from '../lib/url';
+---
+
+<Base
+  title="El plan de compensación, explicado"
+  description="Ganancia comercial, G5, binario y recompra explicados paso a paso, con sus fuentes, supuestos y lo que aún está pendiente de confirmar."
+>
+  <div class="plan-page">
+    <section class="intro">
+      <div class="wrap">
+        <p class="eyebrow">Plan de compensación</p>
+        <h1>Cuatro reglas, explicadas una por una.</h1>
+        <p class="lead">
+          Esto es un explorador para entender conceptos, no una calculadora de ingresos. No proyecta crecimiento de
+          equipos ni supone que todas las personas consumen o se quedan.
+        </p>
+
+        <div class="basics">
+          <div>
+            <h2 class="h">Antes de empezar</h2>
+            <ul>
+              <li><strong>Personas, consumo, puntos y dinero son cosas distintas.</strong> Una persona puede no consumir; el consumo genera puntos; los puntos solo se convierten en dinero según reglas.</li>
+              <li><strong>PV</strong> (volumen personal) cuenta para requisitos. <strong>CV</strong> (volumen comisionable) es la base de las comisiones.</li>
+              <li>Un bono por una afiliación se paga una vez. Sumar bonos no da un ingreso mensual.</li>
+              <li>{conditions.noIncomeClaims}</li>
+            </ul>
+          </div>
+          <div>
+            <ul class="legend" aria-label="Leyenda de colores">
+              <li><span class="swatch swatch--person"></span>Personas</li>
+              <li><span class="swatch swatch--purchase"></span>Consumo</li>
+              <li><span class="swatch swatch--points"></span>Puntos</li>
+              <li><span class="swatch swatch--money"></span>Compensación</li>
+            </ul>
+            <nav aria-label="Módulos del plan">
+              <ol class="toc">
+                <li><a href="#g5">1. G5 y generaciones de patrocinio</a></li>
+                <li><a href="#binario">2. Colocación y volumen binario</a></li>
+                <li><a href="#recompra">3. Recompra</a></li>
+                <li><a href="#ganancia-comercial">4. Ganancia comercial</a></li>
+              </ol>
+            </nav>
+            <p class="small">
+              Fuente principal: <a href={corporateLinks.planPdf} rel="noopener">hoja oficial del plan (PDF)</a>. La
+              hoja remite al Plan de Compensación completo, que no está publicado. Los diagramas de esta página son de
+              elaboración propia. <a href={url('/fuentes/')}>Ver todas las fuentes</a>.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <div class="wrap modules">
+      <PlanG5 />
+      <PlanBinary />
+      <PlanRepurchase />
+      <PlanCommercial />
+    </div>
+
+    <section class="close">
+      <div class="wrap">
+        <h2>¿Algo no quedó claro?</h2>
+        <p class="lead">Pregúntame por el módulo concreto. Si no tengo la respuesta confirmada, te lo diré.</p>
+        <a class="btn btn--green" href={url('/#contacto')} data-topic="negocio">Hacer una pregunta sobre el negocio</a>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<script>
+  import { initSteppers } from '../scripts/stepper';
+  initSteppers();
+</script>
+
+<style is:global>
+  .plan-page .intro {
+    padding-block: clamp(40px, 6vw, 80px) 2rem;
+  }
+  .plan-page .basics {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 2.5rem;
+    margin-top: 2rem;
+  }
+  .plan-page .basics ul:not(.legend) {
+    padding-left: 1.2rem;
+    display: grid;
+    gap: 0.6rem;
+  }
+  .plan-page .h {
+    font-size: 1.3rem;
+  }
+  .plan-page .toc {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1rem;
+    display: grid;
+    gap: 0.4rem;
+  }
+  .plan-page .toc a {
+    display: block;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--paper);
+    text-decoration: none;
+    font-weight: 600;
+    color: var(--coffee);
+  }
+  .plan-page .toc a:hover {
+    border-color: var(--green);
+  }
+  .plan-page .small {
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+  .plan-page .modules {
+    display: grid;
+    gap: clamp(56px, 8vw, 96px);
+    padding-block: 2rem var(--section);
+  }
+  .plan-page .module {
+    border-top: 2px solid var(--coffee);
+    padding-top: 2rem;
+  }
+  .plan-page .m-head {
+    max-width: 780px;
+    margin-bottom: 2rem;
+  }
+  .plan-page .m-n {
+    font-weight: 700;
+    color: var(--c-money);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: 0.8rem;
+    margin: 0 0 0.4rem;
+  }
+  .plan-page .m-body {
+    margin-bottom: 2rem;
+  }
+  .plan-page .explorer {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: clamp(1.25rem, 4vw, 2rem);
+    margin: 2rem 0;
+  }
+  .plan-page fieldset {
+    border: 0;
+    padding: 0;
+    margin: 0 0 1rem;
+  }
+  .plan-page legend {
+    font-weight: 650;
+    margin-bottom: 0.5rem;
+  }
+  .plan-page .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .plan-page .chips label {
+    position: relative;
+  }
+  .plan-page .chips input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    margin: 0;
+    cursor: pointer;
+  }
+  .plan-page .chips span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.4rem 0.95rem;
+    border: 2px solid var(--line);
+    border-radius: 999px;
+    font-weight: 600;
+    background: #fff;
+  }
+  .plan-page .chips input:checked + span {
+    border-color: var(--green);
+    background: #eaf1ec;
+    color: var(--green);
+  }
+  .plan-page .chips input:focus-visible + span {
+    box-shadow: var(--focus);
+  }
+  .plan-page .check {
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+    min-height: 44px;
+  }
+  .plan-page .check input {
+    width: 22px;
+    height: 22px;
+    accent-color: var(--green);
+  }
+  .plan-page .check:has(input:disabled) {
+    opacity: 0.55;
+  }
+  .plan-page .assume {
+    font-size: 0.92rem;
+    color: var(--muted);
+    border-left: 3px solid var(--c-points);
+    padding-left: 0.9rem;
+    margin: 1rem 0;
+  }
+  .plan-page .assume ul {
+    padding-left: 1.1rem;
+    margin: 0.4rem 0 1rem;
+  }
+  .plan-page .result {
+    display: block;
+    padding: 1rem 1.2rem;
+    border-radius: var(--radius);
+    font-weight: 650;
+    font-size: 1.05rem;
+    background: #f5e6e0;
+    color: #6b2a1c;
+    border-left: 5px solid var(--c-money);
+  }
+  .plan-page .result[data-kind='pending'] {
+    background: #efeae5;
+    color: var(--ink);
+    border-left-color: var(--c-pending);
+  }
+  .plan-page .result[data-kind='zero'] {
+    background: #efeae5;
+    color: var(--ink);
+    border-left-color: var(--c-pending);
+  }
+  .plan-page .note ul {
+    padding-left: 1.2rem;
+    margin: 0;
+  }
+  .plan-page .close {
+    background: var(--coffee);
+    color: #eadfcd;
+    padding-block: clamp(48px, 7vw, 88px);
+  }
+  .plan-page .close h2 {
+    color: var(--paper);
+  }
+  .plan-page .close .lead {
+    color: #d8c9b3;
+  }
+  .plan-page .close .btn {
+    --bg: var(--paper);
+    --fg: var(--coffee);
+  }
+  @media (max-width: 860px) {
+    .plan-page .basics {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

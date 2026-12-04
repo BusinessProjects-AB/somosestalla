@@ -1,0 +1,242 @@
+---
+import { url } from '../lib/url';
+
+/*
+  Titulares propuestos (se implementa el 1):
+  1. «Primero, el café. Después, si te interesa, el negocio.»  ← elegido: nombra los dos intereses y el orden sin presión.
+  2. «Un café con ganoderma y un negocio explicado sin letra pequeña.»
+  3. «Pruébalo, entiéndelo y decide tú.»
+*/
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      <p class="badge">Iniciativa independiente · Distribución de productos Gano iTouch en Panamá</p>
+      <h1 id="hero-title">Primero, el café. <span>Después, si te interesa, el negocio.</span></h1>
+      <p class="lead">
+        Aquí puedes conocer los productos, ver qué cuestan los paquetes y entender cómo paga el plan de compensación,
+        con sus condiciones a la vista. Sin registrarte y a tu ritmo. Si te queda una duda, me escribes.
+      </p>
+      <div class="choices" role="group" aria-label="¿Qué te interesa?">
+        <a class="choice choice--a" href={url('/productos/')}>
+          <span class="choice__k">A</span>
+          <span><strong>Quiero conocer el café</strong><small>Productos, ingredientes y preparación</small></span>
+        </a>
+        <a class="choice choice--b" href={url('/#como-funciona')}>
+          <span class="choice__k">B</span>
+          <span><strong>Quiero entender el negocio</strong><small>Ver cómo funciona, costes y tareas</small></span>
+        </a>
+      </div>
+    </div>
+
+    <figure class="hero__art" aria-hidden="true">
+      <svg viewBox="0 0 520 520" role="presentation">
+        <!-- cuaderno de notas detrás -->
+        <g transform="rotate(-7 260 260)">
+          <rect x="70" y="60" width="330" height="400" rx="18" fill="#fffaf2" stroke="#d8c9b3"></rect>
+          <g stroke="#e4d6c1" stroke-width="2">
+            <line x1="100" y1="120" x2="370" y2="120"></line>
+            <line x1="100" y1="160" x2="370" y2="160"></line>
+            <line x1="100" y1="200" x2="370" y2="200"></line>
+            <line x1="100" y1="240" x2="300" y2="240"></line>
+          </g>
+          <g font-family="Inter Variable, system-ui, sans-serif" font-size="17" fill="#6b4430">
+            <text x="100" y="112">1. Probar</text>
+            <text x="100" y="152">2. Entender</text>
+            <text x="100" y="192">3. Preguntar</text>
+            <text x="100" y="232">4. Decidir</text>
+          </g>
+        </g>
+        <!-- taza vista desde arriba -->
+        <g class="cup">
+          <circle cx="300" cy="330" r="132" fill="#eadfcd"></circle>
+          <circle cx="300" cy="330" r="112" fill="#fffaf2" stroke="#d8c9b3" stroke-width="2"></circle>
+          <circle cx="300" cy="330" r="88" fill="#3a2417"></circle>
+          <circle cx="300" cy="330" r="88" fill="url(#crema)"></circle>
+          <path d="M412 300a40 40 0 0 1 0 60" fill="none" stroke="#fffaf2" stroke-width="22" stroke-linecap="round"
+          ></path>
+          <path d="M412 300a40 40 0 0 1 0 60" fill="none" stroke="#d8c9b3" stroke-width="2"></path>
+        </g>
+        <!-- red que nace del vapor -->
+        <g class="net" fill="none" stroke="#2c6650" stroke-width="2.5" stroke-linecap="round">
+          <path class="steam s1" d="M270 250c-20-30 20-50 0-80s10-50 -10-70"></path>
+          <path class="steam s2" d="M310 250c-15-25 25-40 10-70s20-40 30-60"></path>
+          <path class="link" d="M260 100 L340 120 L410 80"></path>
+          <path class="link" d="M340 120 L380 180"></path>
+        </g>
+        <g class="nodes">
+          <circle cx="260" cy="100" r="11" fill="#2c6650"></circle>
+          <circle cx="340" cy="120" r="11" fill="#2c6650"></circle>
+          <circle cx="410" cy="80" r="9" fill="#7fbf9f"></circle>
+          <circle cx="380" cy="180" r="9" fill="#7fbf9f"></circle>
+        </g>
+        <defs>
+          <radialGradient id="crema" cx="0.42" cy="0.38" r="0.7">
+            <stop offset="0" stop-color="#b07a4f" stop-opacity="0.85"></stop>
+            <stop offset="0.45" stop-color="#7a4a2c" stop-opacity="0.55"></stop>
+            <stop offset="1" stop-color="#3a2417" stop-opacity="0"></stop>
+          </radialGradient>
+        </defs>
+      </svg>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-block: clamp(40px, 7vw, 96px) clamp(56px, 8vw, 110px);
+    background:
+      radial-gradient(900px 500px at 85% 10%, rgb(44 102 80 / 10%), transparent 60%),
+      linear-gradient(var(--cream), var(--cream));
+  }
+  .hero__grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: clamp(24px, 5vw, 64px);
+    align-items: center;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--coffee-2);
+    border: 1px solid var(--line);
+    background: var(--paper);
+    border-radius: 999px;
+    padding: 0.35rem 0.9rem;
+    margin-bottom: 1.5rem;
+  }
+  h1 {
+    font-size: clamp(2.3rem, 1.4rem + 3vw, 4rem);
+  }
+  h1 span {
+    display: block;
+    color: var(--green);
+    font-style: italic;
+    font-weight: 500;
+  }
+  .choices {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.85rem;
+    margin-top: 2rem;
+    max-width: 640px;
+  }
+  .choice {
+    display: flex;
+    gap: 0.9rem;
+    align-items: flex-start;
+    padding: 1.1rem 1.2rem;
+    border-radius: var(--radius);
+    text-decoration: none;
+    color: var(--paper);
+    background: var(--coffee);
+    min-height: 88px;
+    transition: transform 0.15s ease;
+  }
+  .choice--b {
+    background: var(--green);
+  }
+  .choice:hover {
+    transform: translateY(-2px);
+  }
+  .choice strong {
+    display: block;
+    font-size: 1.05rem;
+  }
+  .choice small {
+    display: block;
+    opacity: 0.85;
+    font-size: 0.88rem;
+    margin-top: 0.15rem;
+  }
+  .choice__k {
+    flex: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    background: rgb(255 255 255 / 16%);
+  }
+  .hero__art {
+    margin: 0;
+  }
+  /* El estado final es el estado por defecto: si la animación no corre, el dibujo se ve completo. */
+  .steam {
+    stroke-dasharray: 220;
+    animation: draw-steam 2.4s ease-out 0.3s both;
+  }
+  .s2 {
+    animation-delay: 0.6s;
+  }
+  .link {
+    stroke-dasharray: 140;
+    animation: draw-link 1.2s ease-out 1.8s both;
+  }
+  .nodes circle {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: pop 0.4s ease-out both;
+  }
+  .nodes circle:nth-child(1) {
+    animation-delay: 1.5s;
+  }
+  .nodes circle:nth-child(2) {
+    animation-delay: 1.9s;
+  }
+  .nodes circle:nth-child(3) {
+    animation-delay: 2.3s;
+  }
+  .nodes circle:nth-child(4) {
+    animation-delay: 2.5s;
+  }
+  @keyframes draw-steam {
+    from {
+      stroke-dashoffset: 220;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes draw-link {
+    from {
+      stroke-dashoffset: 140;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes pop {
+    from {
+      transform: scale(0);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .steam,
+    .link,
+    .nodes circle {
+      animation: none;
+    }
+  }
+  @media (max-width: 860px) {
+    .hero__grid {
+      grid-template-columns: 1fr;
+    }
+    .hero__art {
+      width: 100%;
+      max-width: 260px;
+      margin-inline: auto;
+    }
+  }
+  @media (max-width: 560px) {
+    .choices {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

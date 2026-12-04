@@ -1,0 +1,157 @@
+---
+import { boxesWithCv } from '../../data/products';
+import { repurchase, statusLabels } from '../../data/business';
+
+const defaultSlug = 'pioir-cafe-3-en-1';
+const options = boxesWithCv.map((p) => ({ slug: p.slug, name: p.name, pv: p.pv ?? 0, cv: p.cv }));
+---
+
+<section class="module" id="recompra" aria-labelledby="m4-title">
+  <header class="m-head">
+    <p class="m-n">Módulo 3</p>
+    <h2 id="m4-title">Recompra</h2>
+    <p class="lead">
+      Después del paquete inicial, el consumo periódico (tuyo y de tu equipo) sigue generando puntos. En el binario,
+      esas recompras se emparejan igual que cualquier otro consumo.
+    </p>
+  </header>
+
+  <div class="facts">
+    <div>
+      <p class="k">4 cajas</p>
+      <p>por <strong>US${repurchase.priceUsd}</strong> en el esquema con el que trabajo, sin importar el paquete inicial.</p>
+      <span class="tag tag--aportado">{statusLabels[repurchase.priceStatus]}</span>
+    </div>
+    <div>
+      <p class="k">US$95.20</p>
+      <p>por 10 parejas de recompra en la tabla oficial, marcada “17 % por 6 meses”.</p>
+      <span class="tag tag--ejemplo-oficial">{statusLabels['ejemplo-oficial']}</span>
+    </div>
+    <div>
+      <p class="k">US$9.52</p>
+      <p>
+        por pareja = 56 CV × 17 %. 56 CV son 4 cajas de 14 CV.
+      </p>
+      <span class="tag tag--inferido">{statusLabels[repurchase.derivedStatus]}</span>
+    </div>
+  </div>
+
+  <div class="note note--fav">
+    <strong>Mi parte favorita del plan</strong>
+    <p>
+      La recompra es la que más me gusta. Cuando un equipo convierte el producto en parte de su rutina, ese consumo sigue
+      generando compensación período tras período: es lo que en el negocio se llama ingreso residual o regalías. Para
+      mí es la forma de construir algo que me acompañe a largo plazo, como una jubilación. No llega solo: depende de que
+      el consumo continúe en ambos lados de tu equipo y de que tú sigas activo con tu propia recompra.
+    </p>
+  </div>
+
+  <div class="explorer" data-rep>
+    <h3>No todas las cajas suman lo mismo</h3>
+    <p>Elige 4 cajas y compara sus puntos. PV es volumen personal; CV, volumen comisionable, el que usa el binario.</p>
+    <div class="boxes">
+      {
+        [1, 2, 3, 4].map((n) => (
+          <label>
+            <span>Caja {n}</span>
+            <select data-box>
+              {options.map((o) => (
+                <option value={o.slug} data-pv={o.pv} data-cv={o.cv} selected={o.slug === defaultSlug}>
+                  {o.name} ({o.cv} CV)
+                </option>
+              ))}
+            </select>
+          </label>
+        ))
+      }
+    </div>
+    <output class="result" data-rep-result aria-live="polite"></output>
+    <p class="assume">
+      Este explorador solo suma puntos publicados en cada ficha. No calcula dinero: el valor por pareja depende de la tasa
+      vigente, que solo está publicada para los primeros meses, y del CV del otro lado.
+    </p>
+  </div>
+
+  <div class="note">
+    <strong>Antes de contar recompras como ingreso</strong>
+    <p>
+      Una pareja de recompra necesita volumen en los dos lados. Si las personas de un lado dejan de consumir, no hay
+      pareja. La empresa puede pagar con cierta frecuencia, pero eso no significa que cada período haya algo que cobrar.
+    </p>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-rep]');
+  const num = (n: number) => n.toLocaleString('es-PA', { maximumFractionDigits: 1 });
+  function render() {
+    if (!root) return;
+    let pv = 0;
+    let cv = 0;
+    root.querySelectorAll<HTMLSelectElement>('[data-box]').forEach((s) => {
+      const o = s.selectedOptions[0];
+      pv += Number(o?.dataset.pv ?? 0);
+      cv += Number(o?.dataset.cv ?? 0);
+    });
+    const out = root.querySelector<HTMLOutputElement>('[data-rep-result]');
+    if (!out) return;
+    const cmp =
+      Math.abs(cv - 56) < 0.01
+        ? 'Igual a los 56 CV del ejemplo oficial.'
+        : `${cv > 56 ? 'Más' : 'Menos'} que los 56 CV del ejemplo oficial: la cifra de US$9.52 por pareja no aplica tal cual.`;
+    out.textContent = `Tus 4 cajas: ${num(pv)} PV y ${num(cv)} CV. ${cmp}`;
+  }
+  root?.addEventListener('change', render);
+  render();
+</script>
+
+<style>
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  .facts > div {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 1.2rem;
+  }
+  .k {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    color: var(--coffee);
+    margin: 0 0 0.3rem;
+    line-height: 1.1;
+  }
+  .boxes {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+  .boxes label span {
+    display: block;
+    font-weight: 650;
+    font-size: 0.9rem;
+    margin-bottom: 0.25rem;
+  }
+  .boxes select {
+    width: 100%;
+    min-height: 48px;
+    font: inherit;
+    font-size: 0.95rem;
+    padding: 0.5rem 0.6rem;
+    border: 2px solid var(--line);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--ink);
+  }
+  @media (max-width: 760px) {
+    .facts,
+    .boxes {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

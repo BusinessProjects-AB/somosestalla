@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, corporateLinks } from '../data/site';
+import { url } from '../lib/url';
+---
+
+<Base title="Condiciones de uso" description="Relación independiente con la empresa, alcance de la información y condiciones aplicables a compras y afiliaciones.">
+  <article class="wrap legal">
+    <p class="eyebrow">Condiciones</p>
+    <h1>Qué es este sitio y qué no es.</h1>
+    <h2>Relación con la empresa</h2>
+    <p>
+      {site.community.name} es una iniciativa independiente de una persona afiliada a Gano iTouch Panamá Corporation.
+      No es un sitio oficial y no habla en nombre de la empresa. Los productos los vende la empresa, que también define
+      y paga su Plan de Compensación.
+    </p>
+    <h2>Alcance de la información</h2>
+    <p>
+      La información es educativa y procede de documentos públicos de la empresa, enlazados en
+      <a href={url('/fuentes/')}>fuentes y vigencia</a>, con su fecha. Puede cambiar sin aviso. Ante cualquier
+      diferencia, prevalecen el contrato, el Plan de Compensación y las políticas oficiales.
+    </p>
+    <p>
+      Nada de lo publicado es una promesa ni una estimación de ingresos. Los ejemplos son ilustrativos. Los productos
+      no son medicamentos y no se les atribuyen efectos de salud.
+    </p>
+    <h2>Compras, envíos y devoluciones</h2>
+    <p>
+      Se rigen por las políticas oficiales: <a href={corporateLinks.returns} rel="noopener">devoluciones</a>,
+      <a href={corporateLinks.shipping} rel="noopener">envíos</a>,
+      <a href={corporateLinks.payments} rel="noopener">formas de pago</a> y
+      <a href={corporateLinks.terms} rel="noopener">términos y condiciones</a>.
+    </p>
+    <h2>Afiliación</h2>
+    <p>
+      Se formaliza con el <a href={corporateLinks.contractPdf} rel="noopener">acuerdo de afiliación</a> de la empresa
+      (versión publicada de 2020; confirma la vigente antes de firmar).
+    </p>
+  </article>
+</Base>
+
+<style>
+  .legal {
+    padding-block: clamp(40px, 6vw, 80px) var(--section);
+    max-width: 760px;
+  }
+  h2 {
+    margin-top: 2.5rem;
+  }
+</style>

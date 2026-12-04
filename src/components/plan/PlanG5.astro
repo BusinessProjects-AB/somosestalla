@@ -1,0 +1,166 @@
+---
+import { g5Esp3Example, statusLabels } from '../../data/business';
+
+const gens = g5Esp3Example.perAffiliation;
+const labels = [
+  'Tú',
+  '1.ª gen. · patrocinas tú',
+  '2.ª gen. · patrocina tu 1.ª',
+  '3.ª gen. · patrocina tu 2.ª',
+  '4.ª gen. · patrocina tu 3.ª',
+  '5.ª gen. · patrocina tu 4.ª',
+];
+const stepsText = [
+  'Tú te afilias. Por tu propia afiliación no recibes bono G5.',
+  'Si alguien decide afiliarse con tu patrocinio, es tu 1.ª generación. Si se afilia con ESP3 la empresa paga US$150.',
+  'Si esa persona patrocina a alguien, esa nueva persona es tu 2.ª generación: US$20 si se afilia con ESP3.',
+  'Lo mismo en la 3.ª generación: US$20 por afiliación con ESP3.',
+  'Y en la 4.ª: US$20 por afiliación con ESP3.',
+  'En la 5.ª: US$20, o US$40 si mantienes un volumen personal de 100 PV o más. Más allá de la 5.ª generación no hay G5.',
+];
+---
+
+<section class="module" id="g5" aria-labelledby="m2-title">
+  <header class="m-head">
+    <p class="m-n">Módulo 1</p>
+    <h2 id="m2-title">G5: generaciones de patrocinio</h2>
+    <p class="lead">
+      “Patrocinar” es ser la persona que presenta a alguien y figura como su patrocinador al afiliarse. Las
+      generaciones cuentan esa cadena de patrocinio hasta cinco niveles.
+    </p>
+  </header>
+
+  <div class="m-body split" data-stepper>
+    <figure class="diagram">
+      <svg viewBox="0 0 360 540" role="img" aria-labelledby="g5-svg-title">
+        <title id="g5-svg-title">Cadena de patrocinio de cinco generaciones con el monto por afiliación con ESP3</title>
+        {
+          labels.map((l, i) => (
+            <g data-from={i + 1}>
+              {i > 0 && <line x1="34" y1={34 + (i - 1) * 92 + 22} x2="34" y2={34 + i * 92 - 22} stroke="#2c6650" stroke-width="3" stroke-dasharray="5 5" />}
+              <circle cx="34" cy={34 + i * 92} r="22" fill={i === 0 ? '#3a2417' : '#2c6650'} />
+              <text x="34" y={34 + i * 92 + 6} text-anchor="middle" font-size="17" font-weight="700" fill="#fffaf2">
+                {i === 0 ? 'Tú' : i}
+              </text>
+              <text x="68" y={34 + i * 92 - 2} font-size="15" fill="#22170f">{l}</text>
+              {i > 0 && (
+                <g>
+                  <rect x="68" y={34 + i * 92 + 8} width={i === 5 ? 230 : 150} height="28" rx="6" fill="#a5432f" />
+                  <text x="78" y={34 + i * 92 + 28} font-size="15" font-weight="700" fill="#fffaf2">
+                    {i === 5 ? 'US$20 · US$40 con 100 PV' : `US$${gens[i - 1]!.amountUsd} por ESP3`}
+                  </text>
+                </g>
+              )}
+            </g>
+          ))
+        }
+      </svg>
+    </figure>
+
+    <div>
+      <ol class="step-texts" aria-live="polite">
+        {stepsText.map((t, i) => <li data-step-text={i + 1}>{t}</li>)}
+      </ol>
+      <div class="stepper-controls" data-controls hidden>
+        <button type="button" class="btn btn--ghost btn--small" data-prev>Anterior</button>
+        <button type="button" class="btn btn--small" data-next>Siguiente generación</button>
+        <output data-step-label></output>
+      </div>
+      <p class="src">
+        <span class="tag tag--ejemplo-oficial">{statusLabels['ejemplo-oficial']}</span> Montos de la hoja “Plan Servilleta
+        2025r”, que solo los publica para afiliaciones con ESP3.
+      </p>
+    </div>
+  </div>
+
+  <div class="explorer" data-g5>
+    <h3>Explora un solo caso</h3>
+    <p>Elige una generación y qué hizo esa persona. Verás el bono que corresponde a esa única afiliación.</p>
+    <div class="controls">
+      <fieldset>
+        <legend>Generación</legend>
+        <div class="chips">
+          {[1, 2, 3, 4, 5].map((g) => <label><input type="radio" name="g5-gen" value={g} checked={g === 1} /><span>{g}.ª</span></label>)}
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Esa persona…</legend>
+        <div class="chips">
+          <label><input type="radio" name="g5-pack" value="none" checked /><span>No se afilia</span></label>
+          <label><input type="radio" name="g5-pack" value="ESP1" /><span>Se afilia con ESP1</span></label>
+          <label><input type="radio" name="g5-pack" value="ESP2" /><span>Se afilia con ESP2</span></label>
+          <label><input type="radio" name="g5-pack" value="ESP3" /><span>Se afilia con ESP3</span></label>
+        </div>
+      </fieldset>
+      <label class="check">
+        <input type="checkbox" name="g5-pv" />
+        <span>Mantengo 100 PV o más (solo afecta a la 5.ª generación)</span>
+      </label>
+    </div>
+    <p class="assume">
+      Supuestos: un único evento de afiliación; cumples los requisitos de la empresa para cobrar; cifras brutas, antes
+      de impuestos y de tus gastos.
+    </p>
+    <output class="result" data-g5-result aria-live="polite">Nadie se afilia: el bono G5 es US$0.</output>
+  </div>
+
+  <div class="note note--pending">
+    <strong>Pendiente de confirmar <span class="tag tag--pendiente">{statusLabels.pendiente}</span></strong>
+    <ul>{g5Esp3Example.pending.map((p) => <li>{p}</li>)}</ul>
+  </div>
+</section>
+
+<script>
+  const AMOUNTS: Record<number, number> = { 1: 150, 2: 20, 3: 20, 4: 20, 5: 20 };
+  const root = document.querySelector<HTMLElement>('[data-g5]');
+  const out = root?.querySelector<HTMLOutputElement>('[data-g5-result]');
+  const pv = root?.querySelector<HTMLInputElement>('input[name="g5-pv"]');
+  const fmt = (n: number) => `US$${n.toLocaleString('es-PA')}`;
+
+  function render() {
+    if (!root || !out || !pv) return;
+    const gen = Number(root.querySelector<HTMLInputElement>('input[name="g5-gen"]:checked')?.value ?? 1);
+    const pack = root.querySelector<HTMLInputElement>('input[name="g5-pack"]:checked')?.value ?? 'none';
+    pv.disabled = gen !== 5;
+    if (pack === 'none') {
+      out.textContent = 'Nadie se afilia: el bono G5 es US$0.';
+      out.dataset.kind = 'zero';
+    } else if (pack !== 'ESP3') {
+      out.textContent = `Afiliación con ${pack} en tu ${gen}.ª generación: la hoja oficial no publica el monto. Pendiente de confirmar.`;
+      out.dataset.kind = 'pending';
+    } else {
+      const base = AMOUNTS[gen] ?? 0;
+      const amount = gen === 5 && pv.checked ? base * 2 : base;
+      out.textContent = `Afiliación con ESP3 en tu ${gen}.ª generación: ${fmt(amount)} de bono bruto, una sola vez.`;
+      out.dataset.kind = 'ok';
+    }
+  }
+  root?.addEventListener('change', render);
+  render();
+</script>
+
+<style>
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 360px) 1fr;
+    gap: 2rem;
+    align-items: start;
+  }
+  .diagram {
+    margin: 0;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 1rem;
+  }
+  .src {
+    font-size: 0.88rem;
+    color: var(--muted);
+    margin-top: 1rem;
+  }
+  @media (max-width: 760px) {
+    .split {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

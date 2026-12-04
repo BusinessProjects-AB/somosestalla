@@ -1,0 +1,142 @@
+---
+import { url } from '../lib/url';
+---
+
+<section class="section paths" id="participar" aria-labelledby="paths-title">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow">Dos formas de participar</p>
+      <h2 id="paths-title">Tomar el café no te compromete a venderlo.</h2>
+      <p class="lead">Son dos decisiones distintas, con obligaciones distintas.</p>
+    </div>
+
+    <div class="compare">
+      <article class="col col--a reveal" aria-labelledby="path-a">
+        <p class="k">A</p>
+        <h3 id="path-a">Consumir los productos</h3>
+        <h4>Implica</h4>
+        <ul class="yes">
+          <li>Elegir los productos que te gusten y comprarlos cuando quieras.</li>
+          <li>Pagar el producto y, si aplica, el envío.</li>
+        </ul>
+        <h4>No implica</h4>
+        <ul class="no">
+          <li>Recomendar ni formar equipo.</li>
+          <li>Comprar un paquete ni mantener compras mensuales.</li>
+          <li>Recibir mensajes sobre el negocio. Si no lo pides, no te hablo de él.</li>
+        </ul>
+        <a class="btn btn--ghost" href={url('/productos/')}>Ver productos</a>
+      </article>
+
+      <article class="col col--b reveal" aria-labelledby="path-b">
+        <p class="k">B <span class="rec">Recomendado</span></p>
+        <h3 id="path-b">Desarrollar la actividad comercial</h3>
+        <h4>Implica</h4>
+        <ul class="yes">
+          <li>Firmar el acuerdo de afiliación con la empresa y adquirir un paquete inicial de productos.</li>
+          <li>Reemplazar tu marca actual de café por esta y consumir activamente.</li>
+          <li>Recomendar y atraer para formar líderes que quieran ser parte de tu equipo.</li>
+        </ul>
+        <h4>No implica</h4>
+        <ul class="no">
+          <li>
+            Un empleo ni un sueldo: es una actividad independiente y puedes realizarla en tus tiempos libres. Aunque sean
+            30 minutos al día, es suficiente para empezar: es tu proyecto y tú decides cuándo y cuánto quieres avanzar.
+          </li>
+          <li>Obligación de afiliar a nadie. Pero sin equipo, los bonos de equipo son cero.</li>
+        </ul>
+        <a class="btn btn--green" href={url('/#como-funciona')}>Ver cómo funciona</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    margin-top: 2.5rem;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--line);
+  }
+  .col {
+    padding: clamp(1.5rem, 4vw, 2.75rem);
+    display: flex;
+    flex-direction: column;
+  }
+  .col--a {
+    background: var(--paper);
+  }
+  .col--b {
+    background: #eaf1ec;
+  }
+  .k {
+    font-family: var(--font-display);
+    font-size: 3.5rem;
+    line-height: 1;
+    margin: 0 0 0.5rem;
+    color: var(--coffee-2);
+  }
+  .col--b .k {
+    color: var(--green);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .rec {
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    background: var(--green);
+    color: var(--paper);
+    padding: 0.35rem 0.8rem;
+    border-radius: 999px;
+  }
+  h4 {
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin: 1.25rem 0 0.5rem;
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 0.5rem;
+    display: grid;
+    gap: 0.55rem;
+  }
+  li {
+    padding-left: 1.75rem;
+    position: relative;
+  }
+  li::before {
+    position: absolute;
+    left: 0;
+    top: 0.05em;
+    font-weight: 700;
+  }
+  .yes li::before {
+    content: '✓';
+    color: var(--green);
+  }
+  .no li::before {
+    content: '—';
+    color: var(--c-money);
+  }
+  .col .btn {
+    margin-top: auto;
+    align-self: flex-start;
+    margin-block-start: 1.75rem;
+  }
+  @media (max-width: 800px) {
+    .compare {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

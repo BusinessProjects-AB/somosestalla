@@ -1,0 +1,94 @@
+---
+import { faq } from '../data/faq';
+---
+
+<section class="section faq" id="preguntas" aria-labelledby="faq-title">
+  <div class="wrap grid">
+    <div class="side reveal">
+      <p class="eyebrow">Preguntas frecuentes</p>
+      <h2 id="faq-title">Lo que conviene saber antes de decidir.</h2>
+      <p class="lead">
+        Respuestas basadas en documentos oficiales. Donde falta confirmar algo, lo indico.
+      </p>
+    </div>
+    <div class="list">
+      {
+        faq.map((f) => (
+          <details id={`faq-${f.id}`}>
+            <summary>
+              <span>{f.q}</span>
+              {f.pending && <span class="tag tag--pendiente">Con datos pendientes</span>}
+            </summary>
+            <div class="a">
+              {f.a.map((p) => (
+                <p>{p}</p>
+              ))}
+            </div>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: clamp(2rem, 6vw, 5rem);
+    align-items: start;
+  }
+  .side {
+    position: sticky;
+    top: 100px;
+  }
+  details {
+    border-bottom: 1px solid var(--line);
+  }
+  details:first-child {
+    border-top: 1px solid var(--line);
+  }
+  summary {
+    cursor: pointer;
+    list-style: none;
+    padding: 1.2rem 2.5rem 1.2rem 0;
+    position: relative;
+    font-weight: 650;
+    font-size: 1.08rem;
+    color: var(--coffee);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 0.75rem;
+    align-items: center;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary::after {
+    content: '+';
+    position: absolute;
+    right: 0.25rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.6rem;
+    font-weight: 400;
+    color: var(--green);
+    transition: transform 0.2s ease;
+  }
+  details[open] summary::after {
+    transform: translateY(-50%) rotate(45deg);
+  }
+  .a {
+    padding: 0 0 1.25rem;
+    color: var(--ink);
+    max-width: 68ch;
+  }
+  @media (max-width: 860px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+    .side {
+      position: static;
+    }
+  }
+</style>

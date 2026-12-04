@@ -1,0 +1,147 @@
+---
+import Base from '../layouts/Base.astro';
+import { documents, dataPoints, discrepancies, blockers } from '../data/sources';
+import { statusLabels } from '../data/business';
+import { site } from '../data/site';
+
+const docTitle = (id: string) => documents.find((d) => d.id === id)?.title ?? id;
+---
+
+<Base
+  title="Fuentes y vigencia"
+  description="De dónde sale cada dato comercial de este sitio, cuándo se revisó y qué está pendiente de confirmar."
+>
+  <div class="wrap page">
+    <p class="eyebrow">Transparencia</p>
+    <h1>De dónde sale cada dato.</h1>
+    <p class="lead">
+      Revisado por última vez el {site.commercialInfoReviewedAt}. Los documentos oficiales tienen fechas distintas y no
+      siempre coinciden: aquí se ve cada diferencia.
+    </p>
+
+    <h2>Registro de datos</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">Dato</th><th scope="col">Valor</th><th scope="col">Fuente</th><th scope="col">Estado</th></tr>
+        </thead>
+        <tbody>
+          {
+            dataPoints.map((d) => (
+              <tr>
+                <th scope="row">{d.topic}</th>
+                <td>
+                  {d.value}
+                  {d.note && <span class="n">{d.note}</span>}
+                </td>
+                <td>{docTitle(d.sourceId)}</td>
+                <td><span class={`tag tag--${d.status}`}>{statusLabels[d.status]}</span></td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Discrepancias detectadas</h2>
+    <p>Los cálculos que dependen de estos puntos no se publican hasta resolverlos.</p>
+    <dl class="disc">
+      {discrepancies.map((d) => <div><dt>{d.title}</dt><dd>{d.detail}</dd></div>)}
+    </dl>
+
+    <h2>Documentos consultados</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">Documento</th><th scope="col">Fecha del documento</th><th scope="col">Consultado</th><th scope="col">Notas</th></tr>
+        </thead>
+        <tbody>
+          {
+            documents.map((d) => (
+              <tr>
+                <th scope="row">{d.url ? <a href={d.url} rel="noopener">{d.title}</a> : d.title}</th>
+                <td>{d.documentDate}</td>
+                <td>{d.checkedAt}</td>
+                <td>{d.note}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="n">
+      El material de la reunión se conserva como registro de lo explicado en ella. No es un documento corporativo y no
+      se presenta como tal.
+    </p>
+
+    {
+      site.draft && (
+        <section id="pendientes" class="note note--draft">
+          <h2>[PENDIENTE] Antes de publicar</h2>
+          <p>Solo visible en el borrador. Los marcados como bloqueo impiden la publicación final.</p>
+          <ul class="blk">
+            {blockers.map((b) => (
+              <li>
+                <span class={`tag ${b.blocking ? 'tag--pendiente' : 'tag--aportado'}`}>{b.blocking ? 'Bloquea' : 'Mejora'}</span>{' '}
+                {b.item} <code>{b.where}</code>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+  </div>
+</Base>
+
+<style>
+  .page {
+    padding-block: clamp(40px, 6vw, 80px) var(--section);
+  }
+  h2 {
+    margin-top: 3rem;
+  }
+  .n {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-top: 0.25rem;
+  }
+  .disc {
+    display: grid;
+    gap: 1rem;
+  }
+  .disc > div {
+    background: var(--paper);
+    border-left: 4px solid var(--c-money);
+    padding: 1rem 1.2rem;
+    border-radius: 0 var(--radius) var(--radius) 0;
+  }
+  .disc dt {
+    font-weight: 700;
+    color: var(--coffee);
+  }
+  .disc dd {
+    margin: 0.3rem 0 0;
+  }
+  .blk {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0.6rem;
+  }
+  code {
+    font-size: 0.82rem;
+    color: var(--muted);
+    word-break: break-word;
+  }
+  #pendientes {
+    margin-top: 3rem;
+  }
+  #pendientes h2 {
+    margin-top: 0;
+  }
+  td,
+  th {
+    min-width: 9rem;
+  }
+</style>

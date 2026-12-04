@@ -1,0 +1,135 @@
+---
+import { site } from '../data/site';
+
+const m = site.mentor;
+const ownerReady = false; // Cambia a true cuando reemplaces los textos marcados con tu historia real.
+---
+
+<section class="section story" id="historia" aria-labelledby="story-title">
+  <div class="wrap grid">
+    <div class="me reveal">
+      <p class="eyebrow">Mi historia</p>
+      <h2 id="story-title">Empiezo desde cero, y lo voy a contar tal como pase.</h2>
+
+      <div class="photo" role="img" aria-label="Espacio reservado para una foto real del responsable">
+        {site.owner.photo ? null : <span>[PENDIENTE: foto real]</span>}
+      </div>
+
+      <p>
+        No tengo audiencia ni equipo formado todavía. Este sitio es el punto de partida: voy a documentar lo que aprendo
+        sobre los productos y sobre el negocio, y solo voy a contar los avances que de verdad ocurran.
+      </p>
+
+      {
+        !ownerReady && (
+          <div class="note note--draft">
+            <strong>[PENDIENTE: tu historia]</strong>
+            <p>
+              Escribe aquí, con tus palabras: por qué empezaste, qué buscas con este proyecto y qué te comprometes a
+              hacer por quien te consulte. Sin cifras ni resultados que aún no tengas.
+            </p>
+          </div>
+        )
+      }
+
+      <h3>Lo que sí puedo ofrecerte hoy</h3>
+      <ul>
+        <li>Respuestas directas por WhatsApp a preguntas concretas.</li>
+        <li>Ayuda para elegir productos según tus gustos.</li>
+        <li>La información del plan con sus fuentes, también lo que todavía no está claro.</li>
+      </ul>
+      <p class="small">
+        No es atención permanente: te respondo yo, cuando puedo. Y cuento con el apoyo de Jason y otros líderes de su
+        equipo.
+      </p>
+    </div>
+
+    <aside class="mentor reveal" aria-labelledby="mentor-title">
+      <p class="eyebrow">Acompañamiento</p>
+      <h3 id="mentor-title">{m.name}</h3>
+      <p class="role">
+        {m.confirmedRole ? (m.confirmedRole === 'mentor' ? 'Mentor' : 'Acompañante') : <mark>[PENDIENTE: confirmar si es mentor o acompañante]</mark>}
+        · rango indicado: {m.rankAsStated}
+      </p>
+      <p>
+        {m.name} me acompaña en este proceso. Su trayectoria y sus resultados son suyos, no míos.
+      </p>
+      {
+        m.authorizedBio ? (
+          <p>{m.authorizedBio}</p>
+        ) : (
+          <div class="note note--draft">
+            <strong>[PENDIENTE: material autorizado por {m.name}]</strong>
+            <p>
+              Biografía breve y foto aprobadas por {m.name}, la redacción exacta de su rango y qué apoyo ofrece
+              (por ejemplo, una sesión de dudas sobre el plan) y cómo se solicita.
+            </p>
+          </div>
+        )
+      }
+      {m.supportDescription && <p>{m.supportDescription}</p>}
+    </aside>
+  </div>
+</section>
+
+<style>
+  .story {
+    background: var(--paper);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: clamp(2rem, 6vw, 5rem);
+    align-items: start;
+  }
+  .photo {
+    float: right;
+    width: min(42%, 220px);
+    aspect-ratio: 4 / 5;
+    margin: 0.3rem 0 1rem 1.5rem;
+    border-radius: 120px 120px var(--radius) var(--radius);
+    border: 2px dashed var(--c-money);
+    background: repeating-linear-gradient(-45deg, #fbefe9 0 10px, #fff4ee 10px 20px);
+    display: grid;
+    place-items: center;
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--c-money);
+    padding: 1rem;
+  }
+  .me ul {
+    padding-left: 1.2rem;
+  }
+  .small {
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  .mentor {
+    background: #eaf1ec;
+    border-radius: var(--radius-lg);
+    padding: clamp(1.5rem, 4vw, 2.25rem);
+    position: sticky;
+    top: 100px;
+  }
+  .mentor h3 {
+    font-size: 2rem;
+    margin-bottom: 0.2rem;
+  }
+  .role {
+    font-weight: 600;
+    color: var(--green);
+  }
+  mark {
+    background: #f6d3c5;
+    color: var(--coffee);
+    padding: 0 0.25rem;
+  }
+  @media (max-width: 860px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+    .mentor {
+      position: static;
+    }
+  }
+</style>

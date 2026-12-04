@@ -1,0 +1,172 @@
+---
+import { Image } from 'astro:assets';
+import { products, SUPPLEMENT_NOTICE } from '../data/products';
+import { url } from '../lib/url';
+
+const featured = ['pioir-cafe-negro', 'pioir-cafe-3-en-1', 'pioir-latte-rico', 'luvoco-medio']
+  .map((s) => products.find((p) => p.slug === s))
+  .filter((p) => p !== undefined);
+---
+
+<section class="section showcase" id="productos" aria-labelledby="prod-title">
+  <div class="wrap">
+    <div class="intro reveal">
+      <p class="eyebrow">El producto</p>
+      <h2 id="prod-title">Café de todos los días, con un plus: extracto de ganoderma.</h2>
+      <p class="lead">
+        Son cafés instantáneos en sobre y cafés en cápsula que incluyen extracto de <em>Ganoderma lucidum</em>, un hongo
+        también conocido como reishi.
+      </p>
+    </div>
+
+    <ol class="strip" aria-label="Cafés destacados">
+      {
+        featured.map((p, i) => (
+          <li class={`item reveal item--${i}`}>
+            <a href={url(`/productos/${p.slug}/`)}>
+              <div class="pic">
+                <Image src={p.image} alt={`Empaque de ${p.name}`} width={300} height={300} loading="lazy" />
+              </div>
+              <div class="meta">
+                <p class="line">{p.line}</p>
+                <h3>{p.name}</h3>
+                <p class="facts">
+                  {p.presentation}
+                  {p.sweetness && <> · {p.sweetness}</>}
+                </p>
+                <p class="ing">
+                  {p.ingredients ? p.ingredients.join(' · ') : 'Ingredientes: consultar ficha oficial'}
+                </p>
+              </div>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+
+    <div class="howto reveal">
+      <div>
+        <h3>Cómo se prepara</h3>
+        <ol>
+          <li>Un sobre en una taza de 6 a 8 onzas.</li>
+          <li>Agua caliente.</li>
+          <li>Mezclar. Las cápsulas LUVOCO usan su propia máquina.</li>
+        </ol>
+      </div>
+      <div class="price">
+        <h3>¿Y el precio por taza?</h3>
+        <p>
+          Pregúntame y te digo el precio vigente.
+        </p>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <a class="btn" href={url('/productos/')}>Ver todos los productos</a>
+    </div>
+    <p class="fine">{SUPPLEMENT_NOTICE} Fotos de empaque tomadas de la web oficial de Gano iTouch Panamá.</p>
+  </div>
+</section>
+
+<style>
+  .showcase {
+    background: var(--paper);
+  }
+  .intro {
+    max-width: 760px;
+  }
+  .strip {
+    list-style: none;
+    padding: 0;
+    margin: 3rem 0 2.5rem;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.25rem;
+  }
+  .item a {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    height: 100%;
+  }
+  .item--1,
+  .item--3 {
+    margin-top: 2.5rem;
+  }
+  .pic {
+    background: var(--cream);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    aspect-ratio: 1;
+  }
+  .pic :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+  .item a:hover :global(img) {
+    transform: scale(1.03);
+  }
+  .meta {
+    padding: 1rem 0.25rem 0;
+  }
+  .line {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--coffee-2);
+    margin: 0 0 0.3rem;
+    font-weight: 650;
+  }
+  .meta h3 {
+    margin-bottom: 0.3rem;
+  }
+  .facts {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--green);
+    margin-bottom: 0.3rem;
+  }
+  .ing {
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+  .howto {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    padding: 2rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    margin-bottom: 2rem;
+  }
+  .howto ol {
+    padding-left: 1.2rem;
+    margin: 0;
+  }
+  .price p {
+    margin: 0;
+    color: var(--muted);
+  }
+  .fine {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-top: 1.25rem;
+  }
+  @media (max-width: 900px) {
+    .strip {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .item--1,
+    .item--3 {
+      margin-top: 1.5rem;
+    }
+  }
+  @media (max-width: 640px) {
+    .howto {
+      grid-template-columns: 1fr;
+      padding: 1.4rem;
+    }
+  }
+</style>
