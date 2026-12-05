@@ -155,7 +155,6 @@ export const discrepancies = [
 
 /** Lo que falta antes de publicar. Se muestra solo en modo borrador. */
 export const blockers: { item: string; where: string; blocking: boolean }[] = [
-  { item: 'Número de WhatsApp confirmado', where: 'src/data/site.ts → contact.whatsapp', blocking: true },
   { item: 'Historia personal real y foto', where: 'src/components/Story.astro', blocking: true },
   { item: 'Papel de Yeison (mentor o acompañante), biografía, foto y apoyo disponible, aprobados por él', where: 'src/data/site.ts → mentor', blocking: true },
   { item: 'Revisar con la empresa sus políticas de publicidad para fotos de producto y mención de la marca (los diagramas del plan son de elaboración propia)', where: 'Gano iTouch Panamá (Políticas y Procedimientos)', blocking: false },

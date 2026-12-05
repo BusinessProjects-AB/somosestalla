@@ -38,7 +38,7 @@ export const site = {
      * Ejemplo de formato (no real): 507XXXXXXXX. Mientras sea null, los botones
      * de WhatsApp quedan deshabilitados con una explicación visible.
      */
-    whatsapp: null as string | null,
+    whatsapp: '50764246733' as string | null,
     /** Solo se muestran si existen. */
     email: null as string | null,
     instagram: null as string | null,
