@@ -47,12 +47,12 @@ export const site = {
   },
 
   mentor: {
-    name: 'Jason',
-    /** Rango según lo indica el responsable del sitio. Confirmar redacción con Jason. */
+    name: 'Yeison',
+    /** Rango según lo indica el responsable del sitio. Confirmar redacción con Yeison. */
     rankAsStated: 'Diamante',
-    /** "mentor" o "acompañante": pendiente de confirmar con Jason. */
+    /** "mentor" o "acompañante": pendiente de confirmar con Yeison. */
     confirmedRole: null as 'mentor' | 'acompañante' | null,
-    /** Material autorizado por Jason (foto, biografía). Nada se publica sin esto. */
+    /** Material autorizado por Yeison (foto, biografía). Nada se publica sin esto. */
     authorizedBio: null as string | null,
     authorizedPhoto: null as string | null,
     /** Qué apoyo ofrece realmente y cómo se solicita. */

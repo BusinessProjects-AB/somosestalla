@@ -125,8 +125,8 @@ const addButtons = [
     <div class="assume">
       <p><strong>Supuestos antes de ver una cifra</strong></p>
       <ul>
-        <li>Solo usa la tasa que la empresa publica para tu primera compra y su duración.</li>
-        <li>No incluye topes, requisitos de calificación ni lo que pase con los puntos sin emparejar: no están publicados.</li>
+        <li>Usa la tasa de tu primera compra durante su período y, después, el 10 % que explica el líder del equipo.</li>
+        <li>Para cobrar en un mes hay que hacer la recompra de ese mes. No incluye topes ni lo que pase con los puntos sin emparejar.</li>
         <li>Es compensación bruta: antes de impuestos y de tus gastos.</li>
         <li>Los puntos de cada consumo se cuentan una vez. No se repiten cada mes.</li>
         <li>“Recompra” equivale a 4 cajas de Café 3 en 1 (56 CV). Otras combinaciones suman distinto (módulo 3).</li>
@@ -134,7 +134,7 @@ const addButtons = [
       <label for="bin-rate"><strong>Tu paquete y período</strong></label>
       <select id="bin-rate" data-rate>
         {starterPacks.map((p) => <option value={p.introBinaryRate}>{`Compraste ${p.id}: ${Math.round(p.introBinaryRate * 100)} % durante ${p.introBinaryMonths} meses`}</option>)}
-        <option value="">Después de ese período: tasa no publicada</option>
+        <option value={binary.afterIntroRate}>{`Después de ese período: ${Math.round(binary.afterIntroRate * 100)} %`}</option>
       </select>
     </div>
     <output class="result" data-bin-result aria-live="polite">Sin puntos emparejados: compensación binaria US$0.</output>

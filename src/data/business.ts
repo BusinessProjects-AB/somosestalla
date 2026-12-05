@@ -12,6 +12,7 @@
 export type Status =
   | 'confirmado' // coincide en fuente oficial vigente
   | 'ejemplo-oficial' // figura en material oficial como ejemplo ilustrativo
+  | 'equipo' // explicado por el líder del equipo (Yeison) en una presentación del plan
   | 'aportado' // aportado por el responsable; sin fuente oficial localizada
   | 'pendiente' // falta información o hay discrepancia
   | 'inferido'; // deducido por cálculo a partir de datos confirmados
@@ -19,6 +20,7 @@ export type Status =
 export const statusLabels: Record<Status, string> = {
   confirmado: 'Confirmado en fuente oficial',
   'ejemplo-oficial': 'Ejemplo de material oficial',
+  equipo: 'Explicado por el líder del equipo',
   aportado: 'Aportado; falta fuente oficial',
   pendiente: 'Pendiente de confirmar',
   inferido: 'Deducido por cálculo',
@@ -35,8 +37,8 @@ export interface StarterPack {
   /** Tasa de "Comisiones de Equipo Binario" por primera compra y su duración, según la ficha. */
   introBinaryRate: number;
   introBinaryMonths: number;
-  /** Ganancia comercial indicada en la reunión. Base del porcentaje sin confirmar. */
-  commercialMarginStated: number;
+  /** Parte de los bonos a la que da acceso el paquete (explicado por el líder del equipo). */
+  bonusShare: number;
   source: string;
 }
 
@@ -57,7 +59,7 @@ export const starterPacks: StarterPack[] = [
     ],
     introBinaryRate: 0.15,
     introBinaryMonths: 2,
-    commercialMarginStated: 0.2,
+    bonusShare: 0.2,
     source: 'https://ganoitouchpanama.com/producto/pack-esp1/',
   },
   {
@@ -77,7 +79,7 @@ export const starterPacks: StarterPack[] = [
     ],
     introBinaryRate: 0.16,
     introBinaryMonths: 4,
-    commercialMarginStated: 0.5,
+    bonusShare: 0.5,
     source: 'https://ganoitouchpanama.com/producto/pack-esp2/',
   },
   {
@@ -98,7 +100,7 @@ export const starterPacks: StarterPack[] = [
     ],
     introBinaryRate: 0.17,
     introBinaryMonths: 6,
-    commercialMarginStated: 1,
+    bonusShare: 1,
     source: 'https://ganoitouchpanama.com/producto/pack-esp3/',
   },
 ];
@@ -121,9 +123,25 @@ export const g5Esp3Example = {
   /** Nota de la hoja: el monto de 5.ª generación se duplica si mantienes 100 PV o más. */
   fifthGenerationPvRequirement: 100,
   pending: [
-    'Montos para afiliaciones con ESP1 y ESP2.',
+    'Montos para afiliaciones con ESP2.',
+    'Si el monto depende de tu paquete, del paquete de quien se afilia o de ambos.',
     'Si el bono aplica también a compras que no son de afiliación.',
-    'Requisitos de actividad para cobrar cada generación y período de cálculo.',
+  ],
+};
+
+/**
+ * G5 con ESP1, según la explicación del líder del equipo: US$25 en 1.ª generación,
+ * US$5 en 2.ª a 4.ª y US$10 en 5.ª. Se modela la 5.ª como US$5 duplicado con 100 PV,
+ * siguiendo la regla de la hoja oficial (con ESP3: US$20 → US$40); ESP1 aporta 100 PV.
+ */
+export const g5Esp1 = {
+  status: 'equipo' as Status,
+  perAffiliation: [
+    { generation: 1, amountUsd: 25 },
+    { generation: 2, amountUsd: 5 },
+    { generation: 3, amountUsd: 5 },
+    { generation: 4, amountUsd: 5 },
+    { generation: 5, amountUsd: 5, amountWithPvRequirementUsd: 10 },
   ],
 };
 
@@ -132,19 +150,22 @@ export const binary = {
   status: 'ejemplo-oficial' as Status,
   /** En el ejemplo oficial: 500 pts emparejados × 17 % = US$85. */
   example: { pairedPoints: 500, rate: 0.17, amountUsd: 85 },
+  /** Después del período inicial: 10 %, según el líder del equipo. */
+  afterIntroRate: 0.1,
+  afterIntroStatus: 'equipo' as Status,
   pending: [
-    'Tasa aplicable después del período inicial (2, 4 o 6 meses según el paquete).',
+    'Si el 10 % posterior aplica igual tras el período de ESP1 (2 meses) y de ESP2 (4 meses).',
     'Qué ocurre con los puntos que no se emparejan (si se acumulan o se pierden).',
-    'Topes de pago y requisitos de calificación (por ejemplo, actividad mínima).',
-    'Si la tasa se aplica sobre PV o CV en compras distintas de los paquetes.',
+    'Topes de pago.',
   ],
 };
 
-/** Recompra en el esquema de trabajo del responsable. */
+/** Recompra mensual: 4 cajas, US$96, 56 puntos (explicado por el líder del equipo). */
 export const repurchase = {
   boxes: 4,
   priceUsd: 96,
-  priceStatus: 'aportado' as Status,
+  points: 56,
+  priceStatus: 'equipo' as Status,
   /** Tabla oficial: 10 parejas → US$95.20, marcada "17 % por 6 meses". */
   officialTable: [
     { pairs: 10, amountUsd: 95.2 },
@@ -152,10 +173,9 @@ export const repurchase = {
     { pairs: 1000, amountUsd: 9520 },
   ],
   officialRate: 0.17,
-  /** US$95.20 / 10 = US$9.52 por pareja = 56 CV × 17 %; 56 CV = 4 cajas × 14 CV. */
+  /** US$95.20 / 10 = US$9.52 por pareja = 56 puntos × 17 %. Coincide con los 56 puntos que indica el equipo. */
   derivedCvPerSide: 56,
-  derivedStatus: 'inferido' as Status,
-  meetingRoundedPerPairUsd: 10,
+  derivedStatus: 'equipo' as Status,
 };
 
 /**
@@ -163,6 +183,14 @@ export const repurchase = {
  * Algunos documentos son antiguos: ver `sources.ts` para fechas y discrepancias.
  */
 export const conditions = {
+  activity:
+    'Para recibir compensaciones en un mes tienes que hacer la recompra de ese mes: 4 cajas por US$96 (56 puntos). Mes con recompra, mes en que cobras lo que te corresponda; mes sin recompra, mes sin compensación.',
+  payout:
+    'La empresa paga cada semana, los viernes por la mañana, por transferencia bancaria (su aliado es Banco General).',
+  bonusShare:
+    'Cada paquete da acceso a una parte distinta de los bonos: ESP1 al 20 %, ESP2 al 50 % y ESP3 al 100 %. Puedes subir de paquete más adelante pagando solo la diferencia.',
+  retailMargin:
+    'El precio de afiliado parte de US$24 por caja. A quien no está afiliado se le vende, como referencia, unos US$10 más por caja.',
   activityContract2020:
     'El contrato de afiliación publicado (2020) indica renovación automática anual si te mantienes activo con la compra de un mínimo de 50 PV durante un período de 6 meses consecutivos.',
   activityWeb2023:

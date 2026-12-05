@@ -19,7 +19,7 @@ export const faq: FaqItem[] = [
     q: '¿Puedo comprar el café sin desarrollar el negocio?',
     a: [
       'Sí. Puedes conocer y comprar productos sin hacer actividad comercial, sin recomendar a nadie y sin recibir mensajes sobre el negocio. Si me escribes por productos, hablamos de productos.',
-      'El paso concreto (compra como cliente o con código de afiliado, y desde qué cantidad aplica el envío) lo confirmamos por WhatsApp según tu caso, porque la web oficial no publica precios por caja.',
+      'Como referencia, el precio de afiliado parte de US$24 por caja y quien no está afiliado paga más. El paso concreto y el precio exacto de cada producto te los confirmo por WhatsApp según tu caso.',
     ],
     pending: true,
   },
@@ -28,6 +28,7 @@ export const faq: FaqItem[] = [
     q: '¿Qué compro si decido afiliarme?',
     a: [
       `Quien se afilia elige un Paquete Ejecutivo de Éxito: ${packList}. Son productos de consumo y material de inicio.`,
+      conditions.bonusShare,
       'Elige según lo que puedas; en el futuro puedes pasar a un paquete más grande y pagar solo la diferencia. Un paquete más grande no es una inversión que se recupere sola, pero si trabajas para ello y te capacitas, puedes avanzar al ritmo que te propongas.',
     ],
   },
@@ -35,14 +36,14 @@ export const faq: FaqItem[] = [
     id: 'costes-posteriores',
     q: '¿Qué costes hay después?',
     a: [
-      'Para conservar la condición de afiliado activo hay que comprar producto con regularidad. ' +
-        conditions.activityContract2020 +
-        ' ' +
-        conditions.activityWeb2023 +
-        ' Estoy confirmando cuál es el requisito vigente.',
-      'En el esquema con el que trabajo, la recompra es de 4 cajas por US$96, para tu propio consumo.',
+      conditions.activity,
+      'Esas 4 cajas son para tu propio consumo. Puedes elegir los productos; el ejemplo de 56 puntos corresponde a 4 cajas de Café 3 en 1.',
     ],
-    pending: true,
+  },
+  {
+    id: 'cobro',
+    q: '¿Cómo y cuándo se cobra?',
+    a: [conditions.payout, conditions.unclaimed],
   },
   {
     id: 'tareas',
@@ -55,9 +56,9 @@ export const faq: FaqItem[] = [
     id: 'condiciones-compensacion',
     q: '¿Qué condiciones afectan a las compensaciones?',
     a: [
+      conditions.activity,
       conditions.inactive,
-      conditions.unclaimed,
-      'El binario depende de que exista consumo en ambos lados y se paga sobre el lado con menos puntos. Las tasas publicadas para la primera compra duran 2, 4 o 6 meses según el paquete.',
+      'El binario depende de que exista consumo en ambos lados y se paga sobre el lado con menos puntos. Las tasas de la primera compra (15 %, 16 % o 17 %) duran 2, 4 o 6 meses según el paquete; después, la tasa es del 10 %.',
     ],
   },
   {
@@ -77,6 +78,14 @@ export const faq: FaqItem[] = [
     q: '¿Los ingresos están garantizados?',
     a: [
       'No. Los ingresos dependerán de qué tanto estés dispuesto a conectar con otras personas y formar líderes, consumir el producto y recomendarlo con veracidad, y de cumplir los requisitos del plan.',
+    ],
+  },
+  {
+    id: 'empresa',
+    q: '¿Qué empresa está detrás?',
+    a: [
+      'Gano Excel nació en Malasia en 1995 y está presente en más de 80 países, 16 de ellos en las Américas. En Panamá opera como Gano iTouch Panamá desde septiembre de 2015, con sucursales en Ciudad de Panamá, Santiago (Veraguas) y David (Chiriquí).',
+      'Puedes recomendar y formar equipo en esos 16 países de las Américas. La empresa se encarga de la venta, el cobro y el envío: tú no manejas inventario ni pagos de otras personas.',
     ],
   },
   {

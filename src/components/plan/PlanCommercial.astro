@@ -1,5 +1,5 @@
 ---
-import { starterPacks, statusLabels } from '../../data/business';
+import { conditions, statusLabels } from '../../data/business';
 
 const steps = [
   { from: 1, kind: 'purchase', t: 'Compras a precio de afiliado', d: 'Pagas el producto a la empresa. Ese dinero sale de tu bolsillo antes de vender nada.' },
@@ -37,12 +37,15 @@ const steps = [
     </div>
   </div>
 
-  <div class="note note--pending">
-    <strong>Porcentajes indicados en la reunión <span class="tag tag--pendiente">{statusLabels.pendiente}</span></strong>
+  <div class="note">
+    <strong>Cuánto es la diferencia <span class="tag tag--equipo">{statusLabels.equipo}</span></strong>
     <p>
-      Se mencionó una ganancia comercial de {starterPacks.map((p) => `${Math.round(p.commercialMarginStated * 100)} % con ${p.id}`).join(', ')}.
-      No aparece en la hoja oficial y falta saber sobre qué se calcula: el costo, el precio de venta u otra base. Hasta
-      confirmarlo no publico ningún cálculo de reventa.
+      {conditions.retailMargin} Es decir, unos US$10 de margen bruto por caja vendida, antes de tus gastos. Vender es
+      opcional: el plan se centra en el consumo y la recomendación.
+    </p>
+    <p>
+      Los porcentajes 20 %, 50 % y 100 % que acompañan a los paquetes no son ganancia comercial: indican qué parte de los
+      bonos recibe cada paquete.
     </p>
     <p>
       Importante: comprar un paquete no es “recuperar” dinero. Solo hay ganancia si vendes, y después de descontar tus

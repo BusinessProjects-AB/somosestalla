@@ -246,6 +246,10 @@ a:hover {
 .tag--ejemplo-oficial {
   color: var(--c-points);
 }
+.tag--equipo {
+  color: var(--green);
+  border-style: dotted;
+}
 .tag--aportado,
 .tag--inferido {
   color: var(--coffee-2);

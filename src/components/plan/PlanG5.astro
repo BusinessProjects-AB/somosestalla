@@ -67,8 +67,9 @@ const stepsText = [
         <output data-step-label></output>
       </div>
       <p class="src">
-        <span class="tag tag--ejemplo-oficial">{statusLabels['ejemplo-oficial']}</span> Montos de la hoja “Plan Servilleta
-        2025r”, que solo los publica para afiliaciones con ESP3.
+        <span class="tag tag--ejemplo-oficial">{statusLabels['ejemplo-oficial']}</span> Montos de ESP3: hoja “Plan
+        Servilleta 2025r”. <span class="tag tag--equipo">{statusLabels.equipo}</span> Montos de ESP1: US$25 en 1.ª
+        generación, US$5 de la 2.ª a la 4.ª y US$10 en la 5.ª con 100 PV.
       </p>
     </div>
   </div>
@@ -111,7 +112,10 @@ const stepsText = [
 </section>
 
 <script>
-  const AMOUNTS: Record<number, number> = { 1: 150, 2: 20, 3: 20, 4: 20, 5: 20 };
+  const AMOUNTS: Record<string, Record<number, number>> = {
+    ESP3: { 1: 150, 2: 20, 3: 20, 4: 20, 5: 20 },
+    ESP1: { 1: 25, 2: 5, 3: 5, 4: 5, 5: 5 },
+  };
   const root = document.querySelector<HTMLElement>('[data-g5]');
   const out = root?.querySelector<HTMLOutputElement>('[data-g5-result]');
   const pv = root?.querySelector<HTMLInputElement>('input[name="g5-pv"]');
@@ -125,13 +129,13 @@ const stepsText = [
     if (pack === 'none') {
       out.textContent = 'Nadie se afilia: el bono G5 es US$0.';
       out.dataset.kind = 'zero';
-    } else if (pack !== 'ESP3') {
-      out.textContent = `Afiliación con ${pack} en tu ${gen}.ª generación: la hoja oficial no publica el monto. Pendiente de confirmar.`;
+    } else if (!AMOUNTS[pack]) {
+      out.textContent = `Afiliación con ${pack} en tu ${gen}.ª generación: monto pendiente de confirmar.`;
       out.dataset.kind = 'pending';
     } else {
-      const base = AMOUNTS[gen] ?? 0;
+      const base = AMOUNTS[pack][gen] ?? 0;
       const amount = gen === 5 && pv.checked ? base * 2 : base;
-      out.textContent = `Afiliación con ESP3 en tu ${gen}.ª generación: ${fmt(amount)} de bono bruto, una sola vez.`;
+      out.textContent = `Afiliación con ${pack} en tu ${gen}.ª generación: ${fmt(amount)} de bono bruto, una sola vez.`;
       out.dataset.kind = 'ok';
     }
   }

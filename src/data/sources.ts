@@ -80,6 +80,14 @@ export const documents: SourceDoc[] = [
     note: 'Material de una reunión, no un documento corporativo. Los archivos no estaban en la carpeta del proyecto al preparar este borrador.',
   },
   {
+    id: 'equipo',
+    title: 'Presentación del plan por el líder del equipo (Yeison, Diamante): audio y hojas anotadas',
+    url: null,
+    documentDate: '2026-12',
+    checkedAt: '2026-12-04',
+    note: 'Explicación oral a una persona interesada, con cálculos a mano sobre la hoja oficial. Se usa para los datos del plan; no se publican sus proyecciones de ingresos ni las afirmaciones de salud.',
+  },
+  {
     id: 'responsable',
     title: 'Información aportada por el responsable del sitio',
     url: null,
@@ -104,20 +112,26 @@ export const dataPoints: DataPoint[] = [
   { topic: 'PV / CV de ESP1, ESP2, ESP3', value: '100/100 · 250/250 · 500/500', sourceId: 'paquetes', status: 'confirmado' },
   { topic: 'Composición ESP3', value: '34 unidades (detalle en la ficha)', sourceId: 'paquetes', status: 'confirmado', note: 'Sujeta a inventario.' },
   { topic: 'Tasa binaria por primera compra', value: 'ESP1 15 % por 2 meses · ESP2 16 % por 4 meses · ESP3 17 % por 6 meses', sourceId: 'paquetes', status: 'confirmado' },
-  { topic: 'Tasa binaria después de ese período', value: 'No publicada', sourceId: 'paquetes', status: 'pendiente' },
+  { topic: 'Tasa binaria después de ese período', value: '10 %', sourceId: 'equipo', status: 'equipo', note: 'Explicado para ESP3 (“17 % los primeros seis meses, después 10 %”). Falta confirmar que aplique igual tras ESP1 y ESP2.' },
   { topic: 'Ejemplo binario ESP3', value: '500 pts emparejados → US$85', sourceId: 'plan', status: 'ejemplo-oficial' },
   { topic: 'G5 con ESP3', value: '1.ª gen. US$150 · 2.ª a 4.ª US$20 · 5.ª US$20 (US$40 con 100 PV o más)', sourceId: 'plan', status: 'ejemplo-oficial' },
-  { topic: 'G5 con ESP1 / ESP2', value: 'No publicado', sourceId: 'plan', status: 'pendiente' },
+  { topic: 'G5 con ESP1', value: '1.ª gen. US$25 · 2.ª a 4.ª US$5 · 5.ª US$10', sourceId: 'equipo', status: 'equipo', note: 'La 5.ª generación se modela como US$5 duplicado con 100 PV, igual que la regla de la hoja para ESP3.' },
+  { topic: 'G5 con ESP2', value: 'No indicado', sourceId: 'equipo', status: 'pendiente' },
+  { topic: 'Parte de los bonos por paquete', value: 'ESP1 20 % · ESP2 50 % · ESP3 100 %', sourceId: 'equipo', status: 'equipo', note: 'Anotado junto a los paquetes en la hoja oficial. Antes se había interpretado como ganancia comercial.' },
+  { topic: 'Puntos de binario de ESP1', value: '100 pts al 15 %', sourceId: 'equipo', status: 'equipo', note: 'Coincide con la ficha del paquete.' },
   { topic: 'Tabla de recompra', value: '10 parejas → US$95.20 (17 % por 6 meses)', sourceId: 'plan', status: 'ejemplo-oficial' },
-  { topic: 'Valor por pareja de recompra', value: 'US$9.52 = 56 CV × 17 % (56 CV = 4 cajas de 14 CV)', sourceId: 'plan', status: 'inferido', note: 'En la reunión se redondeó a US$10; no es una cifra contractual.' },
-  { topic: 'Recompra: 4 cajas por US$96', value: 'US$96', sourceId: 'responsable', status: 'aportado', note: 'La web oficial no muestra precios por caja.' },
-  { topic: 'Ganancia comercial', value: '20 % (ESP1), 50 % (ESP2), 100 % (ESP3)', sourceId: 'responsable', status: 'pendiente', note: 'No figura en la hoja oficial. Falta confirmar sobre qué se calcula (costo, precio de venta u otra base).' },
-  { topic: 'Requisito de actividad', value: '50 PV en 6 meses (contrato 2020) vs. recompra mensual (web 2023)', sourceId: 'contrato', status: 'pendiente', note: 'Las dos fuentes no coinciden. Confirmar el requisito vigente.' },
+  { topic: 'Valor por pareja de recompra', value: 'US$9.52 = 56 pts × 17 % · US$5.60 al 10 %', sourceId: 'plan', status: 'equipo', note: 'Los 56 puntos de la recompra los confirma el líder del equipo.' },
+  { topic: 'Recompra mensual', value: '4 cajas · US$96 · 56 puntos', sourceId: 'equipo', status: 'equipo', note: 'Mes con recompra, mes con compensación; mes sin recompra, sin compensación.' },
+  { topic: 'Ganancia comercial', value: 'Unos US$10 por caja sobre el precio de afiliado (desde US$24)', sourceId: 'equipo', status: 'equipo', note: 'Vender es opcional.' },
+  { topic: 'Precio de afiliado por caja', value: 'Desde US$24; varía por producto', sourceId: 'equipo', status: 'equipo', note: 'Precio exacto por producto pendiente.' },
+  { topic: 'Requisito de actividad', value: 'Recompra mensual de 4 cajas (56 pts)', sourceId: 'equipo', status: 'equipo', note: 'El contrato publicado (2020) decía 50 PV en 6 meses; prevalece la explicación vigente del equipo.' },
+  { topic: 'Pago de compensaciones', value: 'Semanal, viernes por la mañana, por transferencia (Banco General)', sourceId: 'equipo', status: 'equipo' },
+  { topic: 'Países', value: 'Más de 80; 16 en las Américas', sourceId: 'equipo', status: 'equipo' },
+  { topic: 'Presencia en Panamá', value: 'Desde sept. 2015; sucursales en Ciudad de Panamá, Santiago (2019) y David (2021)', sourceId: 'equipo', status: 'equipo' },
   { topic: 'RUC y factura para cobrar', value: 'Obligatorio', sourceId: 'contrato', status: 'confirmado', note: 'Según el contrato de 2020.' },
   { topic: 'Cancelación de la afiliación', value: 'En cualquier momento, por escrito', sourceId: 'contrato', status: 'confirmado', note: 'Según el contrato de 2020.' },
   { topic: 'Devoluciones', value: '7 días naturales, sin abrir ni usar; envío a cargo de quien compra', sourceId: 'devoluciones', status: 'confirmado' },
-  { topic: 'Precio por caja / por porción', value: 'No publicado', sourceId: 'paquetes', status: 'pendiente' },
-  { topic: '“12 formas de ganar”', value: 'Mencionado sin detalle', sourceId: 'plan', status: 'pendiente' },
+  { topic: '“12 formas de ganar”', value: 'Mencionado sin detalle; la presentación explica tres', sourceId: 'plan', status: 'pendiente' },
 ];
 
 /** Discrepancias materiales detectadas. Los cálculos afectados no se publican. */
@@ -125,17 +139,12 @@ export const discrepancies = [
   {
     title: 'Requisito para mantenerse activo',
     detail:
-      'El contrato de 2020 habla de 50 PV en 6 meses consecutivos; la página de 2023 habla de recompra mensual con un mínimo de puntos sin cifra. Mientras no se confirme, el sitio no indica un mínimo concreto.',
+      'El contrato de 2020 habla de 50 PV en 6 meses consecutivos. El líder del equipo explica que se cobra cada mes en que se hace la recompra de 4 cajas (56 puntos), en línea con la página de 2023. El sitio usa la versión del equipo.',
   },
   {
-    title: 'Tasa binaria a largo plazo',
+    title: 'Tasa usada en los ejemplos',
     detail:
-      'Las fichas indican 15 %, 16 % o 17 % solo durante 2, 4 o 6 meses tras la primera compra. La hoja usa 17 % en todos sus ejemplos. No se publica ninguna cifra para después de ese período.',
-  },
-  {
-    title: 'Ganancia comercial de 20 %, 50 % y 100 %',
-    detail:
-      'Procede de la reunión, no de la hoja oficial, y no se sabe sobre qué base se calcula. No se publica ningún cálculo de reventa.',
+      'La hoja oficial y la presentación calculan con 15 % o 17 % en ejemplos de meses o años, pero esas tasas solo duran 2 a 6 meses; después la tasa es del 10 %. Por eso el sitio no reproduce esos totales.',
   },
   {
     title: 'Entidad que figura en los avisos',
@@ -148,16 +157,13 @@ export const discrepancies = [
 export const blockers: { item: string; where: string; blocking: boolean }[] = [
   { item: 'Número de WhatsApp confirmado', where: 'src/data/site.ts → contact.whatsapp', blocking: true },
   { item: 'Historia personal real y foto', where: 'src/components/Story.astro', blocking: true },
-  { item: 'Papel de Jason (mentor o acompañante), biografía, foto y apoyo disponible, aprobados por él', where: 'src/data/site.ts → mentor', blocking: true },
+  { item: 'Papel de Yeison (mentor o acompañante), biografía, foto y apoyo disponible, aprobados por él', where: 'src/data/site.ts → mentor', blocking: true },
   { item: 'Revisar con la empresa sus políticas de publicidad para fotos de producto y mención de la marca (los diagramas del plan son de elaboración propia)', where: 'Gano iTouch Panamá (Políticas y Procedimientos)', blocking: false },
   { item: 'Nombre definitivo de la comunidad', where: 'src/data/site.ts → community', blocking: true },
-  { item: 'Requisito de actividad vigente (50 PV en 6 meses o recompra mensual)', where: 'src/data/business.ts y faq.ts', blocking: true },
-  { item: 'Precio de recompra (US$96 por 4 cajas) y precios por caja', where: 'src/data/business.ts y products.ts', blocking: false },
-  { item: 'Base de la ganancia comercial (20/50/100 %)', where: 'src/data/business.ts', blocking: false },
-  { item: 'Tasa binaria después del período inicial, topes y puntos sin emparejar', where: 'src/data/business.ts → binary.pending', blocking: false },
-  { item: 'Montos G5 para ESP1 y ESP2', where: 'src/data/business.ts → g5Esp3Example', blocking: false },
+  { item: 'Precio exacto de cada producto, para afiliados y para quien no se afilia', where: 'src/data/products.ts → priceUsd', blocking: false },
+  { item: 'Binario: topes, puntos sin emparejar y si el 10 % aplica tras ESP1 y ESP2', where: 'src/data/business.ts → binary.pending', blocking: false },
+  { item: 'Montos G5 para ESP2 y si dependen de tu paquete o del de quien se afilia', where: 'src/data/business.ts → g5Esp3Example', blocking: false },
   { item: 'Vigencia del contrato de 2020', where: 'Gano iTouch Panamá', blocking: false },
-  { item: 'Materiales de la reunión (transcripciones, fotos de tableros, PDF reorganizado) para archivarlos en docs/reunion/', where: 'docs/reunion/', blocking: false },
   { item: 'Ruta 97: pasos documentados antes de mencionarla', where: 'src/components/Route.astro', blocking: false },
   { item: 'Dominio propio y URL final', where: 'Variables SITE_URL / BASE_PATH', blocking: false },
 ];

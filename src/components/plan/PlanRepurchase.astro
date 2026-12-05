@@ -1,6 +1,6 @@
 ---
 import { boxesWithCv } from '../../data/products';
-import { repurchase, statusLabels } from '../../data/business';
+import { binary, repurchase, statusLabels } from '../../data/business';
 
 const defaultSlug = 'pioir-cafe-3-en-1';
 const options = boxesWithCv.map((p) => ({ slug: p.slug, name: p.name, pv: p.pv ?? 0, cv: p.cv }));
@@ -19,8 +19,11 @@ const options = boxesWithCv.map((p) => ({ slug: p.slug, name: p.name, pv: p.pv ?
   <div class="facts">
     <div>
       <p class="k">4 cajas</p>
-      <p>por <strong>US${repurchase.priceUsd}</strong> en el esquema con el que trabajo, sin importar el paquete inicial.</p>
-      <span class="tag tag--aportado">{statusLabels[repurchase.priceStatus]}</span>
+      <p>
+        por <strong>US${repurchase.priceUsd}</strong> al mes, {repurchase.points} puntos, sin importar el paquete inicial.
+        Es lo que te mantiene activo para cobrar ese mes.
+      </p>
+      <span class="tag tag--equipo">{statusLabels[repurchase.priceStatus]}</span>
     </div>
     <div>
       <p class="k">US$95.20</p>
@@ -30,9 +33,10 @@ const options = boxesWithCv.map((p) => ({ slug: p.slug, name: p.name, pv: p.pv ?
     <div>
       <p class="k">US$9.52</p>
       <p>
-        por pareja = 56 CV × 17 %. 56 CV son 4 cajas de 14 CV.
+        por pareja = {repurchase.points} puntos × 17 %. Después del período inicial, al{' '}
+        {Math.round(binary.afterIntroRate * 100)} %, son US${(repurchase.points * binary.afterIntroRate).toFixed(2)} por pareja.
       </p>
-      <span class="tag tag--inferido">{statusLabels[repurchase.derivedStatus]}</span>
+      <span class="tag tag--equipo">{statusLabels[repurchase.derivedStatus]}</span>
     </div>
   </div>
 
