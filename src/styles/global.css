@@ -445,3 +445,62 @@ tr:last-child td {
   padding: 0.55rem 1rem;
   font-size: 0.95rem;
 }
+
+/* Mejora progresiva: elementos que solo tienen sentido con o sin JavaScript */
+html:not(.js) .js-only {
+  display: none !important;
+}
+.js .no-js-only {
+  display: none !important;
+}
+
+/* Marcador de dato pendiente (borrador) */
+.pending-mark {
+  background: #f6d3c5;
+  color: var(--ink);
+  padding: 0 0.3rem;
+  border-radius: 4px;
+}
+
+/* Elección en botones (radio) */
+.choice {
+  border: 0;
+  padding: 0;
+  margin: 0 0 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.choice legend {
+  font-weight: 650;
+  margin-bottom: 0.5rem;
+  width: 100%;
+}
+.choice label {
+  position: relative;
+}
+.choice input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+.choice span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+  font-weight: 600;
+}
+.choice input:checked + span {
+  border-color: var(--green);
+  background: #eaf1ec;
+  color: var(--green);
+}
+.choice input:focus-visible + span {
+  box-shadow: var(--focus);
+}

@@ -1,0 +1,44 @@
+---
+/**
+ * Página personal de cada miembro publicado (con consentimiento): /s/<slug>/.
+ * Sin JavaScript, todos los botones de WhatsApp van al número de este miembro.
+ */
+import Base from '../../layouts/Base.astro';
+import ShortLanding from '../../components/ShortLanding.astro';
+import Tour from '../../components/Tour.astro';
+import Quiz from '../../components/Quiz.astro';
+import WeeklyAgenda from '../../components/WeeklyAgenda.astro';
+import ShareKit from '../../components/ShareKit.astro';
+import Contact from '../../components/Contact.astro';
+import { publishedMembers, type Member } from '../../data/members';
+
+export function getStaticPaths() {
+  return publishedMembers.map((member) => ({ params: { slug: member.slug }, props: { member } }));
+}
+
+const { member } = Astro.props as { member: Member };
+---
+
+<Base
+  title={`Con ${member.displayName}`}
+  description={`Café con ganoderma de Gano iTouch, explicado en un minuto. Pide una reunión privada con ${member.displayName}.`}
+  memberSlug={member.slug}
+  contactHref="#contacto"
+>
+  <ShortLanding member={member} />
+  <Tour />
+  <Quiz />
+  <WeeklyAgenda member={member} />
+  <section class="section" aria-label="Compartir">
+    <div class="wrap narrow">
+      <ShareKit member={member} />
+    </div>
+  </section>
+  <Contact member={member} />
+</Base>
+
+<style>
+  .narrow {
+    max-width: 760px;
+  }
+</style>

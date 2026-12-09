@@ -6,11 +6,23 @@
  * Cambia `draft` a `false` solo cuando ese comando pase.
  */
 
+import { waUrl } from '../lib/wa';
+import { assertVideo, type VideoRef } from '../lib/video';
+
 export const PENDING = 'PENDIENTE' as const;
+
+/**
+ * Video corto de presentación para /cafe/ y /s/<slug>/ (se carga solo al pulsarlo).
+ * null = no se muestra. Solo video propio o oficial con autorización; si es de
+ * YouTube, se usa youtube-nocookie.com y la página de privacidad lo menciona.
+ */
+const introVideo = null as VideoRef | null;
 
 export const site = {
   /** Modo borrador: muestra avisos de revisión y añade `noindex`. */
   draft: true,
+
+  introVideo: introVideo ? assertVideo(introVideo, 'site.ts → introVideo') : null,
 
   /** Fecha en que se revisó por última vez la información comercial (AAAA-MM-DD). */
   commercialInfoReviewedAt: '2026-12-04',
@@ -74,8 +86,7 @@ export const corporateLinks = {
     'https://ganoitouchpanama.com/wp-content/uploads/2020/08/CONTRATODEAFILIACIONGANOITOUCH.pdf',
 } as const;
 
-export function whatsappUrl(message: string): string | null {
-  const n = site.contact.whatsapp;
-  if (!n || !/^\d{8,15}$/.test(n)) return null;
-  return `https://wa.me/${n}?text=${encodeURIComponent(message)}`;
+/** Enlace wa.me; por defecto al número del responsable. */
+export function whatsappUrl(message: string, number: string | null = site.contact.whatsapp): string | null {
+  return waUrl(number, message);
 }

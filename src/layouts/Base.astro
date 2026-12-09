@@ -6,15 +6,31 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import DraftBanner from '../components/DraftBanner.astro';
 import ContactDock from '../components/ContactDock.astro';
+import { publishedMembers, defaultMember } from '../data/members';
+import { activeChannels } from '../data/channels';
+import type { WaConfig } from '../lib/wa';
 
 interface Props {
   title: string;
   description: string;
   /** Ruta de imagen social dentro de /public. */
   ogImage?: string;
+  /** Miembro fijo de la página (/s/<slug>/). Sin él, manda ?s o el miembro por defecto. */
+  memberSlug?: string;
+  /** Destino del acceso flotante de contacto. */
+  contactHref?: string;
 }
 
-const { title, description, ogImage = 'og.png' } = Astro.props;
+const { title, description, ogImage = 'og.png', memberSlug, contactHref } = Astro.props;
+
+// Listas blancas para el script de miembro/origen. Solo datos ya públicos.
+const waConfig: WaConfig = {
+  def: defaultMember.slug,
+  members: Object.fromEntries(publishedMembers.map((m) => [m.slug, { n: m.whatsapp, name: m.displayName }])),
+  channels: Object.fromEntries(activeChannels.map((c) => [c.id, c.label])),
+  shareBase: new URL(url('/s/'), Astro.site).href,
+};
+const waConfigJson = JSON.stringify(waConfig).replace(/</g, '\\u003c');
 const fullTitle = title === site.community.name ? title : `${title} · ${site.community.name}`;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogUrl = new URL(url(ogImage), Astro.site).href;
@@ -49,7 +65,7 @@ const ogUrl = new URL(url(ogImage), Astro.site).href;
       document.documentElement.classList.add('js');
     </script>
   </head>
-  <body>
+  <body data-member={memberSlug}>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
     {site.draft && <DraftBanner />}
     <Header />
@@ -57,8 +73,12 @@ const ogUrl = new URL(url(ogImage), Astro.site).href;
       <slot />
     </main>
     <Footer />
-    <ContactDock />
+    <ContactDock href={contactHref} />
+    <script type="application/json" id="wa-config" is:inline set:html={waConfigJson} />
 
+    <script>
+      import '../scripts/attribution';
+    </script>
     <script>
       // Revelado suave de secciones. Sin JS o con movimiento reducido, todo es visible.
       const items = document.querySelectorAll<HTMLElement>('.reveal');

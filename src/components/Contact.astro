@@ -1,14 +1,23 @@
 ---
 import { site, whatsappUrl } from '../data/site';
+import { defaultMember, type Member } from '../data/members';
 import { url } from '../lib/url';
+
+interface Props {
+  /** Miembro que recibe el mensaje sin JavaScript. Con JS manda el miembro activo (?s o /s/<slug>/). */
+  member?: Member;
+}
+const { member = defaultMember } = Astro.props;
 
 const templates = {
   producto:
     'Hola, vi tu página. Quisiera saber más sobre los productos. Mi pregunta es: ',
   negocio:
     'Hola, vi tu página. Quiero entender mejor el negocio antes de decidir. Mi pregunta es: ',
+  reunion:
+    'Hola, vi tu página. Quiero una reunión privada (presencial o virtual). Me queda mejor: ',
 };
-const enabled = whatsappUrl('x') !== null;
+const enabled = whatsappUrl('x', member.whatsapp) !== null;
 const extra = [
   ['Correo', site.contact.email ? `mailto:${site.contact.email}` : null],
   ['Instagram', site.contact.instagram],
@@ -33,7 +42,7 @@ const extra = [
       </ul>
     </div>
 
-    <form class="box reveal" data-wa-form data-number={site.contact.whatsapp ?? ''}>
+    <form class="box reveal" data-wa-form data-number={member.whatsapp}>
       <fieldset class="topics">
         <legend>Tema de tu consulta</legend>
         <label>
@@ -44,15 +53,20 @@ const extra = [
           <input type="radio" name="topic" value="negocio" data-template={templates.negocio} />
           <span>Consulta de negocio</span>
         </label>
+        <label>
+          <input type="radio" name="topic" value="reunion" data-template={templates.reunion} />
+          <span>Reunión privada (presencial o virtual)</span>
+        </label>
       </fieldset>
 
       <label class="msg-label" for="wa-message">Tu mensaje (puedes editarlo)</label>
       <textarea id="wa-message" name="message" rows="5" maxlength="1000" data-wa-message>{templates.producto}</textarea>
+      <p class="hint" data-wa-origin hidden></p>
       <p class="hint">No incluyas datos sensibles: ni documentos, ni datos bancarios, ni información de salud.</p>
 
       {
         enabled ? (
-          <a class="btn btn--green wa" href={whatsappUrl(templates.producto)} data-wa-link rel="noopener" target="_blank">
+          <a class="btn btn--green wa" href={whatsappUrl(templates.producto, member.whatsapp)} data-wa-link rel="noopener" target="_blank">
             Abrir WhatsApp con este mensaje
           </a>
         ) : (
@@ -94,17 +108,27 @@ const extra = [
 </section>
 
 <script>
+  import { getContext, currentSuffix } from '../scripts/context';
+
   const form = document.querySelector<HTMLFormElement>('[data-wa-form]');
   if (form) {
-    const number = form.dataset.number ?? '';
+    // Miembro y origen activos (validados contra listas blancas); si no hay, el número del build.
+    const number = getContext()?.number ?? form.dataset.number ?? '';
+    const suffix = currentSuffix();
     const textarea = form.querySelector<HTMLTextAreaElement>('[data-wa-message]');
     const link = form.querySelector<HTMLAnchorElement>('[data-wa-link]');
     const radios = form.querySelectorAll<HTMLInputElement>('input[name="topic"]');
+    // El origen va al final del mensaje y se muestra antes de enviar.
+    const originNote = form.querySelector<HTMLElement>('[data-wa-origin]');
+    if (originNote && suffix) {
+      originNote.textContent = `Al final del mensaje se añadirá: ${suffix.trim()}`;
+      originNote.hidden = false;
+    }
     let lastTemplate = textarea?.value ?? '';
 
     const update = () => {
       if (link && textarea && /^\d{8,15}$/.test(number)) {
-        link.href = `https://wa.me/${number}?text=${encodeURIComponent(textarea.value.trim())}`;
+        link.href = `https://wa.me/${number}?text=${encodeURIComponent(textarea.value.trim() + suffix)}`;
       }
     };
     radios.forEach((r) =>
@@ -161,7 +185,7 @@ const extra = [
     padding: 0;
     margin: 0 0 1.25rem;
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
     gap: 0.6rem;
   }
   legend {
@@ -230,11 +254,6 @@ const extra = [
   }
   @media (max-width: 860px) {
     .grid {
-      grid-template-columns: 1fr;
-    }
-  }
-  @media (max-width: 420px) {
-    .topics {
       grid-template-columns: 1fr;
     }
   }

@@ -1,0 +1,118 @@
+---
+/**
+ * Página corta para quien llega desde un QR o un estado (lectura de ~1 minuto).
+ * La usan /cafe/ (miembro por defecto) y /s/<slug>/ (miembro de la página).
+ * Sin cuenta regresiva, sin urgencia y sin scripts de terceros.
+ */
+import { site, whatsappUrl } from '../data/site';
+import { defaultMember, type Member } from '../data/members';
+import { url } from '../lib/url';
+import VideoFacade from './VideoFacade.astro';
+
+interface Props {
+  member?: Member;
+}
+const { member = defaultMember } = Astro.props;
+const isDefault = member.slug === defaultMember.slug;
+const fullInfo = url('/') + (isDefault ? '' : `?s=${member.slug}`);
+const meet = {
+  base: 'Hola, vi tu página. Quiero una reunión privada (presencial o virtual) para conocer más.',
+  presencial: 'Hola, vi tu página. Quiero una reunión privada presencial para conocer más.',
+  virtual: 'Hola, vi tu página. Quiero una reunión privada virtual para conocer más.',
+};
+const meetHref = whatsappUrl(meet.base, member.whatsapp);
+---
+
+<section class="short" aria-labelledby="short-title">
+  <div class="wrap narrow">
+    <p class="eyebrow">{site.community.name}</p>
+    <h1 id="short-title">Café con ganoderma, explicado con calma.</h1>
+    <p class="lead">
+      Una iniciativa independiente para conocer los productos de Gano iTouch y, si te interesa, entender cómo funciona el
+      negocio. Te atiende <strong data-member-name>{member.displayName}</strong>.
+    </p>
+    <ul class="paths">
+      <li>
+        <strong>Solo consumir:</strong> eliges los productos que te gusten y los compras cuando quieras, sin compromisos.
+      </li>
+      <li>
+        <strong>Conocer el negocio:</strong> te explico la afiliación, los costes y el plan, con sus fuentes, antes de
+        que decidas.
+      </li>
+    </ul>
+
+    {site.introVideo && <VideoFacade video={site.introVideo} />}
+
+    <form class="meet" data-meet data-base={meet.base} data-presencial={meet.presencial} data-virtual={meet.virtual}>
+      <fieldset class="choice js-only">
+        <legend>¿Cómo prefieres reunirte?</legend>
+        <label><input type="radio" name="meet-mode" value="presencial" /><span>Presencial</span></label>
+        <label><input type="radio" name="meet-mode" value="virtual" /><span>Virtual</span></label>
+      </fieldset>
+      {
+        meetHref && (
+          <a class="btn btn--green big" href={meetHref} data-wa-text={meet.base} data-meet-link rel="noopener" target="_blank">
+            Quiero una reunión privada
+          </a>
+        )
+      }
+      <a class="btn btn--ghost big" href={fullInfo}>Ver toda la información</a>
+    </form>
+    <p class="fine">
+      Se abre WhatsApp con un mensaje que puedes cambiar antes de enviarlo. Esta página no guarda tus datos. Más en <a
+        href={url('/privacidad/')}>privacidad</a
+      >.
+    </p>
+  </div>
+</section>
+
+<script>
+  import { refreshWaLinks } from '../scripts/context';
+
+  const form = document.querySelector<HTMLFormElement>('[data-meet]');
+  const link = form?.querySelector<HTMLAnchorElement>('[data-meet-link]');
+  if (form && link) {
+    form.addEventListener('change', (e) => {
+      const mode = (e.target as HTMLInputElement).value;
+      const text = mode === 'presencial' ? form.dataset.presencial : mode === 'virtual' ? form.dataset.virtual : form.dataset.base;
+      link.dataset.waText = text ?? '';
+      refreshWaLinks(form);
+    });
+  }
+</script>
+
+<style>
+  .short {
+    padding-block: clamp(32px, 6vw, 72px) clamp(40px, 6vw, 72px);
+  }
+  .narrow {
+    max-width: 720px;
+  }
+  h1 {
+    font-size: clamp(1.9rem, 1.4rem + 3vw, 3.6rem);
+  }
+  .paths {
+    padding-left: 1.2rem;
+    display: grid;
+    gap: 0.5rem;
+    margin: 0 0 1.5rem;
+  }
+  .meet {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+  .meet .choice {
+    margin-bottom: 0.25rem;
+  }
+  .big {
+    width: 100%;
+    min-height: 54px;
+    font-size: 1.05rem;
+  }
+  .fine {
+    font-size: 0.86rem;
+    color: var(--muted);
+    margin-top: 1rem;
+  }
+</style>

@@ -1,0 +1,142 @@
+---
+/**
+ * Reuniones semanales. Sin JavaScript: hora de Panamá. Con JavaScript: además,
+ * la hora en la zona del visitante (Intl). El enlace de la reunión no se publica.
+ */
+import { visibleEvents, isComplete } from '../data/events';
+import { defaultMember, type Member } from '../data/members';
+import { whatsappUrl } from '../data/site';
+import { nextOccurrence, formatSlot } from '../lib/time';
+import { url } from '../lib/url';
+
+interface Props {
+  member?: Member;
+}
+const { member = defaultMember } = Astro.props;
+const DAYS = ['', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo'];
+const items = visibleEvents.map((e) => {
+  const ask = `Hola, quiero el enlace de la reunión «${e.title}» del ${DAYS[e.weekday]}.`;
+  return {
+    e,
+    complete: isComplete(e),
+    ask,
+    askHref: whatsappUrl(ask, member.whatsapp),
+    panama: e.time ? formatSlot(nextOccurrence(e.weekday, e.time, e.timeZone), e.timeZone) : null,
+  };
+});
+---
+
+{
+  items.length > 0 && (
+    <section class="section agenda" id="reuniones" aria-labelledby="agenda-title">
+      <div class="wrap">
+        <p class="eyebrow">Reuniones semanales</p>
+        <h2 id="agenda-title">Conócenos en una reunión.</h2>
+        <p class="lead">Si quieres asistir, pídeme el enlace por WhatsApp. No hace falta registrarse.</p>
+        <ul class="events">
+          {items.map(({ e, complete, ask, askHref, panama }) => (
+            <li class="event">
+              <p class="day">{DAYS[e.weekday]}</p>
+              <h3>{e.title}</h3>
+              <p class="meta">
+                <span class="tag tag--confirmado">{e.format === 'virtual' ? 'Virtual' : 'Presencial'}</span>
+                {e.platform && <span> por {e.platform}</span>}
+              </p>
+              <p>{e.description}</p>
+              {complete && panama ? (
+                <p class="when" data-agenda data-weekday={e.weekday} data-time={e.time} data-tz={e.timeZone}>
+                  <span class="cap">{panama}</span> (hora de Panamá)
+                  <span class="local" aria-live="polite" data-agenda-local />
+                </p>
+              ) : (
+                <p class="note note--draft">
+                  <strong>[PENDIENTE: hora y plataforma]</strong>
+                  Por confirmar con Yeison. Esta reunión no aparece en la versión publicada hasta tener esos datos.
+                </p>
+              )}
+              <div class="btn-row">
+                {askHref && (
+                  <a class="btn btn--green" href={askHref} data-wa-text={ask} rel="noopener" target="_blank">
+                    Pídeme el enlace por WhatsApp
+                  </a>
+                )}
+                {complete && (
+                  <a class="btn btn--ghost" href={url(`/agenda/${e.id}.ics`)} download={`${e.id}.ics`}>
+                    Añadir a mi calendario
+                  </a>
+                )}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+<script>
+  import { nextOccurrence, formatSlot, sameOffset } from '../lib/time';
+
+  const visitorTz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  document.querySelectorAll<HTMLElement>('[data-agenda]').forEach((el) => {
+    const { weekday, time, tz } = el.dataset;
+    const out = el.querySelector<HTMLElement>('[data-agenda-local]');
+    if (!weekday || !time || !tz || !out) return;
+    try {
+      const when = nextOccurrence(Number(weekday), time, tz);
+      if (!sameOffset(when, tz, visitorTz)) out.textContent = ` · En tu zona: ${formatSlot(when, undefined, true)}`;
+    } catch {
+      /* Si el navegador no soporta la zona, se queda la hora de Panamá. */
+    }
+  });
+</script>
+
+<style>
+  .agenda {
+    background: var(--cream);
+  }
+  .events {
+    list-style: none;
+    padding: 0;
+    margin: 2rem 0 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: 1.25rem;
+  }
+  .event {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: clamp(1.25rem, 4vw, 1.75rem);
+    display: flex;
+    flex-direction: column;
+  }
+  .day {
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--coffee-2);
+    margin: 0 0 0.3rem;
+  }
+  .meta {
+    margin: 0 0 0.6rem;
+    color: var(--muted);
+  }
+  .when {
+    font-weight: 600;
+  }
+  .cap::first-letter {
+    text-transform: uppercase;
+  }
+  .cap {
+    display: inline-block;
+  }
+  .local {
+    font-weight: 400;
+    color: var(--muted);
+  }
+  .btn-row {
+    margin-top: auto;
+  }
+</style>

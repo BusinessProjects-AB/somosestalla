@@ -7,6 +7,7 @@ dist/
 .DS_Store
 .wrangler/
 Thumbs.db
+/qr/
 *.log
 
 # Material técnico y documentación: se queda solo en la copia local, no en el repositorio

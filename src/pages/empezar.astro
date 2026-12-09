@@ -1,0 +1,161 @@
+---
+/**
+ * Guía para nuevos miembros del equipo. Contenido por confirmar con Yeison
+ * (marcado [PENDIENTE]).
+ */
+import Base from '../layouts/Base.astro';
+import ShareKit from '../components/ShareKit.astro';
+import { site, corporateLinks, whatsappUrl } from '../data/site';
+import { defaultMember } from '../data/members';
+import { visibleEvents } from '../data/events';
+import { url } from '../lib/url';
+
+const owner = defaultMember.displayName;
+const askLink = whatsappUrl(
+  'Hola, quiero mi enlace personal para la web del equipo.\n' +
+    'Nombre para mostrar: \n' +
+    'País: \n' +
+    'Número de WhatsApp (con código de país): \n' +
+    'Acepto que mi nombre para mostrar y mi número de WhatsApp se publiquen en la web del equipo. Sé que puedo pedir que los retiren cuando quiera.',
+  defaultMember.whatsapp,
+);
+const exampleLink = new URL(url('/s/tu-nombre/'), Astro.site).href;
+---
+
+<Base title="Empezar" description="Guía paso a paso para nuevos miembros del equipo: afiliación, enlace personal, QR, reuniones y seguimiento.">
+  <article class="wrap guide">
+    <p class="eyebrow">Para el equipo</p>
+    <h1>Empezar, paso a paso.</h1>
+    <p class="lead">
+      Esta guía es para quien ya decidió afiliarse o está a punto. Si todavía estás conociendo el negocio, empieza por el
+      <a href={url('/plan/')}>plan explicado</a>.
+    </p>
+    {
+      site.draft && (
+        <p class="note note--draft">
+          <strong>[PENDIENTE: confirmar con Yeison]</strong>
+          Los pasos de esta guía deben revisarse con el líder del equipo antes de publicarla.
+        </p>
+      )
+    }
+
+    <ol class="steps">
+      <li>
+        <h2>Afiliación y paquete</h2>
+        <p>
+          Antes de elegir paquete, revisa cómo funcionan los paquetes, la recompra mensual y los bonos en el
+          <a href={url('/plan/')}>plan explicado</a>. La afiliación se hace en los
+          <a href={corporateLinks.affiliation} rel="noopener">canales oficiales de la empresa</a>: nadie del equipo te
+          pedirá documentos ni datos bancarios por WhatsApp.
+        </p>
+        <p><mark class="pending-mark">[PENDIENTE: confirmar con Yeison]</mark> quién te acompaña en el trámite y en qué orden.</p>
+      </li>
+
+      <li>
+        <h2>Pide tu enlace personal</h2>
+        <p>
+          Cada miembro tiene su página, por ejemplo <code>{exampleLink}</code>, que lleva a la información y a
+          <em>su</em> WhatsApp. Para crearla, {owner} necesita:
+        </p>
+        <ul>
+          <li>tu nombre para mostrar (como quieres que aparezca);</li>
+          <li>tu país;</li>
+          <li>tu número de WhatsApp con código de país;</li>
+          <li>un mensaje escrito en el que aceptas que esos datos se publiquen en la web.</li>
+        </ul>
+        <p>Puedes pedir que retiren tu página cuando quieras.</p>
+        {askLink && (
+          <a class="btn btn--green" href={askLink} rel="noopener" target="_blank">Pedir mi enlace por WhatsApp</a>
+        )}
+      </li>
+
+      <li>
+        <h2>Comparte tu enlace</h2>
+        <p>
+          Publica tu enlace en tus estados de WhatsApp y en tus redes. Habla de lo que conoces y de cómo es tu experiencia; no
+          prometas ingresos ni resultados de salud.
+        </p>
+        <p class="fine">
+          Los textos de abajo usan el enlace de <span data-member-name>{owner}</span>. Para ver los tuyos, abre esta página
+          desde tu enlace personal (tu página tiene un acceso «Empezar» en el menú) o añade <code>?s=tu-usuario</code> a
+          la dirección.
+        </p>
+        <ShareKit heading="h3" />
+      </li>
+
+      <li>
+        <h2>QR para tazas, tienditas y vendedores</h2>
+        <p>
+          Pide a {owner} tus códigos QR: uno por cada punto (una taza, una tiendita, un vendedor). Así, cuando alguien te
+          escriba, el mensaje dirá desde dónde llegó, sin seguir a nadie ni guardar datos.
+        </p>
+        <ul>
+          <li>Ponlo donde se vea, con una frase corta: «Escanéame y conoce este café».</li>
+          <li>Pide permiso al dueño del local antes de pegar un QR.</li>
+          <li>No lo imprimas hasta que la web tenga su dominio definitivo: un QR impreso con otra dirección deja de funcionar.</li>
+        </ul>
+        <div class="note note--pending" role="note">
+          <strong>Antes de vender café por taza o en la calle</strong>
+          <p>
+            Falta confirmar con la empresa si permite vender su café por taza. Además, la venta en la vía pública y de
+            alimentos requiere permisos municipales y sanitarios. Confírmalo antes de organizar un punto de venta.
+          </p>
+        </div>
+      </li>
+
+      <li>
+        <h2>Invita a las reuniones</h2>
+        <p>
+          Cada semana hay dos reuniones virtuales: los lunes, «Expandiendo mi visión», y los miércoles, la presentación
+          del negocio.
+          {visibleEvents.length > 0 && <> Horario y forma de pedir el enlace en <a href={url('/#reuniones')}>reuniones</a>.</>}
+        </p>
+        <p><mark class="pending-mark">[PENDIENTE: confirmar con Yeison]</mark> horario, plataforma y quién envía el enlace.</p>
+      </li>
+
+      <li>
+        <h2>Seguimiento respetuoso</h2>
+        <ul>
+          <li>Escribe una vez y espera respuesta. Si la persona no contesta, un solo recordatorio basta.</li>
+          <li>Si dice que no, respétalo y no insistas.</li>
+          <li>No agregues a nadie a grupos ni listas de difusión sin su permiso.</li>
+          <li>No pidas documentos, datos bancarios ni información de salud.</li>
+          <li>Si no sabes algo, dilo y consúltalo; las cifras, siempre con su fuente.</li>
+        </ul>
+      </li>
+    </ol>
+  </article>
+</Base>
+
+<style>
+  .guide {
+    padding-block: clamp(40px, 6vw, 80px) var(--section);
+    max-width: 820px;
+  }
+  .steps {
+    padding-left: 1.4rem;
+    display: grid;
+    gap: 2.5rem;
+    margin-top: 2.5rem;
+  }
+  .steps > li::marker {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    color: var(--coffee-2);
+  }
+  .steps h2 {
+    font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+  }
+  .steps ul {
+    padding-left: 1.2rem;
+    display: grid;
+    gap: 0.35rem;
+  }
+  code {
+    overflow-wrap: anywhere;
+  }
+  .fine {
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+</style>

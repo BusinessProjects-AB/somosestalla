@@ -1,13 +1,16 @@
 ---
 import { site } from '../data/site';
 import { url } from '../lib/url';
+import { visibleEvents } from '../data/events';
 
+// «Mi historia» pasó al pie para no saturar el menú.
 const nav = [
   { href: url('/productos/'), label: 'Productos' },
   { href: url('/#como-funciona'), label: 'Cómo funciona' },
   { href: url('/plan/'), label: 'Plan explicado' },
-  { href: url('/#historia'), label: 'Mi historia' },
+  ...(visibleEvents.length > 0 ? [{ href: url('/#reuniones'), label: 'Reuniones' }] : []),
   { href: url('/#preguntas'), label: 'Preguntas' },
+  { href: url('/empezar/'), label: 'Empezar' },
 ];
 ---
 
@@ -98,7 +101,7 @@ const nav = [
   }
   .nav-desktop ul {
     display: flex;
-    gap: 1.4rem;
+    gap: 1.1rem;
   }
   .nav-desktop a,
   .nav-mobile a {
@@ -106,6 +109,9 @@ const nav = [
     text-decoration: none;
     font-weight: 550;
     font-size: 0.95rem;
+  }
+  .nav-desktop a {
+    white-space: nowrap;
   }
   .nav-desktop a:hover {
     color: var(--green);
@@ -153,7 +159,8 @@ const nav = [
   .nav-mobile a:hover {
     background: var(--sand);
   }
-  @media (max-width: 920px) {
+  /* Con 6 enlaces, el menú de escritorio necesita más ancho. */
+  @media (max-width: 1080px) {
     .nav-desktop {
       display: none;
     }

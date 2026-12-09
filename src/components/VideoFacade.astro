@@ -1,0 +1,108 @@
+---
+/**
+ * Muestra título y una miniatura propia; el video (y cualquier conexión a terceros)
+ * solo se carga cuando la persona pulsa «Reproducir».
+ * Sin JavaScript: enlace para verlo en YouTube o abrir el archivo.
+ */
+import type { VideoRef } from '../lib/video';
+import { url } from '../lib/url';
+
+interface Props {
+  video: VideoRef;
+  /** Imagen propia en public/ (no se usa la miniatura de YouTube: cargarla ya conectaría con Google). */
+  poster?: string;
+}
+const { video, poster } = Astro.props;
+const isYt = video.provider === 'youtube-nocookie';
+const embed = isYt
+  ? `https://www.youtube-nocookie.com/embed/${video.idOrPath}?autoplay=1&rel=0`
+  : url(video.idOrPath);
+const external = isYt ? `https://www.youtube.com/watch?v=${video.idOrPath}` : url(video.idOrPath);
+---
+
+<figure class="vf" data-vf data-kind={video.provider} data-src={embed} data-title={video.title}>
+  <div class="vf__frame" style={poster ? `background-image:url('${url(poster)}')` : undefined}>
+    <button class="vf__play js-only" type="button" data-vf-play>
+      <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"></path></svg>
+      <span>Reproducir: {video.title}</span>
+    </button>
+    <a class="vf__play no-js-only" href={external} rel="noopener" target="_blank">Ver el video: {video.title}</a>
+  </div>
+  <figcaption>
+    {video.title}
+    {isYt && <span class="vf__note"> · Al reproducirlo se conecta con YouTube (modo de privacidad mejorada).</span>}
+  </figcaption>
+</figure>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-vf]').forEach((fig) => {
+    const btn = fig.querySelector<HTMLButtonElement>('[data-vf-play]');
+    const frame = fig.querySelector<HTMLElement>('.vf__frame');
+    btn?.addEventListener('click', () => {
+      if (!frame) return;
+      const src = fig.dataset.src ?? '';
+      const title = fig.dataset.title ?? 'Video';
+      let el: HTMLElement;
+      if (fig.dataset.kind === 'archivo') {
+        const v = document.createElement('video');
+        v.src = src;
+        v.controls = true;
+        v.autoplay = true;
+        v.setAttribute('aria-label', title);
+        el = v;
+      } else {
+        const f = document.createElement('iframe');
+        f.src = src;
+        f.title = title;
+        f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        f.referrerPolicy = 'strict-origin-when-cross-origin';
+        el = f;
+      }
+      frame.replaceChildren(el);
+      el.focus();
+    });
+  });
+</script>
+
+<style>
+  .vf {
+    margin: 1.5rem 0;
+  }
+  .vf__frame {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--coffee) center / cover no-repeat;
+    display: grid;
+    place-items: center;
+  }
+  .vf__frame :global(iframe),
+  .vf__frame :global(video) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .vf__play {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    padding: 0.7rem 1.2rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--paper);
+    color: var(--coffee);
+    font: 600 1rem/1.2 var(--font-body);
+    cursor: pointer;
+    text-decoration: none;
+    max-width: 90%;
+  }
+  figcaption {
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin-top: 0.5rem;
+  }
+</style>

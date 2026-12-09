@@ -1,8 +1,13 @@
 ---
 import { url } from '../lib/url';
+
+interface Props {
+  href?: string | undefined;
+}
+const { href = url('/#contacto') } = Astro.props;
 ---
 
-<a class="dock" href={url('/#contacto')} data-dock>
+<a class="dock" href={href} data-dock>
   <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"
     ><path
       fill="currentColor"

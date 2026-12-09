@@ -1,0 +1,119 @@
+---
+/**
+ * Textos para estados y redes con el enlace personal del miembro.
+ * «Copiar» usa navigator.clipboard; si falla, selecciona el texto.
+ * «Compartir por WhatsApp» abre wa.me/?text= (la persona elige a quién).
+ */
+import { shareTexts } from '../data/shareTexts';
+import { activeChannels } from '../data/channels';
+import { defaultMember, type Member } from '../data/members';
+import { url } from '../lib/url';
+
+interface Props {
+  member?: Member;
+  /** Nivel del título. */
+  heading?: 'h2' | 'h3';
+}
+const { member = defaultMember, heading: H = 'h2' } = Astro.props;
+const channelIds = new Set(activeChannels.map((c) => c.id));
+const personal = new URL(url(`/s/${member.slug}/`), Astro.site).href;
+const linkFor = (ch: string) => (channelIds.has(ch) ? `${personal}?o=${ch}` : personal);
+const items = shareTexts.map((t) => {
+  const text = t.text.replace('{link}', linkFor(t.channel));
+  return { ...t, text, share: `https://wa.me/?text=${encodeURIComponent(text)}` };
+});
+---
+
+<div class="share" data-share>
+  <H>Textos para compartir</H>
+  <p>
+    Usan el enlace de <strong data-member-name>{member.displayName}</strong>: <code data-share-personal>{personal}</code>.
+    Cópialos tal cual o cámbialos a tu manera, sin prometer ingresos ni resultados de salud.
+  </p>
+  <ul>
+    {
+      items.map((t) => (
+        <li data-share-item data-template={shareTexts.find((s) => s.id === t.id)!.text} data-channel={t.channel}>
+          <label class="sr-only" for={`share-${t.id}`}>Texto para compartir</label>
+          <textarea id={`share-${t.id}`} readonly rows="3" data-share-text>{t.text}</textarea>
+          <div class="btn-row">
+            <button class="btn btn--small js-only" type="button" data-share-copy>Copiar</button>
+            <a class="btn btn--small btn--green" href={t.share} rel="noopener" target="_blank" data-share-wa>
+              Compartir por WhatsApp
+            </a>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+  <p class="status" aria-live="polite" data-share-status></p>
+</div>
+
+<script>
+  import { getContext } from '../scripts/context';
+
+  const ctx = getContext();
+  document.querySelectorAll<HTMLElement>('[data-share]').forEach((root) => {
+    const status = root.querySelector<HTMLElement>('[data-share-status]');
+    // Con ?s=<miembro> válido, los textos usan el enlace de ese miembro.
+    if (ctx) {
+      const personal = `${ctx.cfg.shareBase}${ctx.slug}/`;
+      const code = root.querySelector<HTMLElement>('[data-share-personal]');
+      if (code) code.textContent = personal;
+      root.querySelectorAll<HTMLElement>('[data-share-item]').forEach((li) => {
+        const ch = li.dataset.channel ?? '';
+        const link = Object.prototype.hasOwnProperty.call(ctx.cfg.channels, ch) ? `${personal}?o=${ch}` : personal;
+        const text = (li.dataset.template ?? '').replace('{link}', link);
+        const ta = li.querySelector<HTMLTextAreaElement>('[data-share-text]');
+        const wa = li.querySelector<HTMLAnchorElement>('[data-share-wa]');
+        if (ta) ta.value = text;
+        if (wa) wa.href = `https://wa.me/?text=${encodeURIComponent(text)}`;
+      });
+    }
+    root.querySelectorAll<HTMLButtonElement>('[data-share-copy]').forEach((btn) =>
+      btn.addEventListener('click', async () => {
+        const ta = btn.closest('[data-share-item]')?.querySelector<HTMLTextAreaElement>('[data-share-text]');
+        if (!ta || !status) return;
+        try {
+          await navigator.clipboard.writeText(ta.value);
+          status.textContent = 'Texto copiado.';
+          btn.textContent = 'Copiado';
+          setTimeout(() => (btn.textContent = 'Copiar'), 2000);
+        } catch {
+          ta.focus();
+          ta.select();
+          status.textContent = 'No se pudo copiar automáticamente: el texto está seleccionado, cópialo con tu teclado o menú.';
+        }
+      }),
+    );
+  });
+</script>
+
+<style>
+  .share ul {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 0;
+    display: grid;
+    gap: 1rem;
+  }
+  textarea {
+    width: 100%;
+    font: inherit;
+    padding: 0.7rem 0.9rem;
+    border: 2px solid var(--line);
+    border-radius: var(--radius);
+    background: #fff;
+    color: var(--ink);
+    resize: vertical;
+    margin-bottom: 0.5rem;
+  }
+  code {
+    overflow-wrap: anywhere;
+  }
+  .status {
+    min-height: 1.5em;
+    font-weight: 600;
+    color: var(--green);
+  }
+</style>

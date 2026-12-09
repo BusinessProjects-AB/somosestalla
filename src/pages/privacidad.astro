@@ -1,6 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 import { site } from '../data/site';
+import { visibleTourTabs } from '../data/tour';
+import { completeEvents } from '../data/events';
+
+const usesYoutube =
+  site.introVideo?.provider === 'youtube-nocookie' || visibleTourTabs.some((t) => t.video?.provider === 'youtube-nocookie');
 ---
 
 <Base title="Privacidad" description="Qué datos trata este sitio: ninguno propio. Sin cookies, sin rastreadores y sin formularios.">
@@ -19,6 +24,28 @@ import { site } from '../data/site';
         funcionamiento. Este sitio no accede a esos registros para fines comerciales.
       </li>
       <li>Las fuentes tipográficas se sirven desde este mismo sitio, sin conectar con servicios de terceros.</li>
+      <li>
+        Algunos enlaces llevan códigos como <code>?s=</code> (qué miembro del equipo te atiende) u <code>?o=</code> (de
+        dónde llegaste: un QR, un estado, una red social). Solo sirven para dirigir tu mensaje a la persona correcta y,
+        en el caso del origen, se añaden al final del mensaje de WhatsApp, donde los ves antes de enviarlo. El sitio no
+        los guarda. No identifican a quien visita.
+      </li>
+      {
+        completeEvents.length > 0 && (
+          <li>
+            El botón «Añadir a mi calendario» descarga un archivo <code>.ics</code> generado por este sitio. Lo abre tu
+            aplicación de calendario; no se envía nada a terceros.
+          </li>
+        )
+      }
+      {
+        usesYoutube && (
+          <li>
+            Los videos de YouTube no se cargan hasta que pulsas «Reproducir». Al hacerlo, se conecta con YouTube
+            (youtube-nocookie.com, modo de privacidad mejorada) y se aplican las condiciones de Google.
+          </li>
+        )
+      }
     </ul>
     <h2>Lo que nunca te pediré por aquí</h2>
     <p>Documentos de identidad, datos bancarios, contraseñas ni información de salud. Los trámites de afiliación se hacen en los canales oficiales de la empresa.</p>

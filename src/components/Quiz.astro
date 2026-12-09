@@ -1,0 +1,138 @@
+---
+/**
+ * «Prepara tu reunión»: arma un mensaje de WhatsApp con 4 respuestas.
+ * No envía ni guarda nada; la persona ve el mensaje y decide si lo manda.
+ * Sin JavaScript no puede armarse el mensaje: se ofrece el formulario de contacto.
+ * (No se usa un envío GET para no poner respuestas en la URL.)
+ */
+const countries = [
+  'Panamá', 'Colombia', 'Costa Rica', 'México', 'Estados Unidos', 'Canadá', 'Puerto Rico', 'República Dominicana',
+  'El Salvador', 'Honduras', 'Guatemala', 'Perú', 'Ecuador', 'Bolivia', 'Chile', 'Brasil', 'Otro país',
+];
+const interests = [
+  ['productos', 'Los productos'],
+  ['negocio', 'El negocio'],
+  ['ambos', 'Ambos'],
+];
+const modes = [
+  ['virtual', 'Virtual'],
+  ['presencial', 'Presencial'],
+];
+const slots = [
+  ['mañana', 'Mañana'],
+  ['tarde', 'Tarde'],
+  ['noche', 'Noche'],
+  ['fin de semana', 'Fin de semana'],
+];
+---
+
+<section class="section quiz" id="prepara" aria-labelledby="quiz-title">
+  <div class="wrap narrow">
+    <p class="eyebrow">Prepara tu reunión</p>
+    <h2 id="quiz-title">Cuatro preguntas y te escribo con lo que necesitas.</h2>
+    <form class="box" data-quiz>
+      <fieldset class="choice">
+        <legend>¿Qué te interesa?</legend>
+        {interests.map(([, l]) => <label><input type="radio" name="q-interes" value={l} /><span>{l}</span></label>)}
+      </fieldset>
+      <label class="field">
+        <span>¿Desde qué país me escribes?</span>
+        <select name="q-pais">
+          {countries.map((c) => <option value={c}>{c}</option>)}
+        </select>
+      </label>
+      <fieldset class="choice">
+        <legend>¿Cómo prefieres la reunión?</legend>
+        {modes.map(([v, l]) => <label><input type="radio" name="q-modo" value={v} /><span>{l}</span></label>)}
+      </fieldset>
+      <p class="hint">La reunión presencial depende de la ciudad; fuera de Panamá, lo habitual es virtual.</p>
+      <fieldset class="choice">
+        <legend>¿Qué horario te va mejor?</legend>
+        {slots.map(([v, l]) => <label><input type="radio" name="q-horario" value={v} /><span>{l}</span></label>)}
+      </fieldset>
+
+      <div class="js-only">
+        <p class="preview-label" id="quiz-preview-label">Este es el mensaje que enviarás (puedes cambiarlo en WhatsApp):</p>
+        <output class="preview" aria-live="polite" aria-labelledby="quiz-preview-label" data-quiz-preview></output>
+        <a class="btn btn--green send" href="#contacto" data-quiz-link rel="noopener" target="_blank">Enviar por WhatsApp</a>
+      </div>
+      <p class="no-js-only">
+        Para armar el mensaje con tus respuestas hace falta JavaScript. Puedes escribirlas en el
+        <a href="#contacto">formulario de contacto</a>.
+      </p>
+    </form>
+  </div>
+</section>
+
+<script>
+  import { waHref, currentSuffix } from '../scripts/context';
+
+  const form = document.querySelector<HTMLFormElement>('[data-quiz]');
+  const preview = form?.querySelector<HTMLOutputElement>('[data-quiz-preview]');
+  const link = form?.querySelector<HTMLAnchorElement>('[data-quiz-link]');
+  if (form && preview && link) {
+    const build = () => {
+      const fd = new FormData(form);
+      const v = (k: string) => String(fd.get(k) ?? '').trim();
+      const lines = ['Hola, quiero preparar una reunión.'];
+      if (v('q-interes')) lines.push(`• Me interesa: ${v('q-interes').toLowerCase()}`);
+      if (v('q-pais')) lines.push(`• Te escribo desde: ${v('q-pais')}`);
+      if (v('q-modo')) lines.push(`• Prefiero una reunión ${v('q-modo')}`);
+      if (v('q-horario')) lines.push(`• Horario: ${v('q-horario')}`);
+      const text = lines.join('\n');
+      preview.textContent = text + currentSuffix();
+      const href = waHref(text);
+      if (href) link.href = href;
+    };
+    form.addEventListener('change', build);
+    form.addEventListener('submit', (e) => e.preventDefault());
+    build();
+  }
+</script>
+
+<style>
+  .narrow {
+    max-width: 760px;
+  }
+  .box {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: clamp(1.25rem, 4vw, 2rem);
+    box-shadow: var(--shadow);
+  }
+  .field {
+    display: grid;
+    gap: 0.4rem;
+    margin-bottom: 1rem;
+    font-weight: 650;
+  }
+  select {
+    font: inherit;
+    font-weight: 400;
+    min-height: 44px;
+    padding: 0.5rem 0.75rem;
+    border: 2px solid var(--line);
+    border-radius: var(--radius);
+    background: #fff;
+    color: var(--ink);
+    max-width: 100%;
+  }
+  .hint,
+  .preview-label {
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+  .preview {
+    display: block;
+    white-space: pre-wrap;
+    background: var(--cream);
+    border-radius: var(--radius);
+    padding: 0.8rem 1rem;
+    margin-bottom: 1rem;
+    overflow-wrap: anywhere;
+  }
+  .send {
+    width: 100%;
+  }
+</style>

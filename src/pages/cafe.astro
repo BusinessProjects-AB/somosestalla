@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import ShortLanding from '../components/ShortLanding.astro';
+import Tour from '../components/Tour.astro';
+import Quiz from '../components/Quiz.astro';
+import WeeklyAgenda from '../components/WeeklyAgenda.astro';
+import Contact from '../components/Contact.astro';
+import { defaultMember } from '../data/members';
+---
+
+<Base
+  title="En un minuto"
+  description="Café con ganoderma de Gano iTouch en Panamá, explicado en un minuto. Pide una reunión privada, presencial o virtual."
+  contactHref="#contacto"
+>
+  <ShortLanding member={defaultMember} />
+  <Tour />
+  <Quiz />
+  <WeeklyAgenda member={defaultMember} />
+  <Contact member={defaultMember} />
+</Base>

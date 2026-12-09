@@ -1,0 +1,121 @@
+---
+/**
+ * «Conoce más»: pestañas accesibles (patrón ARIA tabs con activación automática).
+ * Sin JavaScript se ven todos los paneles uno debajo de otro.
+ */
+import { visibleTourTabs } from '../data/tour';
+import VideoFacade from './VideoFacade.astro';
+import type { VideoRef } from '../lib/video';
+const tabs = visibleTourTabs;
+---
+
+{
+  tabs.length > 0 && (
+    <section class="section tour" id="conoce-mas" aria-labelledby="tour-title">
+      <div class="wrap">
+        <p class="eyebrow">Conoce más</p>
+        <h2 id="tour-title">Mira con calma lo que te interesa.</h2>
+        <div data-tabs>
+          <div class="tablist js-only" role="tablist" aria-label="Temas">
+            {tabs.map((t, i) => (
+              <button
+                type="button"
+                role="tab"
+                id={`tab-${t.id}`}
+                aria-controls={`panel-${t.id}`}
+                aria-selected={i === 0 ? 'true' : 'false'}
+                tabindex={i === 0 ? 0 : -1}
+              >
+                {t.title}
+              </button>
+            ))}
+          </div>
+          {tabs.map((t, i) => (
+            <div class="panel" role="tabpanel" id={`panel-${t.id}`} aria-labelledby={`tab-${t.id}`} tabindex="0" data-hidden-by-tabs={i > 0 ? '' : undefined}>
+              <h3 class="no-js-only">{t.title}</h3>
+              <p>{t.summary}</p>
+              {t.video ? (
+                <VideoFacade video={{ ...t.video, title: t.title } as VideoRef} />
+              ) : (
+                <p class="note note--draft">
+                  <strong>[PENDIENTE: video]</strong>
+                  {t.sourceNote} Esta pestaña no aparece en la versión publicada hasta tener un video autorizado.
+                </p>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-tabs]').forEach((root) => {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const panels = [...root.querySelectorAll<HTMLElement>('[role="tabpanel"]')];
+    const select = (i: number, focus: boolean) => {
+      tabs.forEach((t, j) => {
+        const on = i === j;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        panels[j]!.hidden = !on;
+        panels[j]!.removeAttribute('data-hidden-by-tabs');
+      });
+      if (focus) tabs[i]!.focus();
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(i, false));
+      t.addEventListener('keydown', (e) => {
+        const last = tabs.length - 1;
+        const next = { ArrowRight: i === last ? 0 : i + 1, ArrowLeft: i === 0 ? last : i - 1, Home: 0, End: last }[e.key];
+        if (next === undefined) return;
+        e.preventDefault();
+        select(next, true);
+      });
+    });
+    select(0, false);
+  });
+</script>
+
+<style>
+  .tour {
+    background: var(--paper);
+  }
+  .tablist {
+    display: flex;
+    gap: 0.4rem;
+    overflow-x: auto;
+    padding: 4px;
+    margin: 1.5rem -4px 1rem;
+    scrollbar-width: thin;
+  }
+  [role='tab'] {
+    flex: 0 0 auto;
+    min-height: 44px;
+    padding: 0.5rem 1rem;
+    border: 2px solid var(--line);
+    border-radius: 999px;
+    background: var(--cream);
+    color: var(--ink);
+    font: 600 0.95rem/1.2 var(--font-body);
+    cursor: pointer;
+  }
+  [role='tab'][aria-selected='true'] {
+    border-color: var(--green);
+    background: var(--green);
+    color: var(--paper);
+  }
+  .panel {
+    max-width: 720px;
+  }
+  .panel + .panel {
+    margin-top: 1.5rem;
+  }
+  :global(.js) .panel + .panel {
+    margin-top: 0;
+  }
+  :global(.js) .panel[data-hidden-by-tabs] {
+    display: none;
+  }
+</style>
