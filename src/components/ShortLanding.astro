@@ -44,7 +44,7 @@ const meetHref = whatsappUrl(meet.base, member.whatsapp);
     {site.introVideo && <VideoFacade video={site.introVideo} />}
 
     <form class="meet" data-meet data-base={meet.base} data-presencial={meet.presencial} data-virtual={meet.virtual}>
-      <fieldset class="choice js-only">
+      <fieldset class="pick js-only">
         <legend>¿Cómo prefieres reunirte?</legend>
         <label><input type="radio" name="meet-mode" value="presencial" /><span>Presencial</span></label>
         <label><input type="radio" name="meet-mode" value="virtual" /><span>Virtual</span></label>
@@ -102,7 +102,7 @@ const meetHref = whatsappUrl(meet.base, member.whatsapp);
     gap: 0.75rem;
     margin-top: 1.5rem;
   }
-  .meet .choice {
+  .meet .pick {
     margin-bottom: 0.25rem;
   }
   .big {

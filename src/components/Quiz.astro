@@ -31,7 +31,7 @@ const slots = [
     <p class="eyebrow">Prepara tu reunión</p>
     <h2 id="quiz-title">Cuatro preguntas y te escribo con lo que necesitas.</h2>
     <form class="box" data-quiz>
-      <fieldset class="choice">
+      <fieldset class="pick">
         <legend>¿Qué te interesa?</legend>
         {interests.map(([, l]) => <label><input type="radio" name="q-interes" value={l} /><span>{l}</span></label>)}
       </fieldset>
@@ -41,12 +41,12 @@ const slots = [
           {countries.map((c) => <option value={c}>{c}</option>)}
         </select>
       </label>
-      <fieldset class="choice">
+      <fieldset class="pick">
         <legend>¿Cómo prefieres la reunión?</legend>
         {modes.map(([v, l]) => <label><input type="radio" name="q-modo" value={v} /><span>{l}</span></label>)}
       </fieldset>
       <p class="hint">La reunión presencial depende de la ciudad; fuera de Panamá, lo habitual es virtual.</p>
-      <fieldset class="choice">
+      <fieldset class="pick">
         <legend>¿Qué horario te va mejor?</legend>
         {slots.map(([v, l]) => <label><input type="radio" name="q-horario" value={v} /><span>{l}</span></label>)}
       </fieldset>
