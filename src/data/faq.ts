@@ -19,9 +19,10 @@ export const faq: FaqItem[] = [
     q: '¿Puedo comprar el café sin desarrollar el negocio?',
     a: [
       'Sí. Puedes conocer y comprar productos sin hacer actividad comercial, sin recomendar a nadie y sin recibir mensajes sobre el negocio. Si me escribes por productos, hablamos de productos.',
-      'Como referencia, el precio de afiliado parte de US$24 por caja y quien no está afiliado paga más. El paso concreto y el precio exacto de cada producto te los confirmo por WhatsApp según tu caso.',
+      conditions.consumerAffiliation,
+      conditions.retailMargin,
+      'El precio exacto de cada producto te lo confirmo por WhatsApp.',
     ],
-    pending: true,
   },
   {
     id: 'que-compro',
@@ -38,6 +39,7 @@ export const faq: FaqItem[] = [
     a: [
       conditions.activity,
       'Esas 4 cajas son para tu propio consumo. Puedes elegir los productos; el ejemplo de 56 puntos corresponde a 4 cajas de Café 3 en 1.',
+      'Además de tu consumo, te sirven para regalar e invitar a degustar el café a conocidos o a personas nuevas, presentarles el negocio y ayudarles a convertirse en un líder más.',
     ],
   },
   {

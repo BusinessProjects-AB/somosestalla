@@ -189,8 +189,10 @@ export const conditions = {
     'La empresa paga cada semana, los viernes por la mañana, por transferencia bancaria (su aliado es Banco General).',
   bonusShare:
     'Cada paquete da acceso a una parte distinta de los bonos: ESP1 al 20 %, ESP2 al 50 % y ESP3 al 100 %. Puedes subir de paquete más adelante pagando solo la diferencia.',
+  consumerAffiliation:
+    'Puedes afiliarte como consumidor por US$48, que incluyen 2 cajas. Con esa afiliación compras directamente en la empresa el café y los demás productos, desde US$24 por caja.',
   retailMargin:
-    'El precio de afiliado parte de US$24 por caja. A quien no está afiliado se le vende, como referencia, unos US$10 más por caja.',
+    'Si no te afilias, ni siquiera como consumidor, cada producto cuesta US$10 o más por encima del precio de afiliado, y la venta la hacemos nosotros: avísanos por WhatsApp.',
   activityContract2020:
     'El contrato de afiliación publicado (2020) indica renovación automática anual si te mantienes activo con la compra de un mínimo de 50 PV durante un período de 6 meses consecutivos.',
   activityWeb2023:
@@ -204,8 +206,6 @@ export const conditions = {
     'Puedes cancelar la afiliación en cualquier momento, por cualquier razón, mediante notificación por escrito.',
   inventoryLoading:
     'La empresa prohíbe comprar grandes cantidades de producto solo para ganar bonificaciones o avanzar en el plan, y alentar a otros a hacerlo.',
-  noIncomeClaims:
-    'El contrato prohíbe a los afiliados hacer pronósticos o promesas de ingresos. Por eso este sitio no muestra proyecciones de ganancias.',
   documents:
     'Para afiliarte, la empresa pide ser mayor de edad, copia de cédula o carné de Migración vigente y el documento de contribuyente de la DGI.',
   returns:

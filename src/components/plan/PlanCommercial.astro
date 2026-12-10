@@ -1,5 +1,5 @@
 ---
-import { conditions, statusLabels } from '../../data/business';
+import { statusLabels } from '../../data/business';
 
 const steps = [
   { from: 1, kind: 'purchase', t: 'Compras a precio de afiliado', d: 'Pagas el producto a la empresa. Ese dinero sale de tu bolsillo antes de vender nada.' },
@@ -40,7 +40,8 @@ const steps = [
   <div class="note">
     <strong>Cuánto es la diferencia <span class="tag tag--equipo">{statusLabels.equipo}</span></strong>
     <p>
-      {conditions.retailMargin} Es decir, unos US$10 de margen bruto por caja vendida, antes de tus gastos. Vender es
+      El precio de afiliado parte de US$24 por caja y quien no está afiliado paga US$10 o más por encima: esa
+      diferencia es tu margen bruto por caja vendida, antes de tus gastos. Vender es
       opcional: el plan se centra en el consumo y la recomendación.
     </p>
     <p>

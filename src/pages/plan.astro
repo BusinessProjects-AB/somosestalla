@@ -5,7 +5,6 @@ import PlanG5 from '../components/plan/PlanG5.astro';
 import PlanBinary from '../components/plan/PlanBinary.astro';
 import PlanRepurchase from '../components/plan/PlanRepurchase.astro';
 import { corporateLinks } from '../data/site';
-import { conditions } from '../data/business';
 import { url } from '../lib/url';
 ---
 
@@ -18,10 +17,6 @@ import { url } from '../lib/url';
       <div class="wrap">
         <p class="eyebrow">Plan de compensación</p>
         <h1>Cuatro reglas, explicadas una por una.</h1>
-        <p class="lead">
-          Esto es un explorador para entender conceptos, no una calculadora de ingresos. No proyecta crecimiento de
-          equipos ni supone que todas las personas consumen o se quedan.
-        </p>
 
         <div class="basics">
           <div>
@@ -30,7 +25,6 @@ import { url } from '../lib/url';
               <li><strong>Personas, consumo, puntos y dinero son cosas distintas.</strong> Una persona puede no consumir; el consumo genera puntos; los puntos solo se convierten en dinero según reglas.</li>
               <li><strong>PV</strong> (volumen personal) cuenta para requisitos. <strong>CV</strong> (volumen comisionable) es la base de las comisiones.</li>
               <li>Un bono por una afiliación se paga una vez. Sumar bonos no da un ingreso mensual.</li>
-              <li>{conditions.noIncomeClaims}</li>
             </ul>
           </div>
           <div>
