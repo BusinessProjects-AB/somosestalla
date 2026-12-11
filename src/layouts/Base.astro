@@ -6,6 +6,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import DraftBanner from '../components/DraftBanner.astro';
 import ContactDock from '../components/ContactDock.astro';
+import VideoDialog from '../components/VideoDialog.astro';
 import { publishedMembers, defaultMember } from '../data/members';
 import { activeChannels } from '../data/channels';
 import type { WaConfig } from '../lib/wa';
@@ -74,6 +75,7 @@ const ogUrl = new URL(url(ogImage), Astro.site).href;
     </main>
     <Footer />
     <ContactDock href={contactHref} />
+    <VideoDialog />
     <script type="application/json" id="wa-config" is:inline set:html={waConfigJson} />
 
     <script>

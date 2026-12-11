@@ -8,13 +8,14 @@
  * bloquea, el video sigue sin sonido y aparece «Activar sonido». Con
  * prefers-reduced-motion o si ya lo vio en esta sesión, no arranca solo.
  */
-import { heroVideo } from '../data/videos';
+import { heroVideo, videoFiles } from '../data/videos';
 import { site, whatsappUrl } from '../data/site';
 import { url } from '../lib/url';
 
 const askText = 'Hola, vi el video y quiero saber más sobre cómo generar un ingreso extra con el café.';
 const askHref = whatsappUrl(askText);
 const v = heroVideo;
+const files = v ? videoFiles(v) : null;
 ---
 
 <section class="hero" aria-labelledby="hero-title">
@@ -22,16 +23,16 @@ const v = heroVideo;
     <div class="hero__media">
       {
         v ? (
-          <figure class="hv" data-hv data-aspect={v.aspect}>
-            <video
-              data-hv-video
-              src={url(v.src)}
-              poster={v.poster ? url(v.poster) : undefined}
-              playsinline
-              preload="metadata"
-              controls
-            >
-              {v.captions && <track kind="captions" srclang="es" label="Español" src={url(v.captions)} default />}
+          <figure
+            class="hv"
+            data-hv
+            data-format="portrait"
+            data-portrait={url(files!.portrait)}
+            data-landscape={url(files!.landscape)}
+            data-poster-portrait={url(v.posterPortrait)}
+            data-poster-landscape={url(v.posterLandscape)}
+          >
+            <video data-hv-video src={url(files!.portrait)} poster={url(v.posterPortrait)} playsinline preload="none" controls>
             </video>
             <div class="hv__bar js-only">
               <button type="button" class="btn btn--green" data-hv-unmute hidden>
@@ -88,6 +89,14 @@ const v = heroVideo;
   }
 
   if (fig && video) {
+    // Formato según pantalla: vertical en teléfonos (uso principal), horizontal en pantallas anchas.
+    const wide = window.matchMedia('(min-width: 768px) and (orientation: landscape)').matches;
+    if (wide) {
+      fig.dataset.format = 'landscape';
+      video.poster = fig.dataset.posterLandscape ?? '';
+      video.src = fig.dataset.landscape ?? video.src;
+    }
+    video.preload = 'auto';
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let seen = false;
     try {
@@ -163,13 +172,16 @@ const v = heroVideo;
     background: var(--coffee);
     box-shadow: var(--shadow);
   }
-  .hv[data-aspect='16:9'] video {
+  .hv[data-format='landscape'] video {
     aspect-ratio: 16 / 9;
   }
-  .hv[data-aspect='9:16'] video {
+  .hv[data-format='portrait'] video {
     aspect-ratio: 9 / 16;
-    max-width: min(100%, 440px);
+    width: auto;
+    max-width: 100%;
+    height: min(66svh, 760px);
     margin-inline: auto;
+    display: block;
   }
   .hv__bar {
     display: flex;

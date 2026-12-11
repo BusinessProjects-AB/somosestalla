@@ -18,11 +18,22 @@ const { href = url('/#contacto') } = Astro.props;
 </a>
 
 <script>
-  // Oculta el acceso flotante cuando la sección de contacto ya está en pantalla.
+  // Oculta el acceso flotante cuando ya hay un botón de contacto en pantalla:
+  // la sección de contacto o la portada (que tiene sus propios botones y el video).
   const dock = document.querySelector<HTMLElement>('[data-dock]');
-  const target = document.getElementById('contacto');
-  if (dock && target && 'IntersectionObserver' in window) {
-    new IntersectionObserver(([e]) => dock.classList.toggle('dock--hidden', !!e?.isIntersecting)).observe(target);
+  const targets = [document.getElementById('contacto'), document.querySelector('.hero')].filter(
+    (t): t is HTMLElement => !!t,
+  );
+  if (dock && targets.length && 'IntersectionObserver' in window) {
+    const visible = new Set<Element>();
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) visible.add(e.target);
+        else visible.delete(e.target);
+      }
+      dock.classList.toggle('dock--hidden', visible.size > 0);
+    });
+    targets.forEach((t) => io.observe(t));
   }
 </script>
 

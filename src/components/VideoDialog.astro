@@ -1,0 +1,108 @@
+---
+/**
+ * Diálogo único para los videos de sección ([data-sv-open]). Elige el formato según
+ * la pantalla: vertical si es más alta que ancha o estrecha (teléfono), horizontal si no.
+ * Al cerrar se detiene el video y se libera la descarga.
+ */
+---
+
+<dialog class="vd" data-vd aria-labelledby="vd-title">
+  <div class="vd__box">
+    <header class="vd__head">
+      <p id="vd-title" class="vd__title" data-vd-title></p>
+      <button type="button" class="vd__close" data-vd-close aria-label="Cerrar video">✕</button>
+    </header>
+    <video class="vd__video" data-vd-video controls playsinline preload="none"></video>
+  </div>
+</dialog>
+
+<script>
+  const dlg = document.querySelector<HTMLDialogElement>('[data-vd]');
+  const video = dlg?.querySelector<HTMLVideoElement>('[data-vd-video]');
+  const title = dlg?.querySelector<HTMLElement>('[data-vd-title]');
+  const portraitMq = window.matchMedia('(max-width: 767px), (orientation: portrait)');
+
+  function close() {
+    if (!dlg || !video) return;
+    video.pause();
+    video.removeAttribute('src');
+    video.load();
+    if (dlg.open) dlg.close();
+  }
+
+  document.querySelectorAll<HTMLButtonElement>('[data-sv-open]').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      if (!dlg || !video || !title) return;
+      const portrait = portraitMq.matches;
+      const src = (portrait ? btn.dataset.portrait : btn.dataset.landscape) ?? '';
+      dlg.dataset.format = portrait ? 'portrait' : 'landscape';
+      title.textContent = btn.dataset.title ?? 'Video';
+      video.src = src;
+      dlg.showModal();
+      void video.play().catch(() => {
+        /* el navegador pide otro toque: quedan los controles nativos */
+      });
+    }),
+  );
+  dlg?.querySelector('[data-vd-close]')?.addEventListener('click', close);
+  dlg?.addEventListener('close', close);
+  dlg?.addEventListener('click', (e) => {
+    if (e.target === dlg) close();
+  });
+</script>
+
+<style>
+  .vd {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    max-width: 100vw;
+    max-height: 100dvh;
+  }
+  .vd::backdrop {
+    background: rgb(20 12 6 / 88%);
+  }
+  .vd__box {
+    display: grid;
+    gap: 0.5rem;
+    padding: 0.5rem;
+  }
+  .vd__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    color: #fff;
+  }
+  .vd__title {
+    margin: 0;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  .vd__close {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 16%);
+    color: #fff;
+    font-size: 1.1rem;
+    cursor: pointer;
+  }
+  .vd__video {
+    display: block;
+    background: #000;
+    border-radius: 12px;
+  }
+  .vd[data-format='portrait'] .vd__video {
+    height: calc(100dvh - 80px);
+    max-width: calc(100vw - 1rem);
+    aspect-ratio: 9 / 16;
+  }
+  .vd[data-format='landscape'] .vd__video {
+    width: min(92vw, 1100px);
+    max-height: calc(100dvh - 80px);
+    aspect-ratio: 16 / 9;
+  }
+</style>

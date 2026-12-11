@@ -8,6 +8,7 @@ import { site, whatsappUrl } from '../data/site';
 import { defaultMember, type Member } from '../data/members';
 import { url } from '../lib/url';
 import VideoFacade from './VideoFacade.astro';
+import SectionVideo from './SectionVideo.astro';
 
 interface Props {
   member?: Member;
@@ -41,7 +42,7 @@ const meetHref = whatsappUrl(meet.base, member.whatsapp);
       </li>
     </ul>
 
-    {site.introVideo && <VideoFacade video={site.introVideo} />}
+    {site.introVideo ? <VideoFacade video={site.introVideo} /> : <SectionVideo id="principal" />}
 
     <form class="meet" data-meet data-base={meet.base} data-presencial={meet.presencial} data-virtual={meet.virtual}>
       <fieldset class="pick js-only">
