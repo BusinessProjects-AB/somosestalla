@@ -183,7 +183,7 @@ export const binary = {
    * queda en el «banco de puntos» para las semanas siguientes.
    */
   carryOver:
-    'Cada semana se paga sobre los puntos del lado más pequeño. Esos puntos se descuentan también del lado más grande, y lo que sobra queda guardado en un banco de puntos para las semanas siguientes.',
+    'Cada semana se paga sobre los puntos del lado más pequeño, en bloques de 100. Esos puntos se descuentan también del lado más grande, y lo que sobra queda guardado en un banco de puntos: no se pierde.',
   /** Tope de pago (Yeison, 2026-12-10). */
   cap: 'La empresa fija un tope de US$300,000 por semana, por código y por país.',
   pending: [] as string[],

@@ -142,7 +142,7 @@ export const dataPoints: DataPoint[] = [
   { topic: 'RUC y factura para cobrar', value: 'Obligatorio', sourceId: 'contrato', status: 'confirmado', note: 'Según el contrato de 2020.' },
   { topic: 'Cancelación de la afiliación', value: 'En cualquier momento, por escrito', sourceId: 'contrato', status: 'confirmado', note: 'Según el contrato de 2020.' },
   { topic: 'Devoluciones', value: '7 días naturales, sin abrir ni usar; envío a cargo de quien compra', sourceId: 'devoluciones', status: 'confirmado' },
-  { topic: '“12 formas de ganar”', value: 'Mencionado sin detalle; la presentación explica tres', sourceId: 'plan', status: 'pendiente' },
+  { topic: '“12 formas de ganar”', value: 'Venta directa, G5, superestrella, rebaja personal, binario, diamante diferencial, G5 por compresión, liderazgo, fondo global, múltiples centros de negocio, vehículo y bono estudiantil', sourceId: 'equipo', status: 'equipo', note: 'Video de Hugo Díaz (Diamante Corona, Gano Excel Colombia), indicado por Yeison el 2026-12-10. No se publica el video; se resume la mecánica sin montos de rangos altos.' },
 ];
 
 /** Discrepancias materiales detectadas. Los cálculos afectados no se publican. */

@@ -1,0 +1,82 @@
+---
+import { statusLabels } from '../../data/business';
+
+/**
+ * Resumen de «12 formas de ganar», video de Hugo Díaz (Diamante Corona, Gano Excel
+ * Colombia), que Yeison indicó usar como fuente sin publicar el video (2026-12-10).
+ * Solo se describe la mecánica: sin montos de rangos altos ni proyecciones.
+ */
+const forms: { t: string; d: string; href?: string; rank?: string }[] = [
+  { t: 'Venta directa', d: 'Compras a precio de afiliado y vendes a precio de cliente.', href: '#ganancia-comercial' },
+  { t: 'G5 · Inicio rápido', d: 'Monto fijo por cada afiliación con paquete en tus cinco primeras generaciones de patrocinio.', href: '#g5' },
+  { t: 'Bono superestrella', d: 'Bono cuando una persona que patrocinas mantiene su recompra y a su vez tiene dos personas con recompra.' },
+  { t: 'Rebaja personal', d: 'Lo que compras por encima de tu recompra del mes suma puntos a tu centro de negocio de cobro.' },
+  { t: 'Binario', d: 'Porcentaje sobre los puntos emparejados de tus dos equipos, incluidos los que pone tu patrocinador debajo de ti.', href: '#binario' },
+  { t: 'Diamante diferencial', d: 'Porcentaje de una parte de cada paquete empresarial que entra en tu equipo, según tu rango de Diamante.', rank: 'Diamante' },
+  { t: 'G5 por compresión', d: 'Si alguien entra con un paquete mayor que el de su patrocinador, la diferencia del G5 sube al Diamante de la línea.', rank: 'Diamante' },
+  { t: 'Bono de liderazgo', d: 'Un porcentaje de lo que cobran las personas de tu primera línea que alcanzan rangos (Bronce, Plata, Oro, Platino).' },
+  { t: 'Fondo global', d: 'Participación en un porcentaje de la facturación de la empresa, repartido entre quienes cumplen el rango.', rank: 'Diamante Ejecutivo' },
+  { t: 'Múltiples centros de negocio', d: 'La empresa da centros de negocio adicionales al subir de rango.', rank: 'Diamante Premier' },
+  { t: 'Auxilio de vehículo', d: 'Bono para comprar un vehículo a tu nombre.', rank: 'rangos altos' },
+  { t: 'Bono estudiantil', d: 'Ayuda para estudios tuyos o de tu familia, pagada por ciclos.', rank: 'rangos altos' },
+];
+---
+
+<section class="module" id="doce-formas" aria-labelledby="m12-title">
+  <header class="m-head">
+    <p class="m-n">Panorama</p>
+    <h2 id="m12-title">Las 12 formas de ganar</h2>
+    <p class="lead">
+      El plan nombra doce. Las que llevan enlace se explican en detalle en esta página; el resto dependen de que tu
+      equipo crezca y de alcanzar rangos.
+    </p>
+  </header>
+
+  <ol class="twelve">
+    {
+      forms.map((f) => (
+        <li>
+          <strong>{f.href ? <a href={f.href}>{f.t}</a> : f.t}</strong>
+          <span>{f.d}</span>
+          {f.rank && <small>Requiere rango: {f.rank}</small>}
+        </li>
+      ))
+    }
+  </ol>
+
+  <div class="note">
+    <p>
+      <span class="tag tag--equipo">{statusLabels.equipo}</span> Resumen de la explicación de un Diamante de la línea
+      de patrocinio del equipo (Gano Excel Colombia). Los requisitos exactos de cada rango y las condiciones en Panamá
+      pueden variar: pregúntame antes de contar con cualquiera de estos bonos. Tu rango no cambia el porcentaje del
+      binario ni los montos del G5.
+    </p>
+  </div>
+</section>
+
+<style>
+  .twelve {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 0.75rem;
+    padding: 0;
+    list-style: none;
+    counter-reset: f;
+  }
+  .twelve li {
+    counter-increment: f;
+    display: grid;
+    gap: 0.25rem;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--paper);
+  }
+  .twelve strong::before {
+    content: counter(f) '. ';
+    color: var(--muted);
+  }
+  .twelve small {
+    color: var(--muted);
+  }
+</style>
