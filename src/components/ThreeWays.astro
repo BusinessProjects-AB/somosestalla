@@ -1,0 +1,129 @@
+---
+/**
+ * Las 3 formas principales de ganar, en lenguaje simple. Cifras tomadas de
+ * business.ts (hoja oficial y explicaciones del equipo). Sin proyecciones.
+ * El detalle completo está en /plan/.
+ */
+import SectionVideo from './SectionVideo.astro';
+import { starterPacks, g5Esp1, g5Esp2, g5Esp3Example, binary, repurchase } from '../data/business';
+import { whatsappUrl } from '../data/site';
+import { formatUsd, url } from '../lib/url';
+
+const g5First = [g5Esp1, g5Esp2, g5Esp3Example].map((g) => g.perAffiliation[0].amountUsd);
+const rates = starterPacks.map((p) => Math.round(p.introBinaryRate * 100));
+const after = Math.round(binary.afterIntroRate * 100);
+
+const privateText = 'Hola, quiero una reunión privada para que me expliquen cómo funciona.';
+const privateHref = whatsappUrl(privateText);
+---
+
+<section class="section ways" id="formas" aria-labelledby="ways-title">
+  <div class="wrap">
+    <p class="eyebrow">Cómo se gana</p>
+    <h2 id="ways-title">Tres formas de generar ingresos, sin dejar lo que ya haces.</h2>
+    <p class="lead">
+      Consumir, recomendar y ayudar a otros a hacer lo mismo. Cada una de esas tres cosas tiene su forma de pago.
+    </p>
+
+    <ol class="cards">
+      <li class="card">
+        <p class="n">1</p>
+        <h3>Recomienda el café</h3>
+        <p>
+          Compras a precio de afiliado y vendes a precio de cliente. La diferencia es tuya, cada vez que vendes una
+          caja o una taza.
+        </p>
+        <SectionVideo id="venta" />
+        <a href={url('/plan/#ganancia-comercial')}>Ver el detalle</a>
+      </li>
+      <li class="card">
+        <p class="n">2</p>
+        <h3>Un bono por cada persona que empieza</h3>
+        <p>
+          Cuando alguien empieza el negocio contigo, la empresa te paga un bono de una sola vez:{' '}
+          {formatUsd(g5First[0], 0)}, {formatUsd(g5First[1], 0)} o {formatUsd(g5First[2], 0)}, según el paquete. Y también cuando esas personas traen a otras,
+          hasta cinco generaciones.
+        </p>
+        <SectionVideo id="g5" />
+        <a href={url('/plan/#g5')}>Ver el detalle</a>
+      </li>
+      <li class="card">
+        <p class="n">3</p>
+        <h3>Regalías por el consumo de tu equipo</h3>
+        <p>
+          Cada mes tu equipo vuelve a comprar su café ({repurchase.boxes} cajas, {formatUsd(repurchase.priceUsd, 0)}).
+          Esas compras generan puntos y la empresa te paga cada semana un porcentaje: {rates.join(', ')} % al empezar,
+          según tu paquete, y {after} % después. Mientras tu equipo siga tomando café, se sigue generando.
+        </p>
+        <SectionVideo id="regalias" />
+        <a href={url('/plan/#binario')}>Ver el detalle</a>
+      </li>
+    </ol>
+
+    <p class="fine">
+      Son ingresos que dependen de tu trabajo y de que tu equipo mantenga su consumo. Para cobrar hay que mantener la
+      recompra mensual. <a href={url('/plan/')}>Plan completo y condiciones</a>.
+    </p>
+
+    <div class="cta">
+      <h3>¿Te lo explico en persona?</h3>
+      <p>Elige cómo prefieres conocerlo. En cualquiera de las dos resolvemos tus dudas.</p>
+      <div class="btn-row">
+        <a class="btn btn--green" href={privateHref} data-wa-text={privateText} rel="noopener" target="_blank">
+          Reunión privada conmigo
+        </a>
+        <a class="btn btn--ghost" href="#reuniones">Reunión semanal abierta</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cards {
+    list-style: none;
+    padding: 0;
+    margin: 2rem 0 1rem;
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1.4rem;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+  }
+  .card h3 {
+    margin: 0;
+  }
+  .card p {
+    margin: 0;
+  }
+  .card > a {
+    margin-top: auto;
+    font-weight: 600;
+  }
+  .n {
+    font-family: var(--font-display);
+    font-size: 2.2rem;
+    line-height: 1;
+    color: var(--green);
+  }
+  .fine {
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  .cta {
+    margin-top: 2.5rem;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border-radius: var(--radius-lg);
+    background: var(--sand);
+  }
+  .cta h3 {
+    margin-top: 0;
+  }
+</style>

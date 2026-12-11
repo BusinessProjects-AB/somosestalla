@@ -1,4 +1,5 @@
 ---
+import SectionVideo from '../SectionVideo.astro';
 import { boxesWithCv } from '../../data/products';
 import { binary, repurchase, statusLabels } from '../../data/business';
 
@@ -15,6 +16,7 @@ const options = boxesWithCv.map((p) => ({ slug: p.slug, name: p.name, pv: p.pv ?
       esas recompras se emparejan igual que cualquier otro consumo.
     </p>
   </header>
+  <SectionVideo id="plan-recompra" />
 
   <div class="facts">
     <div>

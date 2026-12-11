@@ -1,0 +1,64 @@
+---
+/** Toda la información para quien quiere investigar o repasar lo que se le explicó. */
+import Base from '../layouts/Base.astro';
+import ProductShowcase from '../components/ProductShowcase.astro';
+import TwoPaths from '../components/TwoPaths.astro';
+import HowItWorks from '../components/HowItWorks.astro';
+import Route from '../components/Route.astro';
+import Faq from '../components/Faq.astro';
+import SectionVideo from '../components/SectionVideo.astro';
+import { url } from '../lib/url';
+---
+
+<Base
+  title="Cómo funciona, con todo el detalle"
+  description="Productos, las dos formas de participar, costes, tareas, los pasos para empezar y preguntas frecuentes."
+>
+  <section class="section intro">
+    <div class="wrap">
+      <p class="eyebrow">Para investigar o repasar</p>
+      <h1>Cómo funciona, con todo el detalle.</h1>
+      <p class="lead">
+        Aquí está todo lo que te explicamos en la reunión, para que lo revises a tu ritmo. Si prefieres que te lo
+        cuenten, <a href={url('/#contacto')} data-topic="negocio">escríbeme</a>.
+      </p>
+      <SectionVideo id="como-funciona" />
+      <nav aria-label="En esta página">
+        <ul class="toc">
+          <li><a href="#productos">Los productos</a></li>
+          <li><a href="#participar">Dos formas de participar</a></li>
+          <li><a href="#como-funciona">Costes, compensación y tareas</a></li>
+          <li><a href="#ruta">Pasos para empezar</a></li>
+          <li><a href="#preguntas">Preguntas frecuentes</a></li>
+          <li><a href={url('/plan/')}>Plan de compensación, módulo por módulo</a></li>
+        </ul>
+      </nav>
+    </div>
+  </section>
+  <ProductShowcase />
+  <TwoPaths />
+  <HowItWorks />
+  <Route />
+  <Faq />
+</Base>
+
+<style>
+  .intro {
+    padding-bottom: 0;
+  }
+  .toc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0;
+    list-style: none;
+  }
+  .toc a {
+    display: inline-block;
+    padding: 0.4rem 0.9rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--paper);
+    text-decoration: none;
+  }
+</style>

@@ -1,4 +1,5 @@
 ---
+import SectionVideo from '../SectionVideo.astro';
 import { binary, starterPacks, statusLabels, repurchase } from '../../data/business';
 
 const P = { tu: [180, 40], ana: [90, 140], beto: [270, 140], carla: [45, 240], dani: [135, 240] } as const;
@@ -25,6 +26,7 @@ const addButtons = [
       derecho. Paga un porcentaje de los puntos que se emparejan entre ambos lados.
     </p>
   </header>
+  <SectionVideo id="plan-binario" />
 
   <div class="m-body split" data-stepper>
     <figure class="diagram">

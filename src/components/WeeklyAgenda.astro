@@ -8,6 +8,7 @@ import { defaultMember, type Member } from '../data/members';
 import { whatsappUrl } from '../data/site';
 import { nextOccurrence, formatSlot } from '../lib/time';
 import { url } from '../lib/url';
+import SectionVideo from './SectionVideo.astro';
 
 interface Props {
   member?: Member;
@@ -33,6 +34,7 @@ const items = visibleEvents.map((e) => {
         <p class="eyebrow">Reuniones semanales</p>
         <h2 id="agenda-title">Conócenos en una reunión.</h2>
         <p class="lead">Si quieres asistir, pídeme el enlace por WhatsApp. No hace falta registrarse.</p>
+        <SectionVideo id="reuniones" />
         <ul class="events">
           {items.map(({ e, complete, ask, askHref, panama }) => (
             <li class="event">

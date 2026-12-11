@@ -1,0 +1,39 @@
+---
+/** Video corto de una sección. Si aún no existe: aviso en borrador, nada en producción. */
+import VideoFacade from './VideoFacade.astro';
+import { sectionVideos, type SectionVideoId } from '../data/videos';
+import { site } from '../data/site';
+
+interface Props {
+  id: SectionVideoId;
+}
+const slot = sectionVideos[Astro.props.id];
+---
+
+{
+  slot.video ? (
+    <div class="sv"><VideoFacade video={slot.video} /></div>
+  ) : (
+    site.draft && (
+      <p class="sv sv--pending">
+        <span aria-hidden="true">▶</span> Video pendiente · guion {slot.guion}: «{slot.title}»
+      </p>
+    )
+  )
+}
+
+<style>
+  .sv {
+    margin: 1rem 0;
+  }
+  .sv--pending {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    padding: 0.6rem 0.9rem;
+    border: 1px dashed var(--c-pending);
+    border-radius: var(--radius);
+    color: var(--c-pending);
+    font-size: 0.9rem;
+  }
+</style>

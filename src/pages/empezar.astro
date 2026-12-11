@@ -3,6 +3,7 @@
  * Guía para nuevos miembros del equipo. Contenido por confirmar con Yeison
  * (marcado [PENDIENTE]).
  */
+import SectionVideo from '../components/SectionVideo.astro';
 import Base from '../layouts/Base.astro';
 import ShareKit from '../components/ShareKit.astro';
 import { site, corporateLinks, whatsappUrl } from '../data/site';
@@ -30,6 +31,7 @@ const exampleLink = new URL(url('/s/tu-nombre/'), Astro.site).href;
       Esta guía es para quien ya decidió afiliarse o está a punto. Si todavía estás conociendo el negocio, empieza por el
       <a href={url('/plan/')}>plan explicado</a>.
     </p>
+    <SectionVideo id="empezar" />
     {
       site.draft && (
         <p class="note note--draft">

@@ -5,11 +5,11 @@ import { visibleEvents } from '../data/events';
 
 // «Mi historia» pasó al pie para no saturar el menú.
 const nav = [
+  { href: url('/#formas'), label: 'Cómo se gana' },
   { href: url('/productos/'), label: 'Productos' },
-  { href: url('/#como-funciona'), label: 'Cómo funciona' },
+  { href: url('/como-funciona/'), label: 'Cómo funciona' },
   { href: url('/plan/'), label: 'Plan explicado' },
   ...(visibleEvents.length > 0 ? [{ href: url('/#reuniones'), label: 'Reuniones' }] : []),
-  { href: url('/#preguntas'), label: 'Preguntas' },
   { href: url('/empezar/'), label: 'Empezar' },
 ];
 ---

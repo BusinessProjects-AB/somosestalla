@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import SectionVideo from '../../components/SectionVideo.astro';
 import Base from '../../layouts/Base.astro';
 import { products, categoryLabels, SUPPLEMENT_NOTICE, PRICE_LIST_SOURCE, type ProductCategory } from '../../data/products';
 import { url, formatUsd } from '../../lib/url';
@@ -18,6 +19,7 @@ const cats = Object.keys(categoryLabels) as ProductCategory[];
       Ingredientes, presentación y preparación según las fichas oficiales. Puedes informarte y comprar producto sin
       tener nada que ver con el negocio.
     </p>
+    <SectionVideo id="productos" />
     <div class="filters" role="group" aria-label="Filtrar por tipo" data-filters hidden>
       <button type="button" aria-pressed="true" data-cat="all">Todos</button>
       {cats.map((c) => <button type="button" aria-pressed="false" data-cat={c}>{categoryLabels[c]}</button>)}
