@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import { products, categoryLabels, SUPPLEMENT_NOTICE, type Product } from '../../data/products';
-import { url } from '../../lib/url';
+import { url, formatUsd } from '../../lib/url';
 
 export function getStaticPaths() {
   return products.map((p) => ({ params: { slug: p.slug }, props: { product: p } }));
@@ -35,9 +35,22 @@ const isSupplement = p.category === 'suplemento';
             <dt>Puntos</dt>
             <dd>{p.pv !== null ? `${p.pv} PV` : 'PV no publicado'} · {p.cv !== null ? `${p.cv} CV` : 'CV no publicado'}</dd>
           </div>
-          <div><dt>Precio</dt><dd>Pendiente de confirmar · <a href={url('/#contacto')} data-topic="producto">preguntar</a></dd></div>
+          <div>
+            <dt>Precio</dt>
+            <dd>
+              {p.priceUsd !== null ? (
+                <>
+                  {formatUsd(p.priceUsd)} a precio de afiliado
+                  {p.servingsPerBox && <> (unos {formatUsd(p.priceUsd / p.servingsPerBox)} por porción)</>}
+                </>
+              ) : (
+                <>Pendiente de confirmar · <a href={url('/#contacto')} data-topic="producto">preguntar</a></>
+              )}
+            </dd>
+          </div>
         </dl>
         <p class="fine">
+          Sin afiliación, el precio sube US$10 o más y la venta la hacemos nosotros: <a href={url('/#contacto')} data-topic="producto">escríbeme</a>.
           Los puntos (PV/CV) solo importan si te afilias: sirven para calcular requisitos y compensaciones. Como
           consumidor puedes ignorarlos.
         </p>

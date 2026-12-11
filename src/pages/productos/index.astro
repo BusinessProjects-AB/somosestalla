@@ -1,8 +1,8 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
-import { products, categoryLabels, SUPPLEMENT_NOTICE, type ProductCategory } from '../../data/products';
-import { url } from '../../lib/url';
+import { products, categoryLabels, SUPPLEMENT_NOTICE, PRICE_LIST_SOURCE, type ProductCategory } from '../../data/products';
+import { url, formatUsd } from '../../lib/url';
 
 const cats = Object.keys(categoryLabels) as ProductCategory[];
 ---
@@ -36,7 +36,10 @@ const cats = Object.keys(categoryLabels) as ProductCategory[];
               <p class="cat">{categoryLabels[p.category]}</p>
               <h2>{p.name}</h2>
               <p class="sum">{p.summary}</p>
-              <p class="meta">{p.presentation ?? 'Presentación: ver ficha oficial'}</p>
+              <p class="meta">
+                {p.presentation ?? 'Presentación: ver ficha oficial'}
+                {p.priceUsd !== null && <> · <strong>{formatUsd(p.priceUsd)}</strong></>}
+              </p>
             </a>
           </li>
         ))
@@ -46,9 +49,11 @@ const cats = Object.keys(categoryLabels) as ProductCategory[];
     <div class="note">
       <strong>Precios</strong>
       <p>
-        La web oficial no muestra precios por caja. Te digo el precio vigente por WhatsApp, sin compromiso.
-        <a href={url('/#contacto')} data-topic="producto">Preguntar precio</a>
+        Los precios son de afiliado: con la afiliación de consumidor (US$48, incluye 2 cajas) compras directamente en la
+        empresa. Sin afiliación, cada producto cuesta US$10 o más por encima y la venta la hacemos nosotros.
+        <a href={url('/#contacto')} data-topic="producto">Preguntar</a>
       </p>
+      <p class="fine">Fuente: {PRICE_LIST_SOURCE}. Los precios pueden cambiar.</p>
     </div>
     <p class="fine">{SUPPLEMENT_NOTICE} Fotos de empaque tomadas de la web oficial; el envase vigente puede variar.</p>
   </section>

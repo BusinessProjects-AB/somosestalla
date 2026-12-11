@@ -4,8 +4,9 @@
  * Origen: fichas públicas de ganoitouchpanama.com recopiladas en el proyecto
  * anterior (agosto 2026) y revisadas parcialmente el 2026-12-04.
  * - `verifiedAt` indica cuándo se comparó la ficha con la web oficial.
- * - `priceUsd` queda en null: la web oficial no muestra precios en sus fichas
- *   públicas. No se calcula precio por porción hasta tener precio confirmado.
+ * - `priceUsd`: precio de afiliado por caja según la «Lista de precios» de
+ *   Gano iTouch Panamá enviada por el líder del equipo el 2026-12-10. Quien no
+ *   está afiliado paga US$10 o más por encima (ver business.ts → retailMargin).
  * - No se incluyen afirmaciones de salud: el ganoderma se describe como
  *   ingrediente, no como prueba de beneficio.
  */
@@ -91,7 +92,7 @@ export const products: Product[] = [
     sweetness: 'con azúcar',
     image: pioir3en1,
     nutritionImage: nut3en1,
-    priceUsd: null,
+    priceUsd: 24,
     source: 'https://ganoitouchpanama.com/producto/pioir-cafe-3-en-1/',
     verifiedAt: '2026-12-04',
   },
@@ -116,7 +117,7 @@ export const products: Product[] = [
     sweetness: 'sin azúcar ni crema',
     image: pioirNegro,
     nutritionImage: nutNegro,
-    priceUsd: null,
+    priceUsd: 24,
     source: 'https://ganoitouchpanama.com/producto/pioir-cafe-negro/',
     verifiedAt: AUG,
   },
@@ -144,7 +145,7 @@ export const products: Product[] = [
     sweetness: 'sin azúcar añadido',
     image: pioirLatte,
     nutritionImage: nutLatte,
-    priceUsd: null,
+    priceUsd: 26,
     source: 'https://ganoitouchpanama.com/producto/latte-rico/',
     verifiedAt: AUG,
   },
@@ -173,7 +174,7 @@ export const products: Product[] = [
     sweetness: 'sin azúcar añadido',
     image: pioirMocha,
     nutritionImage: nutMocha,
-    priceUsd: null,
+    priceUsd: 26,
     source: 'https://ganoitouchpanama.com/producto/mocha-rico/',
     verifiedAt: AUG,
   },
@@ -193,7 +194,7 @@ export const products: Product[] = [
     sweetness: null,
     image: luvocoSuave,
     nutritionImage: nutLuvoco,
-    priceUsd: null,
+    priceUsd: 24,
     source: 'https://ganoitouchpanama.com/producto/luvoco-suave/',
     verifiedAt: AUG,
   },
@@ -213,7 +214,7 @@ export const products: Product[] = [
     sweetness: null,
     image: luvocoMedio,
     nutritionImage: nutLuvoco,
-    priceUsd: null,
+    priceUsd: 24,
     source: 'https://ganoitouchpanama.com/producto/luvoco-medio/',
     verifiedAt: AUG,
   },
@@ -234,7 +235,7 @@ export const products: Product[] = [
     image: luvocoFuerte,
     imageNote: 'Imagen recortada de la ficha técnica LUVOCO de Gano iTouch Panamá.',
     nutritionImage: nutLuvoco,
-    priceUsd: null,
+    priceUsd: 24,
     source: 'https://ganoitouchpanama.com/producto/luvoco-fuerte/',
     verifiedAt: AUG,
   },
@@ -259,7 +260,7 @@ export const products: Product[] = [
     sweetness: null,
     image: luvocoMaquina,
     nutritionImage: null,
-    priceUsd: null,
+    priceUsd: 228,
     source: 'https://ganoitouchpanama.com/producto/luvoco-maquina/',
     verifiedAt: AUG,
     features: [
@@ -292,7 +293,7 @@ export const products: Product[] = [
     sweetness: 'con azúcar',
     image: pioirChoco,
     nutritionImage: nutChoco,
-    priceUsd: null,
+    priceUsd: 27,
     source: 'https://ganoitouchpanama.com/producto/pioir-chocolate/',
     verifiedAt: AUG,
   },
@@ -321,7 +322,7 @@ export const products: Product[] = [
     sweetness: 'sin azúcar añadido',
     image: pioirShoko,
     nutritionImage: nutShoko,
-    priceUsd: null,
+    priceUsd: 27,
     source: 'https://ganoitouchpanama.com/producto/pioir-ganoderma-shoko-rico/',
     verifiedAt: AUG,
   },
@@ -348,7 +349,7 @@ export const products: Product[] = [
     sweetness: 'con azúcar',
     image: pioirCreal,
     nutritionImage: nutCreal,
-    priceUsd: null,
+    priceUsd: 26,
     source: 'https://ganoitouchpanama.com/producto/pioir-creal-spirulina/',
     verifiedAt: AUG,
   },
@@ -377,7 +378,7 @@ export const products: Product[] = [
     sweetness: null,
     image: reskine,
     nutritionImage: nutReskine,
-    priceUsd: null,
+    priceUsd: 47,
     source: 'https://ganoitouchpanama.com/producto/reskine-collagen-drink/',
     verifiedAt: AUG,
   },
@@ -398,7 +399,7 @@ export const products: Product[] = [
     image: capExcellium,
     imageNote: 'Imagen tomada de material oficial anterior; el empaque vigente puede variar.',
     nutritionImage: nutExcellium,
-    priceUsd: null,
+    priceUsd: 59,
     source: 'https://ganoitouchpanama.com/producto/capsulas-pioir-excellium/',
     verifiedAt: AUG,
   },
@@ -410,7 +411,7 @@ export const products: Product[] = [
     summary: 'Suplemento cuyo ingrediente publicado es Reishi (Ganoderma lucidum) de cuerpo fructífero.',
     presentation: null,
     servingsPerBox: null,
-    pv: null,
+    pv: 41,
     cv: 34.5,
     ingredients: ['Reishi (Ganoderma lucidum), cuerpo fructífero'],
     preparation: null,
@@ -419,7 +420,7 @@ export const products: Product[] = [
     image: capGanoderma,
     imageNote: 'Imagen tomada de material oficial anterior; el empaque vigente puede variar.',
     nutritionImage: nutGanoderma,
-    priceUsd: null,
+    priceUsd: 59,
     source: 'https://ganoitouchpanama.com/producto/capsulas-pioir-ganoderma/',
     verifiedAt: AUG,
   },
@@ -432,6 +433,18 @@ export const categoryLabels: Record<ProductCategory, string> = {
   equipo: 'Equipo',
   suplemento: 'Suplementos',
 };
+
+/** Fuente y fecha de los precios. */
+export const PRICE_LIST_SOURCE = 'Lista de precios de Gano iTouch Panamá (recibida el 2026-12-10)';
+
+/**
+ * Productos de la lista de precios que aún no tienen ficha en el sitio
+ * (falta imagen, ingredientes o descripción verificada).
+ */
+export const priceOnly: { name: string; pv: number | null; cv: number | null; priceUsd: number; note?: string }[] = [
+  { name: 'PIOIR Rooibos Ganoderma Drink', pv: 17, cv: 15, priceUsd: 26, note: 'Producto nuevo' },
+  { name: 'Gano Plus', pv: 105, cv: 115, priceUsd: 189 },
+];
 
 export function getProduct(slug: string): Product | undefined {
   return products.find((p) => p.slug === slug);

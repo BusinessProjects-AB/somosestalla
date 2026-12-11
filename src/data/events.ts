@@ -1,10 +1,11 @@
 /**
  * Reuniones semanales del equipo.
  *
- * - `time` (HH:MM, hora de Panamá) y `platform` quedan en null hasta que se
- *   confirmen. Un evento con datos null se ve como [PENDIENTE] en borrador y no
+ * - Horarios y plataforma (Zoom) confirmados por Yeison el 2026-12-10.
+ * - `time` y `platform` en null significan sin confirmar. Un evento con datos null se ve como [PENDIENTE] en borrador y no
  *   aparece en producción.
- * - El enlace de la reunión NO se publica: se pide por WhatsApp.
+ * - El enlace de la reunión NO se publica: se pide por WhatsApp al número del sitio
+ *   y lo envía el equipo.
  * - Sin cifras de asistencia.
  */
 import { site } from './site';
@@ -31,23 +32,25 @@ export const events: WeeklyEvent[] = [
     id: 'expandiendo-mi-vision',
     title: 'Expandiendo mi visión',
     weekday: 1,
-    time: null,
+    time: '20:00',
     timeZone: 'America/Panama',
     durationMin: 60,
     format: 'virtual',
-    platform: null,
-    description: 'Personas del equipo cuentan cómo empezaron y qué están construyendo.',
+    platform: 'Zoom',
+    description:
+      'Historias del equipo: personas comunes que tomaron la decisión cuentan cómo empezaron. Pensada para quien ya tuvo una primera conversación o asistió a un Coffee y quiere ampliar la información.',
   },
   {
-    id: 'presentacion-del-negocio',
-    title: 'Presentación del negocio',
+    id: 'coffee-internacional',
+    title: 'Coffee internacional',
     weekday: 3,
-    time: null,
+    time: '19:30',
     timeZone: 'America/Panama',
     durationMin: 60,
     format: 'virtual',
-    platform: null,
-    description: 'Cómo funcionan los productos, la afiliación y el plan, con tiempo para preguntas.',
+    platform: 'Zoom',
+    description:
+      'Para quien no ha escuchado nada todavía: el café y el negocio explicados desde el principio, con personas de los países donde está Gano Excel. Al terminar, si quieres, hacemos una videollamada corta para resolver tus dudas.',
   },
 ];
 

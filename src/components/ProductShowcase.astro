@@ -1,7 +1,11 @@
 ---
 import { Image } from 'astro:assets';
-import { products, SUPPLEMENT_NOTICE } from '../data/products';
-import { url } from '../lib/url';
+import { products, SUPPLEMENT_NOTICE, getProduct } from '../data/products';
+import { url, formatUsd } from '../lib/url';
+
+const cup = getProduct('pioir-cafe-3-en-1');
+const cupPrice = cup?.priceUsd ?? null;
+const cupServings = cup?.servingsPerBox ?? null;
 
 const featured = ['pioir-cafe-negro', 'pioir-cafe-3-en-1', 'pioir-latte-rico', 'luvoco-medio']
   .map((s) => products.find((p) => p.slug === s))
@@ -55,9 +59,16 @@ const featured = ['pioir-cafe-negro', 'pioir-cafe-3-en-1', 'pioir-latte-rico', '
       </div>
       <div class="price">
         <h3>¿Y el precio por taza?</h3>
-        <p>
-          Pregúntame y te digo el precio vigente.
-        </p>
+        {
+          cupPrice !== null && cupServings !== null ? (
+            <p>
+              Una caja de Café 3 en 1 cuesta {formatUsd(cupPrice)} a precio de afiliado y trae {cupServings} sobres: unos{' '}
+              {formatUsd(cupPrice / cupServings)} por taza.
+            </p>
+          ) : (
+            <p>Pregúntame y te digo el precio vigente.</p>
+          )
+        }
       </div>
     </div>
 

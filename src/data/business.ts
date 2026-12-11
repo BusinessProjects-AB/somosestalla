@@ -122,12 +122,16 @@ export const g5Esp3Example = {
   ],
   /** Nota de la hoja: el monto de 5.ª generación se duplica si mantienes 100 PV o más. */
   fifthGenerationPvRequirement: 100,
-  pending: [
-    'Montos para afiliaciones con ESP2.',
-    'Si el monto depende de tu paquete, del paquete de quien se afilia o de ambos.',
-    'Si el bono aplica también a compras que no son de afiliación.',
-  ],
+  pending: [] as string[],
 };
+
+/**
+ * Regla del G5 explicada por Yeison (2026-12-10): se cobra según el MENOR de los dos
+ * paquetes (el tuyo o el de quien se afilia); la diferencia va a la línea ascendente.
+ * Se puede subir de paquete hasta el domingo a las 11 p. m. de esa semana.
+ */
+export const g5Rule =
+  'El monto depende del menor de los dos paquetes: el tuyo o el de quien se afilia. Por ejemplo, si tienes ESP2 y alguien se afilia contigo con ESP3, cobras el monto de ESP2. Si subes de paquete antes del domingo a las 11 p. m. de esa misma semana, cobras el bono completo. El bono se paga tanto por afiliaciones nuevas como cuando alguien sube de paquete o vuelve a comprar uno en una promoción.';
 
 /**
  * G5 con ESP1, según la explicación del líder del equipo: US$25 en 1.ª generación,
@@ -145,19 +149,44 @@ export const g5Esp1 = {
   ],
 };
 
+/**
+ * G5 con ESP2, según la presentación del equipo («proyección paquete inteligente y
+ * empresariales», recibida el 2026-12-10): US$75 · 10 · 10 · 10 · 20. La 5.ª se
+ * modela como US$10 duplicado con 100 PV, igual que ESP1 y ESP3.
+ */
+export const g5Esp2 = {
+  status: 'equipo' as Status,
+  perAffiliation: [
+    { generation: 1, amountUsd: 75 },
+    { generation: 2, amountUsd: 10 },
+    { generation: 3, amountUsd: 10 },
+    { generation: 4, amountUsd: 10 },
+    { generation: 5, amountUsd: 10, amountWithPvRequirementUsd: 20 },
+  ],
+};
+
 /** Binario. */
 export const binary = {
   status: 'ejemplo-oficial' as Status,
   /** En el ejemplo oficial: 500 pts emparejados × 17 % = US$85. */
   example: { pairedPoints: 500, rate: 0.17, amountUsd: 85 },
-  /** Después del período inicial: 10 %, según el líder del equipo. */
+  /**
+   * Después del período inicial: 10 % para todos los paquetes (ESP1 tras 2 meses,
+   * ESP2 tras 4, ESP3 tras 6). El consumidor («paquete inteligente») siempre al 10 %.
+   * Confirmado por Yeison el 2026-12-10.
+   */
   afterIntroRate: 0.1,
   afterIntroStatus: 'equipo' as Status,
-  pending: [
-    'Si el 10 % posterior aplica igual tras el período de ESP1 (2 meses) y de ESP2 (4 meses).',
-    'Qué ocurre con los puntos que no se emparejan (si se acumulan o se pierden).',
-    'Topes de pago.',
-  ],
+  /**
+   * Puntos sin emparejar (Yeison, 2026-12-10): cada semana se paga sobre los puntos
+   * del lado menor; esos puntos se descuentan también del lado mayor y el resto
+   * queda en el «banco de puntos» para las semanas siguientes.
+   */
+  carryOver:
+    'Cada semana se paga sobre los puntos del lado más pequeño. Esos puntos se descuentan también del lado más grande, y lo que sobra queda guardado en un banco de puntos para las semanas siguientes.',
+  /** Tope de pago (Yeison, 2026-12-10). */
+  cap: 'La empresa fija un tope de US$300,000 por semana, por código y por país.',
+  pending: [] as string[],
 };
 
 /** Recompra mensual: 4 cajas, US$96, 56 puntos (explicado por el líder del equipo). */
@@ -190,7 +219,7 @@ export const conditions = {
   bonusShare:
     'Cada paquete da acceso a una parte distinta de los bonos: ESP1 al 20 %, ESP2 al 50 % y ESP3 al 100 %. Puedes subir de paquete más adelante pagando solo la diferencia.',
   consumerAffiliation:
-    'Puedes afiliarte como consumidor por US$48, que incluyen 2 cajas. Con esa afiliación compras directamente en la empresa el café y los demás productos, desde US$24 por caja.',
+    'Puedes empezar con una afiliación de US$48, que incluye 2 cajas. Con ella compras directamente en la empresa el café y los demás productos, desde US$24 por caja, y reservas tu posición en el equipo de quien te patrocina por si más adelante pasas a un paquete empresarial. No te obliga a nada: para cobrar compensaciones hace falta la recompra mensual de 4 cajas.',
   retailMargin:
     'Si no te afilias, ni siquiera como consumidor, cada producto cuesta US$10 o más por encima del precio de afiliado, y la venta la hacemos nosotros: avísanos por WhatsApp.',
   activityContract2020:

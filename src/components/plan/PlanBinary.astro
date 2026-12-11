@@ -125,8 +125,9 @@ const addButtons = [
     <div class="assume">
       <p><strong>Supuestos antes de ver una cifra</strong></p>
       <ul>
-        <li>Usa la tasa de tu primera compra durante su período y, después, el 10 % que explica el líder del equipo.</li>
-        <li>Para cobrar en un mes hay que hacer la recompra de ese mes. No incluye topes ni lo que pase con los puntos sin emparejar.</li>
+        <li>Usa la tasa de tu paquete durante su período y, después, el 10 % (igual para los tres paquetes).</li>
+        <li>Para cobrar en un mes hay que hacer la recompra de ese mes. {binary.cap}</li>
+        <li>{binary.carryOver}</li>
         <li>Es compensación bruta: antes de impuestos y de tus gastos.</li>
         <li>Los puntos de cada consumo se cuentan una vez. No se repiten cada mes.</li>
         <li>“Recompra” equivale a 4 cajas de Café 3 en 1 (56 CV). Otras combinaciones suman distinto (módulo 3).</li>
@@ -148,10 +149,14 @@ const addButtons = [
       no es una expectativa razonable para quien empieza.
     </p>
   </div>
-  <div class="note note--pending">
-    <strong>Pendiente de confirmar <span class="tag tag--pendiente">{statusLabels.pendiente}</span></strong>
-    <ul>{binary.pending.map((p) => <li>{p}</li>)}</ul>
-  </div>
+  {
+    binary.pending.length > 0 && (
+      <div class="note note--pending">
+        <strong>Pendiente de confirmar <span class="tag tag--pendiente">{statusLabels.pendiente}</span></strong>
+        <ul>{binary.pending.map((p) => <li>{p}</li>)}</ul>
+      </div>
+    )
+  }
 </section>
 
 <script>
@@ -191,7 +196,7 @@ const addButtons = [
       un.textContent =
         diff === 0
           ? 'Sin puntos sin emparejar.'
-          : `${num(diff)} CV quedan sin emparejar en el lado ${totals.izq > totals.der ? 'izquierdo' : 'derecho'}. Qué ocurre con ellos está pendiente de confirmar.`;
+          : `${num(diff)} CV quedan sin emparejar en el lado ${totals.izq > totals.der ? 'izquierdo' : 'derecho'}. Quedan en el banco de puntos para las semanas siguientes.`;
     }
     const rateRaw = root.querySelector<HTMLSelectElement>('[data-rate]')?.value ?? '';
     const out = root.querySelector<HTMLOutputElement>('[data-bin-result]');

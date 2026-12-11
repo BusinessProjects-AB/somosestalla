@@ -1,5 +1,5 @@
 ---
-import { g5Esp3Example, statusLabels } from '../../data/business';
+import { g5Esp3Example, g5Rule, statusLabels } from '../../data/business';
 
 const gens = g5Esp3Example.perAffiliation;
 const labels = [
@@ -69,7 +69,8 @@ const stepsText = [
       <p class="src">
         <span class="tag tag--ejemplo-oficial">{statusLabels['ejemplo-oficial']}</span> Montos de ESP3: hoja “Plan
         Servilleta 2025r”. <span class="tag tag--equipo">{statusLabels.equipo}</span> Montos de ESP1: US$25 en 1.ª
-        generación, US$5 de la 2.ª a la 4.ª y US$10 en la 5.ª con 100 PV.
+        generación, US$5 de la 2.ª a la 4.ª y US$10 en la 5.ª con 100 PV. Montos de ESP2: US$75, US$10 de la 2.ª a la
+        4.ª y US$20 en la 5.ª con 100 PV.
       </p>
     </div>
   </div>
@@ -99,21 +100,30 @@ const stepsText = [
       </label>
     </div>
     <p class="assume">
+      <span class="tag tag--equipo">{statusLabels.equipo}</span> {g5Rule} El explorador supone que tu paquete es igual o
+      mayor que el de quien se afilia.
+    </p>
+    <p class="assume">
       Supuestos: un único evento de afiliación; cumples los requisitos de la empresa para cobrar; cifras brutas, antes
       de impuestos y de tus gastos.
     </p>
     <output class="result" data-g5-result aria-live="polite">Nadie se afilia: el bono G5 es US$0.</output>
   </div>
 
-  <div class="note note--pending">
-    <strong>Pendiente de confirmar <span class="tag tag--pendiente">{statusLabels.pendiente}</span></strong>
-    <ul>{g5Esp3Example.pending.map((p) => <li>{p}</li>)}</ul>
-  </div>
+  {
+    g5Esp3Example.pending.length > 0 && (
+      <div class="note note--pending">
+        <strong>Pendiente de confirmar <span class="tag tag--pendiente">{statusLabels.pendiente}</span></strong>
+        <ul>{g5Esp3Example.pending.map((p) => <li>{p}</li>)}</ul>
+      </div>
+    )
+  }
 </section>
 
 <script>
   const AMOUNTS: Record<string, Record<number, number>> = {
     ESP3: { 1: 150, 2: 20, 3: 20, 4: 20, 5: 20 },
+    ESP2: { 1: 75, 2: 10, 3: 10, 4: 10, 5: 10 },
     ESP1: { 1: 25, 2: 5, 3: 5, 4: 5, 5: 5 },
   };
   const root = document.querySelector<HTMLElement>('[data-g5]');

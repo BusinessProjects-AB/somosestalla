@@ -59,14 +59,22 @@ export const site = {
   },
 
   mentor: {
-    name: 'Yeison',
-    /** Rango según lo indica el responsable del sitio. Confirmar redacción con Yeison. */
-    rankAsStated: 'Diamante',
-    /** "mentor" o "acompañante": pendiente de confirmar con Yeison. */
-    confirmedRole: null as 'mentor' | 'acompañante' | null,
-    /** Material autorizado por Yeison (foto, biografía). Nada se publica sin esto. */
-    authorizedBio: null as string | null,
-    authorizedPhoto: null as string | null,
+    name: 'Yeison Castañeda',
+    /** Rango indicado por Yeison («Diamante GanoExcel»). */
+    rankAsStated: 'Diamante GanoExcel',
+    /** Confirmado por Yeison el 2026-12-10. */
+    confirmedRole: 'mentor' as 'mentor' | 'acompañante' | null,
+    /**
+     * Biografía enviada por Yeison el 2026-12-10, con dos frases suavizadas
+     * («alcanzando su libertad financiera» y «transformar vidas») por la regla del
+     * sitio sobre ingresos. Yeison aprobó esta versión el mismo día.
+     */
+    authorizedBio:
+      'Empresario colombiano radicado en Panamá, con trayectoria en el network marketing y en la industria del bienestar en las Américas. Desde 2014 ha construido una organización internacional y un equipo de liderazgo. Su historia muestra que, con visión, fe, disciplina y un sistema duplicable, se puede construir un legado.' as
+        | string
+        | null,
+    /** Foto enviada por Yeison (src/assets/team/yeison.jpg). */
+    authorizedPhoto: 'team/yeison.jpg' as string | null,
     /** Qué apoyo ofrece realmente y cómo se solicita. */
     supportDescription: null as string | null,
   },

@@ -48,7 +48,11 @@ const exampleLink = new URL(url('/s/tu-nombre/'), Astro.site).href;
           <a href={corporateLinks.affiliation} rel="noopener">canales oficiales de la empresa</a>: nadie del equipo te
           pedirá documentos ni datos bancarios por WhatsApp.
         </p>
-        <p><mark class="pending-mark">[PENDIENTE: confirmar con Yeison]</mark> quién te acompaña en el trámite y en qué orden.</p>
+        <p>
+          Te acompaña en el trámite la persona que te patrocina: por eso es importante que tenga tu WhatsApp, para guiarte
+          por videollamada aunque estés en otro país. Con un paquete empresarial empiezas la Ruta 97, el sistema de
+          duplicación del equipo: nueve pasos y siete habilidades.
+        </p>
       </li>
 
       <li>
@@ -105,11 +109,12 @@ const exampleLink = new URL(url('/s/tu-nombre/'), Astro.site).href;
       <li>
         <h2>Invita a las reuniones</h2>
         <p>
-          Cada semana hay dos reuniones virtuales: los lunes, «Expandiendo mi visión», y los miércoles, la presentación
-          del negocio.
+          Cada semana hay dos reuniones virtuales: los miércoles, el «Coffee internacional», para quien no conoce nada
+          todavía, y los lunes, «Expandiendo mi visión», con historias del equipo para quien ya tuvo una primera
+          conversación.
           {visibleEvents.length > 0 && <> Horario y forma de pedir el enlace en <a href={url('/#reuniones')}>reuniones</a>.</>}
         </p>
-        <p><mark class="pending-mark">[PENDIENTE: confirmar con Yeison]</mark> horario, plataforma y quién envía el enlace.</p>
+        <p>Son por Zoom. Quien quiera entrar escribe al WhatsApp de esta página y le enviamos el enlace.</p>
       </li>
 
       <li>

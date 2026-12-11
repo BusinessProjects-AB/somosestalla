@@ -1,5 +1,7 @@
 ---
+import { Image } from 'astro:assets';
 import { site } from '../data/site';
+import yeisonPhoto from '../assets/team/yeison.jpg';
 
 const m = site.mentor;
 const ownerReady = false; // Cambia a true cuando reemplaces los textos marcados con tu historia real.
@@ -39,17 +41,20 @@ const ownerReady = false; // Cambia a true cuando reemplaces los textos marcados
         <li>La información del plan con sus fuentes, también lo que todavía no está claro.</li>
       </ul>
       <p class="small">
-        No es atención permanente: te respondo yo, cuando puedo. Y cuento con el apoyo de Yeison y otros líderes de su
-        equipo.
+        No es atención permanente: te respondo yo, cuando puedo. Y cuento con el apoyo de mi mentor, {m.name}, y de
+        otros líderes de su equipo.
       </p>
     </div>
 
     <aside class="mentor reveal" aria-labelledby="mentor-title">
       <p class="eyebrow">Acompañamiento</p>
+      {m.authorizedPhoto && (
+        <Image class="mentor__photo" src={yeisonPhoto} alt={`Foto de ${m.name}`} width={320} height={370} />
+      )}
       <h3 id="mentor-title">{m.name}</h3>
       <p class="role">
         {m.confirmedRole ? (m.confirmedRole === 'mentor' ? 'Mentor' : 'Acompañante') : <mark>[PENDIENTE: confirmar si es mentor o acompañante]</mark>}
-        · rango indicado: {m.rankAsStated}
+        · {m.rankAsStated}
       </p>
       <p>
         {m.name} me acompaña en este proceso. Su trayectoria y sus resultados son suyos, no míos.
@@ -75,6 +80,15 @@ const ownerReady = false; // Cambia a true cuando reemplaces los textos marcados
 <style>
   .story {
     background: var(--paper);
+  }
+  .mentor__photo {
+    width: 100%;
+    max-width: 260px;
+    height: auto;
+    aspect-ratio: 320 / 370;
+    object-fit: cover;
+    border-radius: var(--radius);
+    margin-bottom: 1rem;
   }
   .grid {
     display: grid;
